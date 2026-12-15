@@ -1,0 +1,23 @@
+export type Obra = {
+  titulo: string;
+  categoria: string;
+  cor: string;
+  texto: "claro" | "escuro";
+  lombada: { largura: number; altura: number };
+  larguraAberta: number;
+  href: string;
+};
+
+export const OBRAS_EM_DESTAQUE: Obra[] = [
+  { titulo: "O Conciliador do Maranhão", categoria: "Jornal", cor: "var(--color-livro-vinho)", texto: "claro", lombada: { largura: 48, altura: 250 }, larguraAberta: 204, href: "/acervo?colecao=o-conciliador-do-maranhao" },
+  { titulo: "Jornais da Província", categoria: "Imprensa", cor: "var(--color-livro-verde)", texto: "claro", lombada: { largura: 54, altura: 226 }, larguraAberta: 210, href: "/acervo?colecao=jornais-da-provincia" },
+  { titulo: "Relatórios de Governo", categoria: "Documentos", cor: "var(--color-livro-creme)", texto: "escuro", lombada: { largura: 60, altura: 262 }, larguraAberta: 216, href: "/acervo?colecao=relatorios-de-governo" },
+  { titulo: "A Peste no Maranhão", categoria: "Estudo", cor: "var(--color-livro-mostarda)", texto: "escuro", lombada: { largura: 54, altura: 274 }, larguraAberta: 210, href: "/acervo?colecao=a-peste-no-maranhao" },
+  { titulo: "Peças de Teatro", categoria: "Teatro", cor: "var(--color-livro-azul)", texto: "claro", lombada: { largura: 54, altura: 256 }, larguraAberta: 210, href: "/acervo?colecao=pecas-de-teatro" },
+  { titulo: "Arthur Azevedo", categoria: "Autor", cor: "var(--color-livro-rosa)", texto: "escuro", lombada: { largura: 60, altura: 222 }, larguraAberta: 216, href: "/acervo?colecao=arthur-azevedo" },
+  { titulo: "Manuscritos", categoria: "Documentos", cor: "var(--color-livro-terracota)", texto: "claro", lombada: { largura: 48, altura: 248 }, larguraAberta: 204, href: "/acervo?colecao=manuscritos" },
+  { titulo: "Obras Raras", categoria: "Coleção", cor: "var(--color-livro-azul-medio)", texto: "claro", lombada: { largura: 54, altura: 234 }, larguraAberta: 210, href: "/acervo?colecao=obras-raras" },
+  { titulo: "Literatura Maranhense", categoria: "Coleção", cor: "var(--color-livro-salvia)", texto: "escuro", lombada: { largura: 60, altura: 254 }, larguraAberta: 216, href: "/acervo?colecao=literatura-maranhense" },
+];
+
+export const OBRA_ABERTA_INICIAL = 3;

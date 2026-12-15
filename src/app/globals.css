@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "../components/animacao/animacoes.css";
+
+@theme {
+  --color-papel: #f4f1ec;
+  --color-papel-claro: #fbf8f2;
+  --color-areia: #f0ece4;
+  --color-esqueleto: #e9e1d6;
+  --breakpoint-tablet: 56.25rem;
+  --breakpoint-estante: 85rem;
+  --breakpoint-amplo: 90rem;
+  --color-creme: #f1ede6;
+  --color-linha: #d8cdbe;
+  --color-borda: #bcb1aa;
+  --color-tinta: #2a211c;
+  --color-marrom: #4a3d34;
+  --color-cinza: #6b5d52;
+  --color-vinho: #820a1e;
+  --color-vinho-escuro: #5c0614;
+  --color-bege: #ebe3d8;
+  --color-slot: #e3d9cb;
+  --color-pauta: #e4dacb;
+  --color-amarelo: #fae083;
+  --color-amarelo-claro: #f6ebc6;
+  --color-aberto: #3f8a55;
+
+  --color-livro-verde: #24473a;
+  --color-livro-azul: #1e3350;
+  --color-livro-azul-claro: #5b7fa8;
+  --color-livro-azul-medio: #4e6d90;
+  --color-livro-terracota: #94401f;
+  --color-livro-salvia: #9dbba3;
+  --color-livro-rosa: #e6b8a6;
+  --color-livro-mostarda: #e8a847;
+  --color-livro-vinho: #7a1a22;
+  --color-livro-creme: #f3ead9;
+  --color-livro-amarelo: #f5e08a;
+
+  --font-titulo: var(--font-lora), Georgia, serif;
+  --font-texto: var(--font-crimson), Georgia, serif;
+  --font-legenda: var(--font-lora), Georgia, serif;
+  --font-manuscrito: var(--font-pinyon), cursive;
+
+  --shadow-busca: 0 24px 30px -24px rgb(42 32 27 / 0.79);
+  --shadow-capa: 0 -6px 24px -8px rgb(41 33 28 / 0.35);
+  --shadow-andar: 0 6px 10px -6px rgb(41 33 28 / 0.4);
+  --shadow-prateleira: 0 6px 8px -4px rgb(41 33 28 / 0.22);
+}
+
+@layer base {
+  body {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  summary,
+  select,
+  label[for],
+  input[type="submit"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vinho);
+    outline-offset: 3px;
+    transition:
+      outline-offset 0.25s ease-out,
+      outline-color 0.25s ease-out;
+  }
+
+  ::selection {
+    background: var(--color-amarelo);
+    color: var(--color-tinta);
+  }
+}

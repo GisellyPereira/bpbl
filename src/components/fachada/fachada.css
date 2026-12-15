@@ -1,0 +1,85 @@
+.fachada {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fachada-sem-etiquetas .fachada {
+  margin-top: -3.8cqw;
+}
+
+@media (width < 620px) {
+  .fachada {
+    margin-top: -3.8cqw;
+  }
+}
+
+.fachada-animada .f-t {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: f-desenhar var(--d) cubic-bezier(0.4, 0, 0.2, 1) calc(var(--t) + var(--inicio, 0s)) forwards;
+}
+
+.fachada-animada .f-guia .f-t,
+.fachada-animada .f-hachura .f-t {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+.fachada-animada .f-guia {
+  opacity: 0;
+  animation: f-surgir 1.4s ease-out calc(0.1s + var(--inicio, 0s)) forwards;
+}
+
+.fachada-animada .f-hachura {
+  opacity: 0;
+  animation: f-surgir 1.2s ease-out calc(2.2s + var(--inicio, 0s)) forwards;
+}
+
+.fachada-animada .f-t.p {
+  animation-timing-function: linear;
+}
+
+.fachada-animada .f-t.r {
+  stroke-dashoffset: -1;
+}
+
+.fachada-animada .f-letreiro {
+  opacity: 0;
+  animation: f-surgir 0.5s ease-out calc(2.9s + var(--inicio, 0s)) forwards;
+}
+
+.fachada-animada .f-chamada {
+  --t: calc(4s + var(--i) * 0.18s);
+  --d: 0.4s;
+}
+
+.fachada-animada .f-legenda {
+  opacity: 0;
+  animation: f-surgir 0.5s ease-out calc(4.25s + var(--i) * 0.18s + var(--inicio, 0s)) forwards;
+}
+
+@keyframes f-desenhar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes f-surgir {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fachada-animada .f-t,
+  .fachada-animada .f-guia,
+  .fachada-animada .f-hachura,
+  .fachada-animada .f-letreiro,
+  .fachada-animada .f-legenda {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

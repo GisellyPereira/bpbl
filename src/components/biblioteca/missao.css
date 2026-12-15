@@ -1,0 +1,47 @@
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .missao:not([data-visivel]) {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+
+  .missao[data-revelar] {
+    transition:
+      opacity 0.9s ease-out,
+      transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .missao .missao-selo {
+    opacity: 0;
+    scale: 0.35;
+    rotate: -16deg;
+    transition:
+      opacity 0.4s ease-out 0.35s,
+      scale 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s,
+      rotate 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+  }
+
+  .missao[data-visivel] .missao-selo {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .missao .missao-rotulo {
+    opacity: 0;
+    letter-spacing: 0.7em;
+    transition:
+      opacity 0.9s ease-out 0.6s,
+      letter-spacing 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  }
+
+  .missao[data-visivel] .missao-rotulo {
+    opacity: 1;
+    letter-spacing: 0.21em;
+  }
+
+  .missao[data-revelar] .palavra > span {
+    transition-duration: 1s;
+    transition-delay: calc(0.8s + var(--i) * 28ms);
+  }
+}
+

@@ -1,0 +1,66 @@
+.leitor-pdf {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  align-items: center;
+  justify-content: center;
+  overscroll-behavior: contain;
+}
+
+.leitor-pdf[open] {
+  display: flex;
+}
+
+.leitor-pdf::backdrop {
+  background: rgb(44 42 40 / 0.96);
+}
+
+@media (min-width: 640px) {
+  .leitor-pdf {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leitor-pdf,
+  .leitor-pdf::backdrop {
+    transition:
+      opacity 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+    opacity: 0;
+  }
+
+  .leitor-pdf .leitor-pdf-janela {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(16px) scale(0.98);
+  }
+
+  .leitor-pdf[open],
+  .leitor-pdf[open]::backdrop {
+    opacity: 1;
+  }
+
+  .leitor-pdf[open] .leitor-pdf-janela {
+    transform: none;
+  }
+
+  @starting-style {
+    .leitor-pdf[open],
+    .leitor-pdf[open]::backdrop {
+      opacity: 0;
+    }
+
+    .leitor-pdf[open] .leitor-pdf-janela {
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+}

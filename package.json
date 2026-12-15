@@ -1,0 +1,34 @@
+{
+  "name": "portal-bpbl",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/copiar-pdfjs.mjs",
+    "predev": "node scripts/copiar-pdfjs.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copiar-pdfjs.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.30",
+    "next": "16.5.1",
+    "pdfjs-dist": "^5.7.284",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
