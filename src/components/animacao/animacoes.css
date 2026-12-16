@@ -39,6 +39,10 @@
   .marcador-entrada {
     animation: marcador-cai 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
   }
+
+  .marcador-troca {
+    animation: marcador-cai 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -88,10 +92,10 @@
 
   [data-revelar="livros"] [data-livro] {
     opacity: 0;
-    transform: translateY(70%);
+    transform: translateY(-60px);
     transition:
-      transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--atraso, 0ms) + var(--i) * 90ms),
-      opacity 0.9s ease-out calc(var(--atraso, 0ms) + var(--i) * 90ms);
+      transform 0.85s cubic-bezier(0.34, 1.35, 0.5, 1) calc(var(--atraso, 0ms) + var(--i) * 110ms),
+      opacity 0.4s ease-out calc(var(--atraso, 0ms) + var(--i) * 110ms);
   }
 
   [data-revelar="livros"][data-visivel] [data-livro] {

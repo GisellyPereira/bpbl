@@ -13,7 +13,7 @@ export function GradeObras({ obras }: { obras: Obra[] }) {
   return (
     <ul className={grade}>
       {obras.map((obra, indice) => (
-        <Revelar as="li" efeito="subir" key={obra.id}>
+        <Revelar as="li" efeito="subir" imediato key={obra.id}>
           <CartaoObra obra={obra} cor={cores[indice]} />
         </Revelar>
       ))}

@@ -13,8 +13,8 @@ export function Cabecalho() {
           {BIBLIOTECA.subtitulo}
         </p>
 
-        <Link href="/" data-entrada="logo" className="text-tinta [--atraso:120ms]" aria-label={`${BIBLIOTECA.nome}, página inicial`}>
-          <Logo className="h-8 w-[61px] lg:h-[42px] lg:w-[80px]" />
+        <Link href="/" data-entrada="logo" className="text-vinho [--atraso:120ms]" aria-label={`${BIBLIOTECA.nome}, página inicial`}>
+          <Logo className="h-8 w-[65px] lg:h-[42px] lg:w-[85px]" />
         </Link>
 
         <a

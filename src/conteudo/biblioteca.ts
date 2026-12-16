@@ -1,7 +1,7 @@
 export const BIBLIOTECA = {
   nome: "Biblioteca Pública Benedito Leite",
   sigla: "BPBL",
-  subtitulo: "Biblioteca Pública do Estado",
+  subtitulo: "Biblioteca Pública Benedito Leite",
   orgao: "Secretaria de Estado da Cultura do Maranhão",
   endereco: {
     titulo: "Praça do Panteon, s/n — Centro, São Luís, Maranhão.",

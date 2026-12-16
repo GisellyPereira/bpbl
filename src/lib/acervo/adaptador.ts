@@ -1,10 +1,11 @@
 import { criarSlug, semCaixaAlta } from "@/lib/texto";
-import { categoriaPorId } from "./categorias";
+import { categoriaDaApi } from "./categorias";
 import type { Obra } from "./tipos";
 
 export type ObraApi = {
   id: string | number;
   categoria_id: string | number;
+  categoria_nome?: string | null;
   titulo: string;
   descricao?: string | null;
   autor?: string | null;
@@ -37,7 +38,7 @@ export function deObraApi(dto: ObraApi, urlCompleta: (caminho: string) => string
     ano: dto.ano ?? (Number(tituloCompleto.match(ANO)?.[1]) || undefined),
     descricao: descricao && descricao.toLowerCase() !== tituloCompleto.toLowerCase() ? descricao : undefined,
     autor: textoOpcional(dto.autor),
-    categoria: categoriaPorId(String(dto.categoria_id)),
+    categoria: dto.categoria_id ? categoriaDaApi({ id: String(dto.categoria_id), nome: dto.categoria_nome ?? "" }) : undefined,
     tamanhoBytes: dto.tamanho_bytes ?? undefined,
     pdf: urlCompleta(dto.pdf_url) ?? dto.pdf_url,
     nomeArquivo: `${tituloCompleto.replace(CARACTERES_PROIBIDOS_EM_ARQUIVO, "").slice(0, 120).trim()}.pdf`,

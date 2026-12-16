@@ -49,9 +49,14 @@ function decodificar(parte: string) {
 
 export const PASTAS_DE_ARQUIVOS = ["uploads", "storage"] as const;
 
+const SITE_OFICIAL = /^https?:\/\/(?:www\.)?bpbl\.ma\.gov\.br(?=\/)/i;
+
 export function urlCompleta(caminho: string | null | undefined): string | undefined {
   if (!caminho) return undefined;
-  const relativo = caminho.startsWith(API_URL ?? "\0") ? caminho.slice(API_URL!.length) : caminho;
+  const relativo = (caminho.startsWith(API_URL ?? "\0") ? caminho.slice(API_URL!.length) : caminho).replace(
+    SITE_OFICIAL,
+    "",
+  );
   if (/^https?:\/\//.test(relativo)) return relativo;
   const limpo = relativo.replace(/^\/+/, "");
   const pasta = limpo.split("/")[0];

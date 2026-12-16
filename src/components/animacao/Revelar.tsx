@@ -8,6 +8,7 @@ type RevelarProps = {
   as?: ElementType;
   efeito?: EfeitoRevelar;
   atraso?: number;
+  imediato?: boolean;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -40,11 +41,21 @@ function liberar(novos: Element[]) {
   }
 }
 
+const lidos = new WeakSet<Element>();
+
 function observar(elemento: Element) {
   observador ??= new IntersectionObserver(
     (entradas) => {
       const novos: Element[] = [];
       for (const entrada of entradas) {
+        const primeiraLeitura = !lidos.has(entrada.target);
+        lidos.add(entrada.target);
+        const { top, bottom } = entrada.boundingClientRect;
+        if (primeiraLeitura && top < window.innerHeight && bottom > 0) {
+          novos.push(entrada.target);
+          observador?.unobserve(entrada.target);
+          continue;
+        }
         if (!entrada.isIntersecting) continue;
         const alturaTela = entrada.rootBounds?.height ?? window.innerHeight;
         const visivel =
@@ -58,13 +69,17 @@ function observar(elemento: Element) {
     { rootMargin: "0px 0px -12% 0px", threshold: LIMIARES },
   );
   observador.observe(elemento);
-  return () => observador?.unobserve(elemento);
+  return () => {
+    observador?.unobserve(elemento);
+    lidos.delete(elemento);
+  };
 }
 
 export function Revelar({
   as: Tag = "div",
   efeito = "subir",
   atraso = 0,
+  imediato = false,
   style,
   children,
   ...props
@@ -74,12 +89,19 @@ export function Revelar({
   useEffect(() => {
     const elemento = ref.current;
     if (!elemento) return;
+    if (imediato) {
+      const quadro = requestAnimationFrame(() => liberar([elemento]));
+      return () => {
+        cancelAnimationFrame(quadro);
+        elemento.removeAttribute("data-visivel");
+      };
+    }
     const pararDeObservar = observar(elemento);
     return () => {
       pararDeObservar();
       elemento.removeAttribute("data-visivel");
     };
-  }, []);
+  }, [imediato]);
 
   return (
     <Tag

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { Revelar } from "@/components/animacao";
 import { Container, Enfase, Paginacao, Skeleton, Titulo } from "@/components/ui";
-import { CATEGORIAS, listarAcervo, type FiltrosAcervo } from "@/lib/acervo";
+import { buscarCategoria, listarCategorias, obrasDoAcervo, type FiltrosAcervo } from "@/lib/acervo";
 import { BuscaAcervo } from "./BuscaAcervo";
 import { enderecoDoAcervo } from "./endereco";
 import { EsqueletoGrade, GradeObras } from "./GradeObras";
 import { NenhumaObra } from "./NenhumaObra";
-import { NumerosAcervo } from "./NumerosAcervo";
+import { EsqueletoNumeros, NumerosAcervo } from "./NumerosAcervo";
 import { RolarParaAncora } from "./RolarParaAncora";
 import { ResultadosEmEspera, TransicaoAcervo } from "./TransicaoAcervo";
 
@@ -16,16 +16,41 @@ type AcervoProps = {
 
 async function Busca({ filtros }: AcervoProps) {
   const { busca = "", categoria } = await filtros;
-  return <BuscaAcervo busca={busca} categoria={categoria} categorias={CATEGORIAS} />;
+  return <BuscaAcervo busca={busca} categoria={categoria} categorias={await listarCategorias()} />;
 }
 
 function EsqueletoBusca() {
   return <Skeleton className="mx-auto h-[46px] w-full max-w-[780px] rounded-[10px] sm:h-[58px]" />;
 }
 
+const DESCRICAO_GERAL =
+  "Jornais, manuscritos, leis e obras raras guardados pela Biblioteca Pública Benedito Leite, digitalizados para ler on-line ou baixar em PDF.";
+
+async function Descricao({ filtros }: AcervoProps) {
+  const { busca, categoria: slug } = await filtros;
+  const categoria = await buscarCategoria(slug);
+  if (busca) {
+    const onde = categoria ? ` em ${categoria.nome}` : "";
+    return <>Resultado da pesquisa por “{busca}”{onde} nas obras digitalizadas da Biblioteca Pública Benedito Leite.</>;
+  }
+  if (categoria) {
+    return <>Obras da categoria {categoria.nome}, guardadas pela Biblioteca Pública Benedito Leite e digitalizadas para ler on-line ou baixar em PDF.</>;
+  }
+  return DESCRICAO_GERAL;
+}
+
+async function Numeros({ filtros }: AcervoProps) {
+  const { busca, categoria } = await filtros;
+  return (
+    <Suspense key={enderecoDoAcervo({ busca, categoria })} fallback={<EsqueletoNumeros />}>
+      <NumerosAcervo filtros={filtros} />
+    </Suspense>
+  );
+}
+
 async function Resultados({ filtros: filtrosDaUrl }: AcervoProps) {
   const filtros = await filtrosDaUrl;
-  const { itens, pagina, totalPaginas } = await listarAcervo(filtros);
+  const { itens, pagina, totalPaginas } = await obrasDoAcervo(filtros);
 
   return (
     <>
@@ -76,13 +101,14 @@ export function Acervo({ filtros }: AcervoProps) {
               efeito="subir"
               className="mt-6 max-w-[448px] font-texto text-[15px] leading-[1.35] font-extralight text-[#7d746f] sm:mt-[41px] sm:text-[14.6px] sm:leading-[21px]"
             >
-              Jornais, manuscritos, leis e obras raras guardados pela Biblioteca Pública Benedito Leite, digitalizados
-              para ler on-line ou baixar em PDF.
+              <Suspense fallback={DESCRICAO_GERAL}>
+                <Descricao filtros={filtros} />
+              </Suspense>
             </Revelar>
 
             <Revelar efeito="subir" className="mt-5 w-full sm:mt-[44px]">
-              <Suspense fallback={<div className="h-[74px] sm:h-[38px]" />}>
-                <NumerosAcervo />
+              <Suspense fallback={<EsqueletoNumeros />}>
+                <Numeros filtros={filtros} />
               </Suspense>
             </Revelar>
           </header>

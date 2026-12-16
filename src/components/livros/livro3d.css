@@ -4,6 +4,7 @@
     --esp: 8.5cqw;
     --borda: 1cqw;
     --elevacao: 0;
+    --lombada-escura: color-mix(in srgb, var(--lombada) 82%, black);
     container-type: inline-size;
     touch-action: pan-y;
   }
@@ -25,18 +26,19 @@
   }
 
   .livro3d-capa,
-  .livro3d-face {
+  .livro3d-folhas-lado {
     box-shadow: 0 0 0 var(--area-minima-de-pintura) rgb(0 0 0 / 0.001);
   }
 
   .livro3d-capa {
     transform: translateZ(0);
+    border-radius: 0 1cqw 1cqw 0 !important;
   }
 
   .livro3d-contracapa {
     position: absolute;
     inset: 0;
-    border-radius: 1.5cqw 1cqw 1cqw 1.5cqw;
+    border-radius: 0 1cqw 1cqw 0;
     background: color-mix(in srgb, var(--capa) 78%, black);
     box-shadow: var(--sombra-livro, -15.4px 18.5px 23.1px 0 rgb(108 96 76 / 0.5));
     transform: translateZ(calc(var(--esp) * -1));
@@ -63,13 +65,13 @@
     width: var(--esp);
     transform-origin: right center;
     transform: rotateY(-90deg);
-    border-radius: 1cqw;
     background:
       linear-gradient(
         90deg,
-        rgb(0 0 0 / 0.35),
-        rgb(255 255 255 / 0.08) 45%,
-        rgb(0 0 0 / 0.25)
+        rgb(0 0 0 / 0.3),
+        rgb(0 0 0 / 0.16) 35%,
+        rgb(255 255 255 / 0.1) 80%,
+        rgb(0 0 0 / 0.04)
       ),
       var(--lombada);
   }
@@ -98,10 +100,16 @@
 
   .livro3d-folhas-topo,
   .livro3d-folhas-base {
-    left: 2.4cqw;
+    left: 0;
     right: calc(var(--borda) * 0.6);
     height: var(--esp);
     background-image:
+      linear-gradient(
+        90deg,
+        var(--lombada-escura) 0 7cqw,
+        rgb(0 0 0 / 0.2) 7cqw 7.5cqw,
+        transparent 7.5cqw
+      ),
       linear-gradient(
         0deg,
         rgb(42 33 28 / 0.2),

@@ -67,7 +67,7 @@ export function EstanteAquisicoes({ aquisicoes }: { aquisicoes: Aquisicao[] }) {
       <div className="mt-10 w-full max-w-[370px] [container-type:inline-size]">
         <Revelar
           efeito="livros"
-          className="estante-aquisicoes text-[length:min(1px,calc(100cqw/370))]"
+          className="text-[length:min(1px,calc(100cqw/370))]"
         >
           <ul className="flex items-end gap-[6em] px-[24em]">
             {emPe.map((aquisicao, i) => {

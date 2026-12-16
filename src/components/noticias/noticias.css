@@ -65,18 +65,3 @@
     }
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .estante-aquisicoes[data-revelar="livros"] [data-livro] {
-    opacity: 0;
-    transform: translateY(-60em);
-    transition:
-      transform 0.85s cubic-bezier(0.34, 1.35, 0.5, 1) calc(var(--atraso, 0ms) + var(--i) * 110ms),
-      opacity 0.4s ease-out calc(var(--atraso, 0ms) + var(--i) * 110ms);
-  }
-
-  .estante-aquisicoes[data-revelar="livros"][data-visivel] [data-livro] {
-    opacity: 1;
-    transform: none;
-  }
-}

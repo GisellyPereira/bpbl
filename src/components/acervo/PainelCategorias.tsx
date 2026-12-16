@@ -33,15 +33,15 @@ export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCa
         data-lenis-prevent
         className="mt-1 xl:mt-0 xl:max-h-[172px] xl:overflow-y-auto xl:overscroll-contain xl:pr-3 xl:[scrollbar-color:#ebe7e0_transparent] xl:[scrollbar-width:thin]"
       >
-        {categorias.map((categoria) => {
+        {[{ slug: undefined, nome: "Todas as obras" }, ...categorias].map((categoria) => {
           const marcada = categoria.slug === escolhida;
           return (
             <button
-              key={categoria.slug}
+              key={categoria.slug ?? "todas"}
               type="button"
               role="radio"
               aria-checked={marcada}
-              onClick={() => onEscolher(marcada ? undefined : categoria.slug)}
+              onClick={() => onEscolher(categoria.slug)}
               className={cn(
                 "flex w-full items-center justify-between gap-4 py-2.5 text-left font-texto text-[14px] leading-[1.15] font-extralight transition-colors duration-300 hover:text-tinta xl:px-1.5 xl:py-[9px] xl:text-base xl:leading-[1.1]",
                 marcada ? "text-tinta" : "text-[#7d746f]",

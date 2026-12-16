@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/components/ui";
 
 export const CORES_LIVRO = {
@@ -91,6 +91,7 @@ type CapaLivroProps = {
   tamanhoSigla?: string;
   className?: string;
   style?: CSSProperties;
+  children?: ReactNode;
 };
 
 function Ornamento({
@@ -112,7 +113,7 @@ function Ornamento({
   );
 }
 
-export function CapaLivro({ cor, tamanhoSigla, className, style }: CapaLivroProps) {
+export function CapaLivro({ cor, tamanhoSigla, className, style, children }: CapaLivroProps) {
   const c = CORES_LIVRO[cor];
   return (
     <div
@@ -172,12 +173,14 @@ export function CapaLivro({ cor, tamanhoSigla, className, style }: CapaLivroProp
         className="inset-[90.27%_31.27%_4.51%_38.98%] -scale-y-100"
       />
 
-      <span
-        className="absolute top-[50.12%] left-[53.3%] -translate-x-1/2 -translate-y-1/2 font-titulo leading-none tracking-[-0.03em]"
-        style={{ color: c.ornamento, fontSize: tamanhoSigla ?? c.sigla }}
-      >
-        BPBL
-      </span>
+      {children ?? (
+        <span
+          className="absolute top-[50.12%] left-[53.3%] -translate-x-1/2 -translate-y-1/2 font-titulo leading-none tracking-[-0.03em]"
+          style={{ color: c.ornamento, fontSize: tamanhoSigla ?? c.sigla }}
+        >
+          BPBL
+        </span>
+      )}
     </div>
   );
 }

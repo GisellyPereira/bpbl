@@ -2,15 +2,6 @@ import type { SVGProps } from "react";
 
 type IconeProps = SVGProps<SVGSVGElement>;
 
-export function IconeLupa(props: IconeProps) {
-  return (
-    <svg viewBox="0 0 17 17" fill="none" stroke="currentColor" strokeWidth={1.375} aria-hidden="true" {...props}>
-      <circle cx="7.4375" cy="7.4375" r="4.6042" />
-      <path d="M10.9792 10.9792 14.875 14.875" />
-    </svg>
-  );
-}
-
 export function IconeFiltros(props: IconeProps) {
   return (
     <svg viewBox="0 0 16 13" fill="currentColor" aria-hidden="true" {...props}>

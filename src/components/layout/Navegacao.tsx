@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/components/ui";
@@ -17,6 +18,25 @@ import { IconeInstagram } from "./IconeInstagram";
 import { MarcadorPagina } from "./MarcadorPagina";
 
 const ALTURA_TOPO = 67;
+
+type FitaDaPaginaProps = {
+  ref: RefObject<HTMLDivElement | null>;
+  href: string;
+  rotulo: string;
+};
+
+function FitaDaPagina({ ref, href, rotulo }: FitaDaPaginaProps) {
+  const [primeira] = useState(href);
+  return (
+    <div className="marcador-entrada absolute top-0 right-[78px] hidden lg:block">
+      <div ref={ref} className="will-change-transform">
+        <div key={href} className={cn(href !== primeira && "marcador-troca")}>
+          <MarcadorPagina rotulo={rotulo} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function useMarcadorFixo() {
   const ref = useRef<HTMLDivElement>(null);
@@ -247,13 +267,7 @@ export function Navegacao() {
           document.body,
         )}
 
-      {atual && (
-        <div className="marcador-entrada absolute top-0 right-[78px] hidden lg:block">
-          <div ref={marcador} className="will-change-transform">
-            <MarcadorPagina rotulo={atual.rotulo} />
-          </div>
-        </div>
-      )}
+      {atual && <FitaDaPagina ref={marcador} href={atual.href} rotulo={atual.rotulo} />}
     </>
   );
 }

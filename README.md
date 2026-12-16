@@ -84,7 +84,7 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `Enfase`     | itálico; `vinho` para a cor de destaque                                          |
 | `Rotulo`     | texto com travessão; `centralizado`                                              |
 | `LinkSeta`   | link com seta →                                                                  |
-| `CampoBusca` | `action`, `nome`, `placeholder`, `textoBotao`                                    |
+| `CampoBusca` | busca única do site (Home e Acervo): sugestões, "x" para limpar; `onPesquisar`, `termo`/`onTermo`, `sugestoes` (`null` desliga), `antesDoCampo`, `aoLado` |
 | `Container`  | largura máxima de 1200px com margens laterais; `as` para trocar a tag            |
 | `Paginacao`  | `pagina`, `totalPaginas`, `href(numero)`, `rotulo`; usada em Notícias e no Acervo |
 | `SetaVoltar` | seta do link "Voltar" (Figma)                                                    |
@@ -132,6 +132,17 @@ import { Fachada } from "@/components/fachada";
 | `etiquetas` | `true`        | Etiquetas com linhas de chamada (só em telas a partir de 620px). |
 | `legenda`   | texto da BPBL | Texto abaixo do desenho. `false` remove.                         |
 | `className` | —             | Classes extras para o `<figure>`.                                |
+
+## Serviços e espaços
+
+`/servicos` é todo estático: os textos, contatos e regras ficam em `src/conteudo/servicos.ts`. Cada livro da
+estante do topo leva à seção correspondente (`#emprestimo`, `#visitas`, `#sala-de-estudo`, `#acervo-raro`,
+`#telecentro`, `#infantil`, `#normas`).
+- **Contatos:** empréstimo e renovação usam o WhatsApp e o e-mail do site (`src/conteudo/biblioteca.ts`);
+  visitas e a Sala de Estudo usam `informacaoutilitaria.bpbl@gmail.com`; a Terça na Biblioteca, o
+  telefone 3218-9961, ramal 214.
+- **Regulamento interno:** o PDF da Portaria nº 135/2025 fica em `public/documentos/regulamento-interno.pdf`;
+  para trocar, substitua o arquivo (ou mude `REGULAMENTO.pdf`).
 
 ## API do BPBL (notícias, acervo, galeria)
 
@@ -214,14 +225,16 @@ Filtros na URL: `?q=termo&categoria=obras-raras&pagina=2` (a busca da home tamb�
 | `ano`           | vazio em todas                                       | ano tirado do título (2.392 obras); sem ano: `s/d` |
 | `autor`         | vazio em todas                                       | ficha mostra "Autor" só quando vier           |
 | `descricao`     | 2 obras têm                                          | cartão e ficha; sem ela o cartão mostra a categoria |
-| `categoria_id`  | só o código, sem nome (não há endpoint de categorias) | nomes em `src/lib/acervo/categorias.ts`, copiados do painel |
+| `categoria_id`, `categoria_nome` | código e nome (sem acento, às vezes em maiúsculas) | filtro, cartão e ficha |
 | `tamanho_bytes` | quase todas                                          | "PDF, 21,4 MB"                                |
 | `pdf_url`       | `/uploads/acervo/….pdf` (até 476 MB)                 | leitor e botão Baixar, pela rota `/arquivos`  |
 
 - **Busca:** a API filtra só pelo título. O campo diz "título ou autor" (como no Figma), mas o autor ainda não é cadastrado.
 - **Sugestões:** `/acervo/sugestoes?q=` devolve os 4 primeiros títulos da busca.
-- **Categorias:** se o painel criar uma categoria nova, inclua o id e o nome em `categorias.ts`
-  (ou peça à API um `GET /api/v1/acervo/categorias` e troque a lista por ele).
+- **Categorias:** vêm só da API, `GET /api/v1/acervo/categorias` (`listarCategorias`, em cache por horas), na ordem e
+  com o nome que a API manda (o site só tira as maiúsculas). Não há lista fixa: categoria criada no painel entra no
+  filtro sozinha. O painel começa com "Todas as obras" (Figma). O endereço do filtro (`?categoria=obras-raras`) é
+  gerado a partir do nome.
 - **Capas:** a API não tem capa; cada obra ganha uma das 10 cores do Figma, sempre a mesma para o mesmo id.
 - **Leitor de PDF:** usa o pdf.js e baixa só os trechos das páginas que aparecem na tela (pedidos `Range`
   pela rota `/arquivos`). O jornal de 476 MB abre baixando ~4 MB.
@@ -229,10 +242,19 @@ Filtros na URL: `?q=termo&categoria=obras-raras&pagina=2` (a busca da home tamb�
   perfis de cor): `scripts/copiar-pdfjs.mjs` copia de `node_modules/pdfjs-dist` para `public/pdfjs/` no
   `npm install`, `npm run dev` e `npm run build` (a pasta fica fora do git). Sem eles, manuscritos
   digitalizados em JPEG 2000 abrem em branco.
-- **Números:** "1821 jornal mais antigo" é fixo; o total de obras é contado na API.
+- **Números:** `numerosDaBusca` lê as obras na API e mostra o ano da obra mais antiga (tirado do título, porque o
+  campo `ano` quase sempre vem vazio) e o total, do acervo inteiro ou da categoria escolhida, sempre pela mesma regra. Numa pesquisa, mostra
+  quantas obras foram encontradas. A frase acima dos números também muda com a categoria ou a pesquisa.
+- **Filtro e pesquisa** não rolam a página: os resultados mudam no lugar. Só a paginação leva para o topo das obras.
+- **Ordem sem filtro:** a API devolve da obra mais recente para a mais antiga e ignora parâmetros de ordenação. Como as
+  últimas cadastradas são quase todas Obras raras, a primeira página parecia filtrada. Sem filtro nem pesquisa,
+  `obrasDoAcervo` lê o acervo inteiro (em cache por horas) e espalha cada categoria proporcionalmente pela lista
+  (cada uma da mais recente para a mais antiga), paginando no próprio site: a primeira página traz uma obra de cada
+  categoria e todas as páginas, até a última, misturam Obras raras, Manuscritos e Jornais. Com filtro ou pesquisa, a paginação é a da API.
 
 ### Galeria
 
-A camada está pronta (`src/lib/galeria`), mas ainda não há tela `/galeria`. O swagger não descreve
+A camada está pronta (`src/lib/galeria`), mas `/galeria` ainda mostra só "Fazendo essa página" (`EmConstrucao`),
+assim como `/contatos` e `/acessibilidade`. O swagger não descreve
 o formato da lista de álbuns; `src/lib/galeria/index.ts` aceita `{ itens, pagina, total_de_paginas }`
 ou uma lista simples. Confira com a primeira resposta real.

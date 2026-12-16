@@ -2,7 +2,6 @@ export type Categoria = {
   id: string;
   slug: string;
   nome: string;
-  nomeCurto: string;
 };
 
 export type Obra = {
@@ -30,6 +29,11 @@ export type PaginaAcervo = {
   itens: Obra[];
   pagina: number;
   totalPaginas: number;
+};
+
+export type NumerosDaBusca = {
+  total: number;
+  anoMaisAntigo?: number;
 };
 
 export type Sugestao = {

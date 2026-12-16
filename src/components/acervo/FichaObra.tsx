@@ -2,7 +2,7 @@ import { Revelar } from "@/components/animacao";
 import { dividirPalavras } from "@/components/animacao/dividirPalavras";
 import { CORES_LIVRO, type CorLivro } from "@/components/livros";
 import { cn, renderizarMarcacao, Skeleton } from "@/components/ui";
-import { tamanhoArquivo, type Obra } from "@/lib/acervo";
+import { anoOuSemData, tamanhoArquivo, type Obra } from "@/lib/acervo";
 import { enfatizarFinal } from "@/lib/texto";
 import { AcoesObra } from "./AcoesObra";
 import { corDaObra } from "./cores";
@@ -36,12 +36,11 @@ function corValida(cor: string | undefined): cor is CorLivro {
 
 export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
   const arquivo = ["PDF", tamanhoArquivo(obra.tamanhoBytes)].filter(Boolean).join(", ");
-  const data = obra.ano ? String(obra.ano) : "Sem data";
+  const data = anoOuSemData(obra.ano);
   const categoria = obra.categoria?.nome ?? "Sem categoria";
-  const subtitulo = `${categoria} · ${data}`;
 
   return (
-    <div className="mx-auto grid max-w-[1040px] items-center gap-16 pt-[21px] sm:gap-14 sm:pt-12 lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16 lg:pt-[50px]">
+    <div className="mx-auto grid max-w-[1040px] items-center gap-16 pt-9 sm:gap-14 sm:pt-16 lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16 lg:pt-[78px]">
       <Revelar efeito="escala" className="relative mx-auto w-full max-w-[354px]">
         <LivroDaFicha cor={corValida(cor) ? cor : corDaObra(obra.id)} />
       </Revelar>
@@ -58,7 +57,7 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
           efeito="subir"
           className="mt-2.5 font-texto text-[13px] leading-4 font-extralight tracking-[0.104em] text-[#62564e] uppercase sm:mt-5 sm:tracking-[0.16em]"
         >
-          {subtitulo}
+          {categoria} · <span className="normal-case">{data}</span>
         </Revelar>
 
         {obra.descricao && (
@@ -90,7 +89,7 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
 
 export function EsqueletoFicha() {
   return (
-    <div className="mx-auto grid max-w-[1040px] items-center gap-8 pt-12 lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16">
+    <div className="mx-auto grid max-w-[1040px] items-center gap-8 pt-9 sm:pt-16 lg:pt-[78px] lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16">
       <Skeleton className="mx-auto aspect-square w-[70%] rounded-full sm:w-full" />
       <div className="flex flex-col gap-4">
         <Skeleton className="h-14 w-[85%]" />

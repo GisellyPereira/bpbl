@@ -1,72 +1,161 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { Botao } from "./Botao";
+import { BotaoLimpar } from "./BotaoLimpar";
 import { cn } from "./cn";
+import { ListaSugestoes } from "./ListaSugestoes";
+import { useSugestoes } from "./useSugestoes";
 
 type CampoBuscaProps = {
   action?: string;
   nome?: string;
-  placeholder?: string;
   rotulo?: string;
-  textoBotao?: string;
+  placeholder?: string;
+  placeholderCurto?: string;
+  sugestoes?: string | null;
+  termo?: string;
+  onTermo?: (termo: string) => void;
+  onPesquisar?: (termo: string) => void;
+  onLimpar?: () => void;
+  onFechar?: () => void;
+  antesDoCampo?: ReactNode;
+  aoLado?: ReactNode;
+  children?: ReactNode;
   className?: string;
 };
+
+function IconeLupa({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 17 17" fill="none" stroke="currentColor" strokeWidth={1.375} aria-hidden="true" className={className}>
+      <circle cx="7.4375" cy="7.4375" r="4.6042" />
+      <path d="M10.9792 10.9792 14.875 14.875" />
+    </svg>
+  );
+}
+
+function usePlaceholderQueCabe(campo: RefObject<HTMLInputElement | null>, longo: string, curto?: string) {
+  const [texto, setTexto] = useState(longo);
+
+  useEffect(() => {
+    const elemento = campo.current;
+    if (!elemento || !curto) return;
+    const medidor = document.createElement("canvas").getContext("2d");
+    const ajustar = () => {
+      if (!medidor) return;
+      const estilo = getComputedStyle(elemento);
+      medidor.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+      setTexto(medidor.measureText(longo).width <= elemento.clientWidth ? longo : curto);
+    };
+    const observador = new ResizeObserver(ajustar);
+    observador.observe(elemento);
+    document.fonts.ready.then(ajustar);
+    return () => observador.disconnect();
+  }, [campo, longo, curto]);
+
+  return texto;
+}
 
 export function CampoBusca({
   action = "/acervo",
   nome = "q",
-  placeholder = "Pesquise pelo título ou autor",
   rotulo = "Pesquisar no acervo",
-  textoBotao = "Pesquisar no acervo",
+  placeholder = "Pesquise pelo título ou autor",
+  placeholderCurto = "Título ou autor",
+  sugestoes: enderecoDasSugestoes = "/acervo/sugestoes",
+  termo: termoControlado,
+  onTermo,
+  onPesquisar,
+  onLimpar,
+  onFechar,
+  antesDoCampo,
+  aoLado,
+  children,
   className,
 }: CampoBuscaProps) {
+  const raiz = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLInputElement>(null);
-  const [preenchido, setPreenchido] = useState(false);
+  const [termoProprio, setTermoProprio] = useState("");
+  const termo = termoControlado ?? termoProprio;
+  const mudarTermo = onTermo ?? setTermoProprio;
+  const sugestoes = useSugestoes(enderecoDasSugestoes, termo);
+  const { fechar: fecharSugestoes } = sugestoes;
+  const exemplo = usePlaceholderQueCabe(campo, placeholder, placeholderCurto);
+
+  useEffect(() => {
+    const fecharAoClicarFora = (evento: PointerEvent) => {
+      if (raiz.current?.contains(evento.target as Node)) return;
+      fecharSugestoes();
+      onFechar?.();
+    };
+    document.addEventListener("pointerdown", fecharAoClicarFora);
+    return () => document.removeEventListener("pointerdown", fecharAoClicarFora);
+  }, [fecharSugestoes, onFechar]);
+
+  const enviar = (evento: FormEvent) => {
+    if (!onPesquisar) return;
+    evento.preventDefault();
+    fecharSugestoes();
+    onPesquisar(termo);
+  };
+
+  const limpar = () => {
+    mudarTermo("");
+    campo.current?.focus();
+    onLimpar?.();
+  };
+
+  const aoTeclar = (evento: KeyboardEvent<HTMLInputElement>) => {
+    if (evento.key === "Escape") onFechar?.();
+    sugestoes.propsDoCampo.onKeyDown(evento);
+  };
 
   return (
-    <form
-      role="search"
-      action={action}
-      method="get"
-      className={cn(
-        "flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md bg-papel-claro p-1.5 pl-3.5 min-[360px]:flex-nowrap sm:pl-[18px] shadow-[0_14px_22px_-18px_rgb(42_32_27/0.45),0_0_0_0_transparent] transition-[box-shadow,translate] duration-500 ease-out focus-within:-translate-y-0.5 focus-within:shadow-[0_18px_26px_-18px_rgb(42_32_27/0.55),0_0_0_1px_var(--color-vinho)]",
-        className,
-      )}
-    >
-      <Image src="/icones/busca.svg" alt="" width={16} height={16} className="shrink-0" />
-      <label htmlFor="campo-busca" className="sr-only">
-        {rotulo}
-      </label>
-      <input
-        id="campo-busca"
-        type="search"
-        name={nome}
-        ref={campo}
-        placeholder={placeholder}
-        onChange={(evento) => setPreenchido(evento.target.value !== "")}
-        className="h-9 min-w-0 flex-1 text-ellipsis bg-transparent font-texto text-sm sm:text-[15px] lg:h-10 lg:text-[17px] text-tinta caret-vinho placeholder:text-cinza placeholder:transition-opacity placeholder:duration-300 focus:outline-none focus:placeholder:opacity-60 [&::-webkit-search-cancel-button]:appearance-none"
-      />
-      {preenchido && (
-        <button
-          type="button"
-          aria-label="Limpar pesquisa"
-          onClick={() => {
-            if (!campo.current) return;
-            campo.current.value = "";
-            campo.current.focus();
-            setPreenchido(false);
-          }}
-          className="-mx-1.5 flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 hover:bg-areia"
+    <div ref={raiz} className={cn("relative mx-auto w-full max-w-[780px] text-left", className)}>
+      <div className="flex gap-2">
+        <form
+          role="search"
+          action={action}
+          method="get"
+          onSubmit={enviar}
+          className={cn(
+            "relative z-30 flex min-w-0 flex-1 items-center gap-2 sm:h-[58px] sm:gap-0 sm:rounded-[10px] sm:bg-[#fffdf8] sm:pr-[7.5px] sm:shadow-[0_24px_30px_-28px_#2a201bcc]",
+            sugestoes.visivel && "sm:rounded-b-none",
+          )}
         >
-          <Image src="/icones/limpar.svg" alt="" width={16} height={16} />
-        </button>
-      )}
-      <Botao type="submit" variante="amarelo" versalete className="w-full shrink-0 min-[360px]:w-auto sm:[--altura:2.25rem] sm:[--recuo:14px] lg:[--altura:2.625rem] lg:[--recuo:20px]">
-        <span className="hidden lg:inline">{textoBotao}</span>
-        <span className="lg:hidden">Buscar</span>
-      </Botao>
-    </form>
+          <label className="flex h-[46px] min-w-0 flex-1 cursor-text items-center gap-2.5 rounded-md border border-pauta bg-[#fffdf8] px-3 sm:h-full sm:gap-3.5 sm:border-0 sm:bg-transparent sm:pr-3.5 sm:pl-[22px]">
+            <IconeLupa className="size-[15px] shrink-0 text-borda sm:size-[17px]" />
+            <span className="sr-only">{rotulo}</span>
+            {antesDoCampo}
+            <input
+              ref={campo}
+              type="search"
+              name={nome}
+              value={termo}
+              {...sugestoes.propsDoCampo}
+              onKeyDown={aoTeclar}
+              placeholder={exemplo}
+              onChange={(evento) => {
+                mudarTermo(evento.target.value);
+                sugestoes.abrir();
+              }}
+              className="h-full min-w-0 flex-1 bg-transparent font-texto text-[14px] leading-normal font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none"
+            />
+            {termo && <BotaoLimpar onLimpar={limpar} />}
+          </label>
+          <Botao
+            type="submit"
+            variante="amarelo"
+            className="shrink-0 rounded-md [--altura:46px] [--recuo:10px] sm:[--altura:43px] sm:[--recuo:30px]"
+          >
+            <span className="text-[13px] leading-none font-extralight tracking-normal uppercase sm:text-base">Buscar</span>
+          </Botao>
+        </form>
+        {aoLado}
+      </div>
+
+      <ListaSugestoes sugestoes={sugestoes} className={cn("sm:top-[58px] sm:right-0", Boolean(aoLado) && "sm:right-[51px] xl:right-0")} />
+      {children}
+    </div>
   );
 }

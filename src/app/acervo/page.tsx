@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "@/components/home/home.css";
 import { Acervo } from "@/components/acervo";
-import { filtrosDaUrl } from "@/lib/acervo";
+import { filtrosDaUrl, validarFiltros } from "@/lib/acervo";
 
 export const metadata: Metadata = {
   title: "Acervo Digital | Biblioteca Pública Benedito Leite",
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaAcervo({ searchParams }: PageProps<"/acervo">) {
-  return <Acervo filtros={searchParams.then(filtrosDaUrl)} />;
+  return <Acervo filtros={searchParams.then(filtrosDaUrl).then(validarFiltros)} />;
 }
