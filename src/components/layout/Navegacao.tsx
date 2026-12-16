@@ -8,7 +8,6 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
-  type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/components/ui";
@@ -20,64 +19,19 @@ import { MarcadorPagina } from "./MarcadorPagina";
 const ALTURA_TOPO = 67;
 
 type FitaDaPaginaProps = {
-  ref: RefObject<HTMLDivElement | null>;
   href: string;
   rotulo: string;
 };
 
-function FitaDaPagina({ ref, href, rotulo }: FitaDaPaginaProps) {
+function FitaDaPagina({ href, rotulo }: FitaDaPaginaProps) {
   const [primeira] = useState(href);
   return (
-    <div className="marcador-entrada absolute top-0 right-[78px] hidden lg:block">
-      <div ref={ref} className="will-change-transform">
-        <div key={href} className={cn(href !== primeira && "marcador-troca")}>
-          <MarcadorPagina rotulo={rotulo} />
-        </div>
+    <div className="marcador-entrada fixed top-0 right-[78px] z-40 hidden lg:block">
+      <div key={href} className={cn(href !== primeira && "marcador-troca")}>
+        <MarcadorPagina rotulo={rotulo} />
       </div>
     </div>
   );
-}
-
-function useMarcadorFixo() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const marcador = ref.current;
-    if (!marcador) return;
-    const semMovimento = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    let deslocamento = 0;
-    let quadro = 0;
-
-    const passo = () => {
-      const subida = Math.min(Math.max(window.scrollY, 0), ALTURA_TOPO);
-      const alvo = Math.min(
-        window.scrollY >= ALTURA_TOPO - 1 ? ALTURA_TOPO : 0,
-        subida,
-      );
-      deslocamento = semMovimento
-        ? alvo
-        : deslocamento + (alvo - deslocamento) * 0.1;
-      deslocamento = Math.min(Math.max(deslocamento, 0), subida);
-      if (Math.abs(alvo - deslocamento) < 0.2) deslocamento = alvo;
-      marcador.style.transform = `translate3d(0, ${deslocamento}px, 0)`;
-      quadro = deslocamento === alvo ? 0 : requestAnimationFrame(passo);
-    };
-
-    const aoRolar = () => {
-      if (!quadro) quadro = requestAnimationFrame(passo);
-    };
-
-    aoRolar();
-    window.addEventListener("scroll", aoRolar, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", aoRolar);
-      cancelAnimationFrame(quadro);
-    };
-  }, []);
-
-  return ref;
 }
 
 function useSombraAoRolar() {
@@ -113,7 +67,6 @@ function estaAtivo(caminho: string, href: string) {
 export function Navegacao() {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
-  const marcador = useMarcadorFixo();
   const barra = useSombraAoRolar();
   const atual = NAVEGACAO_PRINCIPAL.find((item) =>
     estaAtivo(caminho, item.href),
@@ -267,7 +220,7 @@ export function Navegacao() {
           document.body,
         )}
 
-      {atual && <FitaDaPagina ref={marcador} href={atual.href} rotulo={atual.rotulo} />}
+      {montado && atual && createPortal(<FitaDaPagina href={atual.href} rotulo={atual.rotulo} />, document.body)}
     </>
   );
 }

@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { registrarPagina } from "@/components/ui";
 
 const desacelerar = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 
@@ -12,6 +13,11 @@ function topoDe(elemento: Element) {
   return elemento.getBoundingClientRect().top + window.scrollY - margem;
 }
 
+const posicoes = new Map<string, number>();
+let voltando = false;
+
+const enderecoAtual = () => window.location.pathname + window.location.search;
+
 export function RolagemSuave() {
   const lenis = useRef<Lenis | null>(null);
   const caminho = usePathname();
@@ -19,6 +25,17 @@ export function RolagemSuave() {
   useEffect(() => {
     history.scrollRestoration = "manual";
     if (!window.location.hash) window.scrollTo(0, 0);
+
+    const guardar = () => posicoes.set(enderecoAtual(), window.scrollY);
+    const aoVoltar = () => {
+      voltando = true;
+    };
+    window.addEventListener("scroll", guardar, { passive: true });
+    window.addEventListener("popstate", aoVoltar);
+    return () => {
+      window.removeEventListener("scroll", guardar);
+      window.removeEventListener("popstate", aoVoltar);
+    };
   }, []);
 
   useEffect(() => {
@@ -72,7 +89,24 @@ export function RolagemSuave() {
       procurar();
     };
 
-    irParaAncora();
+    const restaurar = (topo: number) => {
+      let tentativas = 0;
+      const tentar = () => {
+        const cabe = document.documentElement.scrollHeight - window.innerHeight >= topo;
+        if (cabe || ++tentativas >= 60) {
+          irPara(topo);
+          return;
+        }
+        quadro = requestAnimationFrame(tentar);
+      };
+      tentar();
+    };
+
+    registrarPagina(caminho);
+    const posicaoSalva = voltando ? posicoes.get(enderecoAtual()) : undefined;
+    voltando = false;
+    if (posicaoSalva !== undefined) restaurar(posicaoSalva);
+    else irParaAncora();
     window.addEventListener("rolagem:ancora", irParaAncora);
     return () => {
       cancelAnimationFrame(quadro);

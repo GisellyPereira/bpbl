@@ -40,13 +40,14 @@ export function Galeria() {
         </Revelar>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 p-2.5 lg:min-h-0 lg:grid-rows-[minmax(0,1fr)] lg:py-[9px] lg:pr-[10px] lg:pl-[13px]">
+      <Revelar
+        efeito="escala"
+        className="grid grid-cols-2 gap-2.5 p-2.5 lg:min-h-0 lg:grid-rows-[minmax(0,1fr)] lg:py-[9px] lg:pr-[10px] lg:pl-[13px]"
+      >
         {MOSAICO.map((coluna, c) => (
           <div key={c} className="flex min-h-0 flex-col gap-1.5">
             {coluna.map((foto, f) => (
-              <Revelar
-                efeito="escala"
-                atraso={(c * 2 + f) * 120}
+              <div
                 key={foto.src}
                 className="group relative min-h-0 overflow-hidden"
                 style={{ flex: ALTURAS[c][f] }}
@@ -60,11 +61,11 @@ export function Galeria() {
                   sizes="(min-width: 1024px) 24vw, 50vw"
                   className="size-full object-cover transition-[opacity,scale] duration-[1.2s] ease-out group-hover:scale-[1.04]"
                 />
-              </Revelar>
+              </div>
             ))}
           </div>
         ))}
-      </div>
+      </Revelar>
     </section>
   );
 }

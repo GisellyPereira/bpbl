@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DetalheNoticia, EsqueletoDetalhe } from "@/components/noticias";
-import { Container, SetaVoltar } from "@/components/ui";
+import { Container, LinkVoltar } from "@/components/ui";
 import { buscarNoticia, listarRelacionadas, listarSlugs, semMarcacao } from "@/lib/noticias";
 
 const PRE_GERADAS = 30;
@@ -38,15 +37,8 @@ export default function PaginaNoticia({ params }: PageProps<"/noticias/[slug]">)
   return (
     <article className="pb-20 sm:pb-28">
       <Container>
-        <Link
-          href="/noticias"
-          className="group mt-6 inline-flex items-center gap-[0.45em] py-1.5 font-texto text-base font-light text-vinho sm:mt-9 sm:text-[17px]"
-        >
-          <SetaVoltar className="transition-transform duration-300 ease-out group-hover:-translate-x-1" />
-          <span className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-300 group-hover:decoration-current">
-            Voltar
-          </span>
-        </Link>
+
+        <LinkVoltar href="/noticias" className="mt-6 sm:mt-9" />
       </Container>
 
       <Suspense fallback={<EsqueletoDetalhe />}>

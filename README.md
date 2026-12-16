@@ -88,6 +88,7 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `Container`  | largura máxima de 1200px com margens laterais; `as` para trocar a tag            |
 | `Paginacao`  | `pagina`, `totalPaginas`, `href(numero)`, `rotulo`; usada em Notícias e no Acervo |
 | `SetaVoltar` | seta do link "Voltar" (Figma)                                                    |
+| `LinkVoltar` | "Voltar" das páginas de detalhe: volta para onde a pessoa estava (com a rolagem); sem histórico, vai para `href` |
 | `TextoRico`  | texto com `*itálico*`, `**negrito**`, `[links](/caminho)` e links/e-mails soltos  |
 
 ## Animações (`@/components/animacao`)
