@@ -45,7 +45,8 @@ function usePlaceholderQueCabe(campo: RefObject<HTMLInputElement | null>, longo:
       if (!medidor) return;
       const estilo = getComputedStyle(elemento);
       medidor.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
-      setTexto(medidor.measureText(longo).width <= elemento.clientWidth ? longo : curto);
+      const cabe = (texto: string) => medidor.measureText(texto).width * 1.08 + 8 <= elemento.clientWidth;
+      setTexto(cabe(longo) ? longo : cabe(curto) ? curto : "");
     };
     const observador = new ResizeObserver(ajustar);
     observador.observe(elemento);
@@ -112,21 +113,21 @@ export function CampoBusca({
 
   return (
     <div ref={raiz} className={cn("relative mx-auto w-full max-w-[780px] text-left", className)}>
-      <div className="flex gap-2">
+      <div className="flex gap-2 max-[359px]:flex-wrap">
         <form
           role="search"
           action={action}
           method="get"
           onSubmit={enviar}
           className={cn(
-            "relative z-30 flex min-w-0 flex-1 items-center gap-2 sm:h-[58px] sm:gap-0 sm:rounded-[10px] sm:bg-[#fffdf8] sm:pr-[7.5px] sm:shadow-[0_24px_30px_-28px_#2a201bcc]",
+            "relative z-30 flex min-w-0 flex-1 items-center gap-2 max-[359px]:contents sm:h-[58px] sm:gap-0 sm:rounded-[10px] sm:bg-[#fffdf8] sm:pr-[7.5px] sm:shadow-[0_24px_30px_-28px_#2a201bcc]",
             sugestoes.visivel && "sm:rounded-b-none",
           )}
         >
-          <label className="flex h-[46px] min-w-0 flex-1 cursor-text items-center gap-2.5 rounded-md border border-pauta bg-[#fffdf8] px-3 sm:h-full sm:gap-3.5 sm:border-0 sm:bg-transparent sm:pr-3.5 sm:pl-[22px]">
+          <label className="flex h-[46px] min-w-0 flex-1 cursor-text max-[359px]:basis-full items-center gap-2.5 rounded-md border border-pauta bg-[#fffdf8] px-3 sm:h-full sm:gap-3.5 sm:border-0 sm:bg-transparent sm:pr-3.5 sm:pl-[22px]">
             <IconeLupa className="size-[15px] shrink-0 text-borda sm:size-[17px]" />
             <span className="sr-only">{rotulo}</span>
-            {antesDoCampo}
+            {antesDoCampo && <span className="flex min-w-0 max-w-[55%] shrink sm:max-w-[45%]">{antesDoCampo}</span>}
             <input
               ref={campo}
               type="search"
@@ -146,7 +147,7 @@ export function CampoBusca({
           <Botao
             type="submit"
             variante="amarelo"
-            className="shrink-0 rounded-md [--altura:46px] [--recuo:10px] sm:[--altura:43px] sm:[--recuo:30px]"
+            className="shrink-0 rounded-md [--altura:46px] [--recuo:10px] max-[359px]:flex-1 sm:[--altura:43px] sm:[--recuo:30px]"
           >
             <span className="text-[13px] leading-none font-extralight tracking-normal uppercase sm:text-base">Buscar</span>
           </Botao>

@@ -1,7 +1,13 @@
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, Rotulo, Texto, Titulo } from "@/components/ui";
+import {
+  CabecalhoSecao,
+  Container,
+  Enfase,
+  Rotulo,
+  Texto,
+  Titulo,
+} from "@/components/ui";
 import { BIBLIOTECA_INFANTIL } from "@/conteudo/servicos";
-import { CabecalhoSecao } from "./CabecalhoSecao";
 
 export function BibliotecaInfantil() {
   return (

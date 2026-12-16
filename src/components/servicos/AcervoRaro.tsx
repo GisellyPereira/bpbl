@@ -1,7 +1,13 @@
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, LinkSeta, Rotulo, Texto } from "@/components/ui";
+import {
+  CabecalhoSecao,
+  Container,
+  Enfase,
+  LinkSeta,
+  Rotulo,
+  Texto,
+} from "@/components/ui";
 import { ACERVO_RARO } from "@/conteudo/servicos";
-import { CabecalhoSecao } from "./CabecalhoSecao";
 
 export function AcervoRaro() {
   return (

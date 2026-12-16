@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { cn } from "@/components/ui";
+import { classeLinkTexto, cn, Rotulo } from "@/components/ui";
 
-const estiloLink =
-  "font-texto text-[15px] text-vinho underline decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-300 hover:decoration-transparent sm:text-base";
+const estiloLink = classeLinkTexto("sempre", "font-texto text-[15px] sm:text-base");
 
 async function copiar(texto: string) {
   try {
@@ -46,7 +45,9 @@ export function Compartilhar({ titulo, className }: { titulo: string; className?
 
   return (
     <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2", className)}>
-      <p className="font-texto text-[12px] tracking-[0.16em] text-cinza uppercase sm:text-[13px]">Compartilhar</p>
+      <Rotulo tracos="nenhum" tom="cinza">
+        Compartilhar
+      </Rotulo>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(titulo)}`}
         onClick={prepararWhatsApp}

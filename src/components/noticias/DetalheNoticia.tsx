@@ -1,5 +1,5 @@
 import { Revelar } from "@/components/animacao";
-import { cn, Container, renderizarMarcacao, Skeleton, Texto, TextoRico, Titulo } from "@/components/ui";
+import { cn, Container, LinkTexto, renderizarMarcacao, Rotulo, Skeleton, Texto, TextoRico, Titulo } from "@/components/ui";
 import { semMarcacao } from "@/lib/noticias/formatar";
 import { enfatizarFinal } from "@/lib/texto";
 import type { Noticia } from "@/lib/noticias/tipos";
@@ -62,21 +62,22 @@ export function DetalheNoticia({ noticia, relacionadas }: DetalheNoticiaProps) {
           </div>
           {noticia.anexos && noticia.anexos.length > 0 && (
             <section aria-labelledby="titulo-anexos" className="mt-8 border-t border-linha pt-5">
-              <h2 id="titulo-anexos" className="font-texto text-[12px] tracking-[0.16em] text-cinza uppercase sm:text-[13px]">
+              <Rotulo as="h2" id="titulo-anexos" tracos="nenhum" tom="cinza">
                 Anexos
-              </h2>
+              </Rotulo>
               <ul className="mt-2 flex flex-col gap-1.5">
                 {noticia.anexos.map((anexo) => (
                   <li key={anexo.url}>
-                    <a
+                    <LinkTexto
                       href={anexo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-texto text-base text-vinho underline decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-300 [overflow-wrap:anywhere] hover:decoration-transparent sm:text-[17px]"
+                      sublinhado="sempre"
+                      className="font-texto text-base [overflow-wrap:anywhere] sm:text-[17px]"
                     >
                       {anexo.nome}
                       <span className="sr-only"> (abre em nova aba)</span>
-                    </a>
+                    </LinkTexto>
                   </li>
                 ))}
               </ul>

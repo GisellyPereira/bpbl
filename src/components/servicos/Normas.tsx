@@ -1,6 +1,7 @@
 import { Revelar } from "@/components/animacao";
-import { CapaLivro } from "@/components/livros";
+import { CapaFlutuante } from "@/components/livros";
 import {
+  CabecalhoSecao,
   Container,
   Enfase,
   LinkSeta,
@@ -9,28 +10,22 @@ import {
   Titulo,
 } from "@/components/ui";
 import { NORMAS, REGULAMENTO } from "@/conteudo/servicos";
-import { CabecalhoSecao } from "./CabecalhoSecao";
 import { CantoSimples } from "./Ornamentos";
 
 function Regulamento() {
   const capa = (
-    <span className="block [container-type:inline-size] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
-      <CapaLivro
-        cor="vinho"
-        className="shadow-[-5cqw_6cqw_12.5cqw_0_rgb(108_96_76/0.8)] transition-shadow duration-500 group-hover:shadow-[-6.5cqw_9cqw_16cqw_0_rgb(108_96_76/0.75)]"
-      >
-        <span className="absolute top-1/2 left-[calc(50%+1.5px)] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center whitespace-nowrap">
-          <span className="pl-[0.14em] font-texto text-[5cqw] tracking-[0.14em] text-livro-amarelo uppercase sm:pl-[0.18em] sm:text-[4cqw] sm:tracking-[0.18em]">
-            — {REGULAMENTO.portaria} —
-          </span>
-          <span className="mt-[4cqw] font-titulo text-[9.6cqw] leading-[1.22] text-[#fbf6ec]">
-            Regulamento
-            <br />
-            <em className="text-livro-amarelo italic">Interno</em>
-          </span>
+    <CapaFlutuante cor="vinho">
+      <span className="absolute top-1/2 left-[calc(50%+1.5px)] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center whitespace-nowrap">
+        <span className="pl-[0.14em] font-texto text-[5cqw] tracking-[0.14em] text-livro-amarelo uppercase sm:pl-[0.18em] sm:text-[4cqw] sm:tracking-[0.18em]">
+          — {REGULAMENTO.portaria} —
         </span>
-      </CapaLivro>
-    </span>
+        <span className="mt-[4cqw] font-titulo text-[9.6cqw] leading-[1.22] text-[#fbf6ec]">
+          Regulamento
+          <br />
+          <em className="text-livro-amarelo italic">Interno</em>
+        </span>
+      </span>
+    </CapaFlutuante>
   );
 
   return (

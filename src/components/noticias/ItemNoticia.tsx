@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { cn, ImagemCarregavel, LinkSeta, Rotulo, Subtitulo, Titulo } from "@/components/ui";
+import { cn, ImagemCarregavel, LinkSeta, LinkTexto, Rotulo, Subtitulo, Titulo } from "@/components/ui";
 import { ano, dia, mesCurto, semMarcacao } from "@/lib/noticias/formatar";
 import type { Noticia } from "@/lib/noticias/tipos";
 import { CapaPadrao } from "./CapaPadrao";
@@ -41,12 +40,9 @@ export function ItemNoticia({ noticia, italico = false }: ItemNoticiaProps) {
               "text-[clamp(0.875rem,1.2vw_+_0.4rem,1.375rem)] leading-[1.25] italic tracking-[-0.01em] max-sm:line-clamp-3",
           )}
         >
-          <Link
-            href={href}
-            className="underline decoration-transparent decoration-1 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-current after:absolute after:inset-0"
-          >
+          <LinkTexto href={href} className="after:absolute after:inset-0">
             {semMarcacao(noticia.titulo)}
-          </Link>
+          </LinkTexto>
         </Titulo>
         <Subtitulo className="hidden leading-[1.3] sm:block">{semMarcacao(noticia.resumo)}</Subtitulo>
       </div>

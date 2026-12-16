@@ -1,8 +1,7 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Revelar } from "@/components/animacao";
 import { Fachada } from "@/components/fachada";
-import { Container, Rotulo, Texto, Titulo } from "@/components/ui";
+import { Container, LinkTexto, Rotulo, Texto, Titulo } from "@/components/ui";
 import { BIBLIOTECA } from "@/conteudo/biblioteca";
 import { LINKS_INSTITUCIONAIS, NAVEGACAO_RODAPE } from "@/conteudo/navegacao";
 
@@ -16,9 +15,6 @@ function ColunaRodape({ titulo, children }: { titulo: string; children: ReactNod
     </div>
   );
 }
-
-const estiloLink =
-  "underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-300 hover:text-vinho hover:decoration-current";
 
 export function Rodape() {
   const { endereco, contato, funcionamento } = BIBLIOTECA;
@@ -48,19 +44,19 @@ export function Rodape() {
 
         <ColunaRodape titulo="Fale com a gente">
           <p>
-            <a href={contato.whatsappLink} className={estiloLink}>
+            <LinkTexto href={contato.whatsappLink} className="hover:text-vinho">
               WhatsApp {contato.whatsapp}
-            </a>
+            </LinkTexto>
           </p>
           <p>
-            <a href={`mailto:${contato.email}`} className={estiloLink}>
+            <LinkTexto href={`mailto:${contato.email}`} className="hover:text-vinho">
               {contato.email}
-            </a>
+            </LinkTexto>
           </p>
           <p>
-            <Link href="/visitacao" className={estiloLink}>
+            <LinkTexto href="/visitacao" className="hover:text-vinho">
               Visitas e informações
-            </Link>
+            </LinkTexto>
           </p>
         </ColunaRodape>
 
@@ -69,9 +65,9 @@ export function Rodape() {
             <ul>
               {NAVEGACAO_RODAPE.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={estiloLink}>
+                  <LinkTexto href={item.href} className="hover:text-vinho">
                     {item.rotulo}
-                  </Link>
+                  </LinkTexto>
                 </li>
               ))}
             </ul>
@@ -88,9 +84,7 @@ export function Rodape() {
             {LINKS_INSTITUCIONAIS.map((item, i) => (
               <li key={item.href}>
                 {i > 0 && <span aria-hidden="true">· </span>}
-                <a href={item.href} className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-current">
-                  {item.rotulo}
-                </a>
+                <LinkTexto href={item.href}>{item.rotulo}</LinkTexto>
               </li>
             ))}
           </ul>

@@ -1,7 +1,7 @@
 import { Revelar } from "@/components/animacao";
 import { dividirPalavras } from "@/components/animacao/dividirPalavras";
 import { CORES_LIVRO, type CorLivro } from "@/components/livros";
-import { cn, renderizarMarcacao, Skeleton } from "@/components/ui";
+import { cn, renderizarMarcacao, Rotulo, Skeleton } from "@/components/ui";
 import { anoOuSemData, tamanhoArquivo, type Obra } from "@/lib/acervo";
 import { enfatizarFinal } from "@/lib/texto";
 import { AcoesObra } from "./AcoesObra";
@@ -22,9 +22,9 @@ function tamanhoDoTitulo(titulo: string) {
 function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex min-w-0 flex-col gap-[3px] sm:gap-2">
-      <dt className="font-texto text-[13px] leading-[17px] tracking-[0.077em] text-[#62564e] uppercase sm:text-sm sm:tracking-[0.16em]">
+      <Rotulo as="dt" tracos="nenhum" tom="cinza">
         {rotulo}
-      </dt>
+      </Rotulo>
       <dd className="font-titulo text-base leading-5 text-tinta sm:text-[15px]">{valor}</dd>
     </div>
   );
@@ -52,12 +52,10 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
           </h1>
         </Revelar>
 
-        <Revelar
-          as="p"
-          efeito="subir"
-          className="mt-2.5 font-texto text-[13px] leading-4 font-extralight tracking-[0.104em] text-[#62564e] uppercase sm:mt-5 sm:tracking-[0.16em]"
-        >
-          {categoria} · <span className="normal-case">{data}</span>
+        <Revelar efeito="subir" className="mt-2.5 sm:mt-5">
+          <Rotulo tracos="nenhum" tom="cinza">
+            {categoria} · <span className="normal-case">{data}</span>
+          </Rotulo>
         </Revelar>
 
         {obra.descricao && (

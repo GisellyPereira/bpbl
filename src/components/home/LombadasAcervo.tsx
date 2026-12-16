@@ -2,31 +2,51 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { Rotulo, cn } from "@/components/ui";
+import { Estante, LivroDaEstante } from "@/components/livros";
+import { cn, Rotulo } from "@/components/ui";
 import { OBRA_ABERTA_INICIAL, OBRAS_EM_DESTAQUE } from "@/conteudo/acervo";
 
 const ESCALA = 1.12;
 const ALTURA_ABERTA = Math.round(290 * ESCALA);
+const VAO = 4;
+const VISIVEIS_NO_CELULAR = 5;
+
+const fechada = (obra: (typeof OBRAS_EM_DESTAQUE)[number]) => Math.round(obra.lombada.largura * ESCALA);
+const aberta = (obra: (typeof OBRAS_EM_DESTAQUE)[number]) => Math.round(obra.larguraAberta * ESCALA);
+
+function larguraDaEstante(quantidade: number) {
+  const obras = OBRAS_EM_DESTAQUE.slice(0, quantidade);
+  const fechadas = obras.reduce((total, obra) => total + fechada(obra), 0);
+  const maiorAbertura = Math.max(...obras.map((obra) => aberta(obra) - fechada(obra)));
+  return fechadas + maiorAbertura + VAO * (obras.length - 1);
+}
+
+const ESCALA_DA_ESTANTE = {
+  "--largura-celular": larguraDaEstante(VISIVEIS_NO_CELULAR),
+  "--largura": larguraDaEstante(OBRAS_EM_DESTAQUE.length),
+} as CSSProperties;
 
 export function LombadasAcervo() {
-  const [aberta, setAberta] = useState(OBRA_ABERTA_INICIAL);
+  const [abertaAgora, setAberta] = useState(OBRA_ABERTA_INICIAL);
 
   return (
-    <ul className="flex items-end gap-1" style={{ height: ALTURA_ABERTA }}>
+    <Estante
+      atraso={500}
+      className="mx-auto w-max [font-size:min(1px,calc(100cqw/var(--largura-celular)))] md:[font-size:min(1px,calc(100cqw/var(--largura)))]"
+      estilo={ESCALA_DA_ESTANTE}
+      classeLista="gap-[4em]"
+      estiloLista={{ height: `${ALTURA_ABERTA}em` }}
+    >
       {OBRAS_EM_DESTAQUE.map((obra, i) => {
-        const estaAberta = i === aberta;
-        const larguraAberta = Math.round(obra.larguraAberta * ESCALA);
+        const estaAberta = i === abertaAgora;
+        const larguraAberta = aberta(obra);
         const corTexto = obra.texto === "claro" ? "text-creme" : "text-tinta";
 
         return (
-          <li
+          <LivroDaEstante
             key={obra.titulo}
-            data-livro
-            className={cn(
-              "h-full content-end",
-              i > 4 && "max-md:hidden",
-            )}
-            style={{ "--i": i } as CSSProperties}
+            indice={i}
+            className={cn("h-full content-end", i >= VISIVEIS_NO_CELULAR && "max-md:hidden")}
           >
             <Link
               href={obra.href}
@@ -42,18 +62,14 @@ export function LombadasAcervo() {
               )}
               style={{
                 backgroundColor: obra.cor,
-                width: estaAberta
-                  ? larguraAberta
-                  : Math.round(obra.lombada.largura * ESCALA),
-                height: estaAberta
-                  ? ALTURA_ABERTA
-                  : Math.round(obra.lombada.altura * ESCALA),
+                width: `${estaAberta ? larguraAberta : fechada(obra)}em`,
+                height: `${estaAberta ? ALTURA_ABERTA : Math.round(obra.lombada.altura * ESCALA)}em`,
               }}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute top-[18px] left-1/2 -translate-x-1/2 font-titulo text-[15px] whitespace-nowrap transition-opacity ease-out [writing-mode:vertical-rl]",
+                  "absolute top-[1.2em] left-1/2 -translate-x-1/2 font-titulo text-[15em] whitespace-nowrap transition-opacity ease-out [writing-mode:vertical-rl]",
                   estaAberta
                     ? "opacity-0 duration-200"
                     : "opacity-100 duration-500 delay-300",
@@ -65,27 +81,27 @@ export function LombadasAcervo() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute inset-0 flex flex-col justify-between pt-7 pr-6 pb-8 pl-8 transition-opacity ease-out",
+                  "absolute inset-0 flex flex-col justify-between pt-[28em] pr-[24em] pb-[32em] pl-[32em] transition-opacity ease-out",
                   estaAberta
                     ? "opacity-100 duration-500 delay-300"
                     : "pointer-events-none opacity-0 duration-200",
                 )}
-                style={{ width: larguraAberta }}
+                style={{ width: `${larguraAberta}em` }}
               >
-                <Rotulo as="span" tracos="nenhum" tom="herdar">
+                <Rotulo as="span" tracos="nenhum" tom="herdar" className="text-[12em] sm:text-[12em]">
                   {obra.categoria}
                 </Rotulo>
-                <span className="w-44 font-titulo text-[28px] leading-[1.15]">
+                <span className="w-[6.29em] font-titulo text-[28em] leading-[1.15]">
                   {obra.titulo}
                 </span>
-                <span className="font-texto text-[15px] whitespace-nowrap">
+                <span className="font-texto text-[15em] whitespace-nowrap">
                   Abrir no Acervo →
                 </span>
               </span>
             </Link>
-          </li>
+          </LivroDaEstante>
         );
       })}
-    </ul>
+    </Estante>
   );
 }

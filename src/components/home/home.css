@@ -158,26 +158,3 @@
     scale: none;
   }
 }
-
-.livros-acervo ul {
-  width: max-content;
-  margin-inline: auto;
-}
-
-@media (max-width: 639px) {
-  .livros-acervo ul {
-    zoom: 0.55;
-  }
-}
-
-@media (max-width: 359px) {
-  .livros-acervo ul {
-    zoom: 0.45;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .livros-acervo ul {
-    zoom: 0.78;
-  }
-}

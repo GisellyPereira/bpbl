@@ -8,9 +8,10 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/components/ui";
+import { cn, Rotulo } from "@/components/ui";
 import { BIBLIOTECA } from "@/conteudo/biblioteca";
 import { NAVEGACAO_PRINCIPAL } from "@/conteudo/navegacao";
 import { IconeInstagram } from "./IconeInstagram";
@@ -24,10 +25,16 @@ type FitaDaPaginaProps = {
 };
 
 function FitaDaPagina({ href, rotulo }: FitaDaPaginaProps) {
-  const [primeira] = useState(href);
+  const [anterior, setAnterior] = useState(href);
+  const [trocou, setTrocou] = useState(false);
+  if (href !== anterior) {
+    setAnterior(href);
+    setTrocou(true);
+  }
+
   return (
     <div className="marcador-entrada fixed top-0 right-[78px] z-40 hidden lg:block">
-      <div key={href} className={cn(href !== primeira && "marcador-troca")}>
+      <div key={href} className={cn(trocou && "marcador-troca")}>
         <MarcadorPagina rotulo={rotulo} />
       </div>
     </div>
@@ -60,6 +67,20 @@ function useMontado() {
   );
 }
 
+function useEntradaAoTrocarDePagina(caminho: string, barra: RefObject<HTMLElement | null>) {
+  const anterior = useRef(caminho);
+
+  useEffect(() => {
+    if (anterior.current === caminho) return;
+    anterior.current = caminho;
+    const cabecalho = barra.current?.closest("header");
+    if (!cabecalho) return;
+    cabecalho.classList.remove("cabecalho-entrada");
+    void cabecalho.offsetWidth;
+    cabecalho.classList.add("cabecalho-entrada");
+  }, [caminho, barra]);
+}
+
 function estaAtivo(caminho: string, href: string) {
   return href === "/" ? caminho === "/" : caminho.startsWith(href);
 }
@@ -68,6 +89,7 @@ export function Navegacao() {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
   const barra = useSombraAoRolar();
+  useEntradaAoTrocarDePagina(caminho, barra);
   const atual = NAVEGACAO_PRINCIPAL.find((item) =>
     estaAtivo(caminho, item.href),
   );
@@ -202,9 +224,9 @@ export function Navegacao() {
                 className="menu-movel-item mt-auto flex items-center justify-between gap-4 pt-10"
                 style={{ "--i": NAVEGACAO_PRINCIPAL.length } as CSSProperties}
               >
-                <p className="font-texto text-[11px] uppercase tracking-[0.18em] text-cinza">
+                <Rotulo tracos="nenhum" tom="cinza">
                   {BIBLIOTECA.subtitulo}
-                </p>
+                </Rotulo>
                 <a
                   href={BIBLIOTECA.contato.instagram}
                   target="_blank"

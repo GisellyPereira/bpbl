@@ -1,14 +1,10 @@
 import Link from "next/link";
 import { Revelar } from "@/components/animacao";
-import { cn, LinkSeta, Titulo } from "@/components/ui";
+import { cn, LinkSeta, Rotulo, Titulo } from "@/components/ui";
 import { dataCurta, semMarcacao } from "@/lib/noticias/formatar";
 import type { Noticia } from "@/lib/noticias/tipos";
 
-const COR_CATEGORIA: Record<string, string> = {
-  "novas-aquisicoes": "border-amarelo",
-  aviso: "border-vinho",
-  comunicado: "border-vinho",
-};
+const CORES = ["border-amarelo", "border-vinho", "border-marrom"];
 
 export function NaMesmaEstante({ noticias }: { noticias: Noticia[] }) {
   if (!noticias.length) return null;
@@ -27,18 +23,18 @@ export function NaMesmaEstante({ noticias }: { noticias: Noticia[] }) {
       </div>
 
       <ul className="mt-6 grid gap-8 sm:mt-8 md:grid-cols-3">
-        {noticias.map((noticia) => (
+        {noticias.map((noticia, indice) => (
           <Revelar as="li" efeito="subir" key={noticia.slug}>
             <Link
               href={`/noticias/${noticia.slug}`}
               className={cn(
                 "group flex h-full flex-col gap-2 border-t-[3px] pt-5",
-                COR_CATEGORIA[noticia.categoria.slug] ?? "border-marrom",
+                CORES[indice % CORES.length],
               )}
             >
-              <span className="font-texto text-[12px] tracking-[0.14em] text-cinza uppercase sm:text-[13px]">
-                {[noticia.categoria.nome, dataCurta(noticia.data)].filter(Boolean).join(" · ")}
-              </span>
+              <Rotulo as="span" tracos="nenhum" tom="cinza">
+                {dataCurta(noticia.data)}
+              </Rotulo>
               <span className="font-titulo text-[clamp(1.125rem,1.53vw,1.375rem)] leading-[1.3] text-tinta underline decoration-transparent decoration-1 underline-offset-4 transition-[text-decoration-color] duration-300 [overflow-wrap:break-word] group-hover:decoration-current">
                 {semMarcacao(noticia.titulo)}
               </span>

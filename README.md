@@ -90,6 +90,13 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `SetaVoltar` | seta do link "Voltar" (Figma)                                                    |
 | `LinkVoltar` | "Voltar" das páginas de detalhe: volta para onde a pessoa estava (com a rolagem); sem histórico, vai para `href` |
 | `TextoRico`  | texto com `*itálico*`, `**negrito**`, `[links](/caminho)` e links/e-mails soltos  |
+| `LinkTexto`  | link de texto: `sublinhado="ao-passar"` (padrão) ou `"sempre"` (vinho, o sublinhado some ao passar); `classeLinkTexto` para botões |
+| `CabecalhoSecao` | rótulo + título (`bloco`) de seção; `subtitulo`, `tracos`, `centralizado`, `classeTitulo` |
+| `EmConstrucao` | página "Fazendo essa página" |
+
+Livros (`@/components/livros`): `CapaLivro` (capa plana), `CapaFlutuante` (capa com sombra que sobe ao passar o
+mouse, usada nos cartões do Acervo e no Regulamento), `Livro3D`, e `Estante` + `LivroDaEstante` (lista de livros que
+caem na prateleira; usada em Serviços, na Home e em Notícias).
 
 ## Animações (`@/components/animacao`)
 

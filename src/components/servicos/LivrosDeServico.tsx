@@ -63,7 +63,7 @@ function LivroDeServico({
       {fita && (
         <span
           aria-hidden="true"
-          className="absolute right-[110px] -bottom-[34px] h-14 w-[22px] bg-livro-amarelo"
+          className="absolute right-[60px] -bottom-[34px] sm:right-[110px] h-14 w-[22px] bg-livro-amarelo"
         />
       )}
       <span
@@ -132,7 +132,10 @@ export function LivrosDeServico() {
               <br /> grupo
             </em>
           </Titulo>
-          <Subtitulo tamanho="destaque" className="mt-3 max-w-[340px] text-white sm:mt-4">
+          <Subtitulo
+            tamanho="destaque"
+            className="mt-3 max-w-[340px] text-white sm:mt-4"
+          >
             {semQuebrarHifen(SALA_DE_ESTUDO.resumo)}
           </Subtitulo>
           <Texto tamanho="medio" className="mt-4 text-[#d8d0c3]">

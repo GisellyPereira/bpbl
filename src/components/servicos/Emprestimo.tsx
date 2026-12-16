@@ -1,7 +1,13 @@
 import { Revelar } from "@/components/animacao";
-import { Botao, cn, Container, Enfase, Texto } from "@/components/ui";
+import {
+  Botao,
+  CabecalhoSecao,
+  cn,
+  Container,
+  Enfase,
+  Texto,
+} from "@/components/ui";
 import { EMPRESTIMO } from "@/conteudo/servicos";
-import { CabecalhoSecao } from "./CabecalhoSecao";
 import { CantoSimples, CantoVoluta, Losango } from "./Ornamentos";
 
 const cabecalhos = ["Livros", "Prazo", "Renovações"];

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Revelar } from "@/components/animacao";
-import { Rotulo, TextoRico, Titulo } from "@/components/ui";
+import { LinkTexto, Rotulo, TextoRico, Titulo } from "@/components/ui";
 import { semMarcacao } from "@/lib/noticias/formatar";
 import type { Noticia } from "@/lib/noticias/tipos";
 import { CapaCartaz } from "./CapaCartaz";
@@ -40,12 +40,9 @@ export function DestaqueNoticia({ noticia }: { noticia: Noticia }) {
             id="titulo-destaque"
             className="text-[clamp(1.5rem,3.06vw,2.75rem)] leading-[1.15] tracking-normal"
           >
-            <Link
-              href={href}
-              className="underline decoration-transparent decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-300 hover:decoration-current"
-            >
+            <LinkTexto href={href} className="underline-offset-[6px]">
               {semMarcacao(noticia.titulo)}
-            </Link>
+            </LinkTexto>
           </Titulo>
         </Revelar>
 
@@ -56,12 +53,9 @@ export function DestaqueNoticia({ noticia }: { noticia: Noticia }) {
         </Revelar>
 
         <Revelar efeito="subir" atraso={350} className="mt-5 shrink-0">
-          <Link
-            href={href}
-            className="font-texto text-[17px] text-vinho underline decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-300 hover:decoration-transparent sm:text-lg"
-          >
+          <LinkTexto href={href} sublinhado="sempre" className="font-texto text-[17px] sm:text-lg">
             Ler a notícia
-          </Link>
+          </LinkTexto>
         </Revelar>
       </div>
     </article>

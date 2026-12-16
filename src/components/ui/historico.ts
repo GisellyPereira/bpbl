@@ -1,12 +1,23 @@
-let paginasAbertas = 0;
-let ultimaPagina = "";
+type Historico = { paginas: number; ultima: string };
+
+declare global {
+  interface Window {
+    __historicoBpbl?: Historico;
+  }
+}
+
+function historico() {
+  window.__historicoBpbl ??= { paginas: 0, ultima: "" };
+  return window.__historicoBpbl;
+}
 
 export function registrarPagina(endereco: string) {
-  if (endereco === ultimaPagina) return;
-  ultimaPagina = endereco;
-  paginasAbertas += 1;
+  const atual = historico();
+  if (endereco === atual.ultima) return;
+  atual.ultima = endereco;
+  atual.paginas += 1;
 }
 
 export function temPaginaAnterior() {
-  return paginasAbertas > 1;
+  return historico().paginas > 1;
 }

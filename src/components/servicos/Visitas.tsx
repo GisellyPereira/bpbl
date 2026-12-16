@@ -1,11 +1,16 @@
 import { Revelar } from "@/components/animacao";
-import { cn, Container, Enfase, Rotulo, Texto, Titulo } from "@/components/ui";
+import {
+  CabecalhoSecao,
+  cn,
+  Container,
+  Enfase,
+  LinkTexto,
+  Rotulo,
+  Texto,
+  Titulo,
+} from "@/components/ui";
 import { VISITAS } from "@/conteudo/servicos";
-import { CabecalhoSecao } from "./CabecalhoSecao";
 import { semQuebrarHifen } from "./semQuebra";
-
-const classeLink =
-  "self-start font-texto text-[15px] break-all text-vinho underline decoration-vinho/40 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-vinho sm:text-base";
 
 function Ingresso({
   visita,
@@ -40,9 +45,13 @@ function Ingresso({
           {visita.titulo}
         </Titulo>
         <Texto>{semQuebrarHifen(visita.texto)}</Texto>
-        <a href={visita.acao.href} className={classeLink}>
+        <LinkTexto
+          href={visita.acao.href}
+          sublinhado="sempre"
+          className="self-start font-texto text-[15px] break-all sm:text-base"
+        >
           {visita.acao.rotulo}
-        </a>
+        </LinkTexto>
       </div>
       <Rotulo
         as="span"
