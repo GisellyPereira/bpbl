@@ -102,6 +102,20 @@
     opacity: 1;
     transform: none;
   }
+
+  [data-revelar="selo"] {
+    scale: 0.35;
+    rotate: -16deg;
+    transition:
+      opacity 0.4s ease-out calc(var(--atraso, 0ms) + 0.35s),
+      scale 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--atraso, 0ms) + 0.35s),
+      rotate 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--atraso, 0ms) + 0.35s);
+  }
+
+  [data-revelar="selo"][data-visivel] {
+    scale: 1;
+    rotate: 0deg;
+  }
 }
 
 @keyframes entrar {

@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
-import { cn, ImagemCarregavel } from "@/components/ui";
+import { BotaoFecharDialogo, cn, Dialogo, ImagemCarregavel, useDialogo } from "@/components/ui";
 import { dataCurta } from "@/lib/noticias/formatar";
 import type { Imagem } from "@/lib/noticias/tipos";
 import { CapaCartaz } from "./CapaCartaz";
-import "./noticias.css";
 
 type CartazAmpliavelProps = {
   imagem?: Imagem & { legenda?: string };
@@ -15,19 +13,8 @@ type CartazAmpliavelProps = {
 };
 
 export function CartazAmpliavel({ imagem, titulo, data, className }: CartazAmpliavelProps) {
-  const dialogo = useRef<HTMLDialogElement>(null);
+  const { ref, abrir, fechar } = useDialogo();
   const proporcao = imagem ? imagem.largura / imagem.altura : 368 / 460;
-
-  const abrir = () => {
-    dialogo.current?.showModal();
-    window.dispatchEvent(new Event("rolagem:pausar"));
-  };
-
-  const fechar = () => dialogo.current?.close();
-
-  const fecharAoClicarFora = (evento: MouseEvent<HTMLDialogElement>) => {
-    if (evento.target === evento.currentTarget) fechar();
-  };
 
   if (!imagem) {
     return (
@@ -56,25 +43,10 @@ export function CartazAmpliavel({ imagem, titulo, data, className }: CartazAmpli
       </button>
       <figcaption className="font-texto text-sm text-cinza italic sm:text-[15px]">Cartaz publicado pela Biblioteca</figcaption>
 
-      <dialog
-        ref={dialogo}
-        aria-label={`Cartaz: ${titulo}`}
-        onClick={fecharAoClicarFora}
-        onClose={() => window.dispatchEvent(new Event("rolagem:retomar"))}
-        className="cartaz-dialogo"
-      >
+      <Dialogo ref={ref} rotulo={`Cartaz: ${titulo}`}>
         <div className="flex w-[min(480px,100%)] flex-col items-center gap-4">
           <div className="flex max-w-full flex-col items-end gap-2">
-            <button
-              type="button"
-              onClick={fechar}
-              className="-mr-2 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-texto text-[15px] text-papel/85 transition-colors duration-300 hover:bg-white/10 hover:text-papel"
-            >
-              Fechar
-              <span aria-hidden="true" className="text-xl leading-none">
-                ×
-              </span>
-            </button>
+            <BotaoFecharDialogo onFechar={fechar} className="-mr-2" />
             <ImagemCarregavel
               src={imagem.src}
               alt={imagem.alt}
@@ -94,7 +66,7 @@ export function CartazAmpliavel({ imagem, titulo, data, className }: CartazAmpli
             )}
           </div>
         </div>
-      </dialog>
+      </Dialogo>
     </figure>
   );
 }

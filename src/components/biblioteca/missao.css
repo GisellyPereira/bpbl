@@ -10,22 +10,6 @@
       transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .missao .missao-selo {
-    opacity: 0;
-    scale: 0.35;
-    rotate: -16deg;
-    transition:
-      opacity 0.4s ease-out 0.35s,
-      scale 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s,
-      rotate 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
-  }
-
-  .missao[data-visivel] .missao-selo {
-    opacity: 1;
-    scale: 1;
-    rotate: 0deg;
-  }
-
   .missao .missao-rotulo {
     opacity: 0;
     letter-spacing: 0.7em;

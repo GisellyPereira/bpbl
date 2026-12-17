@@ -1,28 +1,40 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { apiConfigurada, buscarNaApi, desembrulhar, urlCompleta } from "@/lib/api/cliente";
+import { criarSlug, idDoSlug, semCaixaAlta } from "@/lib/texto";
 
 export type Foto = {
   id: string;
   src: string;
   largura: number;
   altura: number;
-  legenda?: string;
 };
 
 export type Album = {
   id: string;
+  slug: string;
   titulo: string;
-  descricao?: string;
-  capa?: Foto;
-  totalFotos: number;
-  fotos: Foto[];
   data?: string;
+  totalFotos: number;
+  capa?: Foto;
+  fotos: Foto[];
+};
+
+export type FiltrosGaleria = {
+  busca?: string;
+  pagina: number;
 };
 
 export type PaginaGaleria = {
   itens: Album[];
   pagina: number;
   totalPaginas: number;
+  total: number;
+};
+
+export type NumerosDaGaleria = {
+  total: number;
+  primeiroAno?: number;
+  ultimoAno?: number;
 };
 
 type FotoApi = {
@@ -30,77 +42,128 @@ type FotoApi = {
   url: string;
   largura?: number | null;
   altura?: number | null;
-  legenda?: string | null;
 };
 
 type AlbumApi = {
   id: string | number;
   titulo: string;
-  descricao?: string | null;
-  capa?: FotoApi | string | null;
-  total_fotos?: number | null;
-  total_de_fotos?: number | null;
-  fotos?: FotoApi[] | null;
-  criado_em?: string | null;
   data?: string | null;
+  total_fotos?: number | null;
+  capa?: FotoApi | null;
+  fotos?: FotoApi[] | null;
 };
 
-function deFotoApi(dto: FotoApi): Foto {
-  return {
-    id: String(dto.id),
-    src: urlCompleta(dto.url) ?? dto.url,
-    largura: dto.largura ?? 1200,
-    altura: dto.altura ?? 900,
-    legenda: dto.legenda ?? undefined,
-  };
+type ListaApi = {
+  albuns?: AlbumApi[];
+  pagina?: number;
+  total_paginas?: number;
+  total_albuns?: number;
+};
+
+function deFotoApi(dto: FotoApi): Foto | null {
+  const src = urlCompleta(dto.url);
+  if (!src) return null;
+  return { id: String(dto.id), src, largura: dto.largura || 640, altura: dto.altura || 512 };
 }
 
 function deAlbumApi(dto: AlbumApi): Album {
-  const fotos = (dto.fotos ?? []).map(deFotoApi);
-  const capa =
-    typeof dto.capa === "string"
-      ? deFotoApi({ id: `${dto.id}-capa`, url: dto.capa })
-      : dto.capa
-        ? deFotoApi(dto.capa)
-        : fotos[0];
+  const titulo = semCaixaAlta(dto.titulo.trim());
+  const fotos = (dto.fotos ?? []).flatMap((foto) => deFotoApi(foto) ?? []);
   return {
     id: String(dto.id),
-    titulo: dto.titulo,
-    descricao: dto.descricao ?? undefined,
-    capa,
-    totalFotos: dto.total_fotos ?? dto.total_de_fotos ?? fotos.length,
+    slug: criarSlug(dto.id, titulo),
+    titulo,
+    data: dto.data?.slice(0, 10) || undefined,
+    totalFotos: dto.total_fotos ?? fotos.length,
+    capa: (dto.capa && deFotoApi(dto.capa)) || fotos[0],
     fotos,
-    data: (dto.data ?? dto.criado_em ?? undefined)?.slice(0, 10),
   };
 }
 
-export async function listarAlbuns(pagina = 1, busca?: string): Promise<PaginaGaleria> {
+type ParametrosDaUrl = Record<string, string | string[] | undefined>;
+
+const primeiro = (valor: string | string[] | undefined) => (Array.isArray(valor) ? valor[0] : valor);
+
+export function filtrosDaGaleria(parametros: ParametrosDaUrl): FiltrosGaleria {
+  const pagina = Number(primeiro(parametros.pagina));
+  return {
+    busca: primeiro(parametros.q)?.trim().slice(0, 255) || undefined,
+    pagina: Number.isInteger(pagina) && pagina > 0 ? pagina : 1,
+  };
+}
+
+const ALBUNS_POR_PAGINA = 12;
+
+async function paginaDaApi(pagina: number, busca?: string) {
   "use cache";
   cacheLife("hours");
   cacheTag("galeria");
 
-  if (!apiConfigurada) return { itens: [], pagina, totalPaginas: 1 };
-
   const parametros = new URLSearchParams({ pagina: String(pagina) });
   if (busca) parametros.set("busca", busca);
+  const dados = desembrulhar<ListaApi>(await buscarNaApi(`/api/v1/galeria?${parametros}`));
+  const itens = (dados?.albuns ?? []).map(deAlbumApi);
+  return { itens, total: dados?.total_albuns ?? itens.length };
+}
 
-  const dados = desembrulhar<AlbumApi[] | { itens: AlbumApi[]; pagina?: number; total_de_paginas?: number }>(
-    await buscarNaApi(`/api/v1/galeria?${parametros}`),
+export async function listarAlbuns({ busca, pagina }: FiltrosGaleria): Promise<PaginaGaleria> {
+  if (!apiConfigurada) return { itens: [], pagina, totalPaginas: 1, total: 0 };
+
+  const primeira = await paginaDaApi(1, busca);
+  const porPaginaDaApi = Math.max(1, primeira.itens.length);
+  const inicio = (pagina - 1) * ALBUNS_POR_PAGINA;
+  const fim = inicio + ALBUNS_POR_PAGINA;
+  const paginasDaApi = Array.from(
+    { length: Math.ceil(fim / porPaginaDaApi) - Math.floor(inicio / porPaginaDaApi) },
+    (_, indice) => Math.floor(inicio / porPaginaDaApi) + indice + 1,
   );
-  const itens = Array.isArray(dados) ? dados : (dados?.itens ?? []);
+  const lotes = await Promise.all(
+    paginasDaApi.map((numero) => (numero === 1 ? primeira : paginaDaApi(numero, busca))),
+  );
+  const deslocamento = (paginasDaApi[0] - 1) * porPaginaDaApi;
   return {
-    itens: itens.map(deAlbumApi),
-    pagina: Array.isArray(dados) ? pagina : (dados?.pagina ?? pagina),
-    totalPaginas: Array.isArray(dados) ? 1 : Math.max(1, dados?.total_de_paginas ?? 1),
+    itens: lotes.flatMap((lote) => lote.itens).slice(inicio - deslocamento, fim - deslocamento),
+    pagina,
+    totalPaginas: Math.max(1, Math.ceil(primeira.total / ALBUNS_POR_PAGINA)),
+    total: primeira.total,
   };
 }
 
-export async function buscarAlbum(id: string): Promise<Album | null> {
+const ano = (album?: Album) => (album?.data ? Number(album.data.slice(0, 4)) : undefined);
+
+export async function numerosDaGaleria(): Promise<NumerosDaGaleria> {
   "use cache";
   cacheLife("hours");
+  cacheTag("galeria");
+
+  if (!apiConfigurada) return { total: 0 };
+  const primeira = await listarAlbuns({ pagina: 1 });
+  const ultima =
+    primeira.totalPaginas > 1 ? await listarAlbuns({ pagina: primeira.totalPaginas }) : primeira;
+  const anos = [...primeira.itens, ...ultima.itens].flatMap((album) => ano(album) ?? []);
+  return {
+    total: primeira.total,
+    primeiroAno: anos.length ? Math.min(...anos) : undefined,
+    ultimoAno: anos.length ? Math.max(...anos) : undefined,
+  };
+}
+
+export async function buscarAlbum(slug: string): Promise<Album | null> {
+  "use cache";
+  cacheLife("hours");
+  const id = idDoSlug(slug);
   cacheTag("galeria", `album-${id}`);
 
   if (!apiConfigurada) return null;
   const dados = desembrulhar<AlbumApi>(await buscarNaApi(`/api/v1/galeria/${encodeURIComponent(id)}`));
   return dados ? deAlbumApi(dados) : null;
+}
+
+const SUGESTOES = 8;
+
+export async function sugerirAlbuns(busca: string): Promise<{ titulo: string; href: string }[]> {
+  const termo = busca.trim();
+  if (termo.length < 2 || !apiConfigurada) return [];
+  const { itens } = await paginaDaApi(1, termo);
+  return itens.slice(0, SUGESTOES).map((album) => ({ titulo: album.titulo, href: `/galeria/${album.slug}` }));
 }

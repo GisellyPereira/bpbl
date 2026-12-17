@@ -4,7 +4,6 @@ import { Estante, LivroDaEstante } from "@/components/livros";
 import { CabecalhoSecao, cn, LinkSeta } from "@/components/ui";
 import { dataCurta } from "@/lib/noticias/formatar";
 import type { Aquisicao } from "@/lib/noticias/tipos";
-import "./noticias.css";
 
 const LOMBADAS = [
   {

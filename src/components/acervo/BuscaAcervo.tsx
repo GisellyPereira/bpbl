@@ -1,12 +1,11 @@
 "use client";
 
 import { useCallback, useOptimistic, useState } from "react";
-import { CampoBusca, cn } from "@/components/ui";
+import { CampoBusca, cn, useTransicaoBusca } from "@/components/ui";
 import type { Categoria } from "@/lib/acervo";
 import { enderecoDoAcervo } from "./endereco";
 import { IconeFechar, IconeFiltros } from "./Icones";
 import { PainelCategorias } from "./PainelCategorias";
-import { useTransicaoAcervo } from "./TransicaoAcervo";
 
 type BuscaAcervoProps = {
   busca: string;
@@ -15,7 +14,7 @@ type BuscaAcervoProps = {
 };
 
 export function BuscaAcervo({ busca, categoria, categorias }: BuscaAcervoProps) {
-  const { navegar: navegarNoAcervo } = useTransicaoAcervo();
+  const { navegar: navegarNoAcervo } = useTransicaoBusca();
   const [categoriaVisivel, mostrarCategoria] = useOptimistic(categoria);
   const [termo, setTermo] = useState(busca);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);

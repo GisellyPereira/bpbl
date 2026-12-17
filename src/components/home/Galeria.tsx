@@ -59,7 +59,7 @@ export function Galeria() {
                   width={foto.largura}
                   height={foto.altura}
                   sizes="(min-width: 1024px) 24vw, 50vw"
-                  className="size-full object-cover transition-[opacity,scale] duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                  className="size-full object-cover object-[center_30%] transition-[opacity,scale] duration-[1.2s] ease-out group-hover:scale-[1.04]"
                 />
               </div>
             ))}

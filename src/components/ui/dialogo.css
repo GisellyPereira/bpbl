@@ -1,4 +1,4 @@
-.cartaz-dialogo {
+.dialogo {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -17,22 +17,22 @@
   justify-content: center;
 }
 
-.cartaz-dialogo[open] {
+.dialogo[open] {
   display: flex;
 }
 
-.cartaz-dialogo > div {
+.dialogo > div {
   cursor: auto;
 }
 
-.cartaz-dialogo::backdrop {
+.dialogo::backdrop {
   background: rgb(20 17 15 / 0.92);
   backdrop-filter: blur(4px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cartaz-dialogo,
-  .cartaz-dialogo::backdrop {
+  .dialogo,
+  .dialogo::backdrop {
     transition:
       opacity 0.35s ease-out,
       display 0.35s allow-discrete,
@@ -40,27 +40,27 @@
     opacity: 0;
   }
 
-  .cartaz-dialogo > div {
+  .dialogo > div {
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     transform: translateY(14px) scale(0.97);
   }
 
-  .cartaz-dialogo[open],
-  .cartaz-dialogo[open]::backdrop {
+  .dialogo[open],
+  .dialogo[open]::backdrop {
     opacity: 1;
   }
 
-  .cartaz-dialogo[open] > div {
+  .dialogo[open] > div {
     transform: none;
   }
 
   @starting-style {
-    .cartaz-dialogo[open],
-    .cartaz-dialogo[open]::backdrop {
+    .dialogo[open],
+    .dialogo[open]::backdrop {
       opacity: 0;
     }
 
-    .cartaz-dialogo[open] > div {
+    .dialogo[open] > div {
       transform: translateY(14px) scale(0.97);
     }
   }

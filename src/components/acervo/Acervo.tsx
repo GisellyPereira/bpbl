@@ -1,14 +1,21 @@
 import { Suspense } from "react";
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, Paginacao, Skeleton, Titulo } from "@/components/ui";
+import {
+  Container,
+  Enfase,
+  Paginacao,
+  ResultadosEmEspera,
+  RolarParaAncora,
+  Skeleton,
+  Titulo,
+  TransicaoBusca,
+} from "@/components/ui";
 import { buscarCategoria, listarCategorias, obrasDoAcervo, type FiltrosAcervo } from "@/lib/acervo";
 import { BuscaAcervo } from "./BuscaAcervo";
 import { enderecoDoAcervo } from "./endereco";
 import { EsqueletoGrade, GradeObras } from "./GradeObras";
 import { NenhumaObra } from "./NenhumaObra";
 import { EsqueletoNumeros, NumerosAcervo } from "./NumerosAcervo";
-import { RolarParaAncora } from "./RolarParaAncora";
-import { ResultadosEmEspera, TransicaoAcervo } from "./TransicaoAcervo";
 
 type AcervoProps = {
   filtros: Promise<FiltrosAcervo>;
@@ -77,7 +84,7 @@ async function Resultados({ filtros: filtrosDaUrl }: AcervoProps) {
 
 export function Acervo({ filtros }: AcervoProps) {
   return (
-    <TransicaoAcervo>
+    <TransicaoBusca>
       <div className="pb-20 sm:pb-28">
         <Container>
           <header className="flex flex-col items-center pt-9 text-center sm:pt-16 lg:pt-[105px]">
@@ -126,6 +133,6 @@ export function Acervo({ filtros }: AcervoProps) {
           </section>
         </Container>
       </div>
-    </TransicaoAcervo>
+    </TransicaoBusca>
   );
 }

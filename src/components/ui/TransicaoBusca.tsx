@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useTransition, type ReactNode } from "react";
-import { cn } from "@/components/ui";
+import { cn } from "./cn";
 
 type Transicao = {
   pendente: boolean;
@@ -11,7 +11,7 @@ type Transicao = {
 
 const Contexto = createContext<Transicao | null>(null);
 
-export function TransicaoAcervo({ children }: { children: ReactNode }) {
+export function TransicaoBusca({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
 
@@ -24,14 +24,14 @@ export function TransicaoAcervo({ children }: { children: ReactNode }) {
   return <Contexto value={{ pendente, navegar }}>{children}</Contexto>;
 }
 
-export function useTransicaoAcervo() {
+export function useTransicaoBusca() {
   const transicao = useContext(Contexto);
-  if (!transicao) throw new Error("useTransicaoAcervo precisa estar dentro de TransicaoAcervo");
+  if (!transicao) throw new Error("useTransicaoBusca precisa estar dentro de TransicaoBusca");
   return transicao;
 }
 
 export function ResultadosEmEspera({ children }: { children: ReactNode }) {
-  const { pendente } = useTransicaoAcervo();
+  const { pendente } = useTransicaoBusca();
   return (
     <div
       aria-busy={pendente}

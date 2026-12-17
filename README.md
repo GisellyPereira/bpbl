@@ -84,7 +84,7 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `Enfase`     | itálico; `vinho` para a cor de destaque                                          |
 | `Rotulo`     | texto com travessão; `centralizado`                                              |
 | `LinkSeta`   | link com seta →                                                                  |
-| `CampoBusca` | busca única do site (Home e Acervo): sugestões, "x" para limpar; `onPesquisar`, `termo`/`onTermo`, `sugestoes` (`null` desliga), `antesDoCampo`, `aoLado` |
+| `CampoBusca` | busca única do site (Home, Acervo e Galeria): sugestões, "x" para limpar; `onPesquisar`, `termo`/`onTermo`, `sugestoes` (`null` desliga), `antesDoCampo`, `aoLado` |
 | `Container`  | largura máxima de 1200px com margens laterais; `as` para trocar a tag            |
 | `Paginacao`  | `pagina`, `totalPaginas`, `href(numero)`, `rotulo`; usada em Notícias e no Acervo |
 | `SetaVoltar` | seta do link "Voltar" (Figma)                                                    |
@@ -93,6 +93,11 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `LinkTexto`  | link de texto: `sublinhado="ao-passar"` (padrão) ou `"sempre"` (vinho, o sublinhado some ao passar); `classeLinkTexto` para botões |
 | `CabecalhoSecao` | rótulo + título (`bloco`) de seção; `subtitulo`, `tracos`, `centralizado`, `classeTitulo` |
 | `EmConstrucao` | página "Fazendo essa página" |
+| `TransicaoBusca` | envolve uma página com busca: `useTransicaoBusca().navegar(endereco)` troca os resultados no lugar e `ResultadosEmEspera` os esmaece enquanto carregam (Acervo e Galeria) |
+| `RolarParaAncora` | rola até a âncora da URL (ex. `#albuns`) só se ela não estiver à vista |
+| `NadaEncontrado` | estado vazio da busca: `titulo`, texto e `ilustracao` opcional |
+| `Dialogo` | janela sobre a página (`useDialogo()` dá `ref`, `abrir`, `fechar`); fecha ao clicar fora e pausa a rolagem; `BotaoFecharDialogo` |
+| `Selo` | selo BPBL vermelho centralizado na borda de cima de uma faixa, com a animação de entrada (Missão, álbum da Galeria) |
 
 Livros (`@/components/livros`): `CapaLivro` (capa plana), `CapaFlutuante` (capa com sombra que sobe ao passar o
 mouse, usada nos cartões do Acervo e no Regulamento), `Livro3D`, e `Estante` + `LivroDaEstante` (lista de livros que
@@ -177,7 +182,7 @@ Organização (as telas nunca chamam a API direto):
 src/lib/api/cliente.ts       fetch, senha do Apache, { success, data }, caminhos → URLs completas
 src/lib/noticias/            GET /api/v1/noticias  → listarNoticias, buscarNoticia, buscarDestaque...
 src/lib/acervo/              GET /api/v1/acervo(/id) → listarAcervo(filtros), buscarObra(id)
-src/lib/galeria/             GET /api/v1/galeria(/id) → listarAlbuns(pagina, busca), buscarAlbum(id)
+src/lib/galeria/             GET /api/v1/galeria(/id) → listarAlbuns({ busca, pagina }), numerosDaGaleria, buscarAlbum(slug)
 ```
 
 Cada área guarda as respostas em cache por horas, com as tags `noticias`, `acervo` e `galeria`.
@@ -262,7 +267,21 @@ Filtros na URL: `?q=termo&categoria=obras-raras&pagina=2` (a busca da home tamb�
 
 ### Galeria
 
-A camada está pronta (`src/lib/galeria`), mas `/galeria` ainda mostra só "Fazendo essa página" (`EmConstrucao`),
-assim como `/contatos` e `/acessibilidade`. O swagger não descreve
-o formato da lista de álbuns; `src/lib/galeria/index.ts` aceita `{ itens, pagina, total_de_paginas }`
-ou uma lista simples. Confira com a primeira resposta real.
+`GET /api/v1/galeria?pagina=N&busca=termo` devolve `{ albuns, pagina, total_paginas, total_albuns, por_pagina }`,
+sempre 8 álbuns por página, do mais recente para o mais antigo. Cada álbum tem `id`, `titulo`, `data`, `total_fotos`
+e `capa` (`url`, `largura`, `altura`). `GET /api/v1/galeria/{id}` traz o mesmo e mais `fotos` (todas de uma vez).
+
+- **`/galeria`** (Figma "Galeria — estilo Novas aquisições", busca pelo nome do álbum): 12 álbuns por página, montados
+  juntando páginas da API, em três colunas com alturas alternadas como no Figma (uma coluna no celular, duas a partir
+  de 480px). As colunas sempre terminam na mesma altura: o site escolhe o tamanho da última foto de cada coluna e
+  estica a que ficar mais curta. A busca sugere álbuns enquanto se digita (`/galeria/sugestoes`). A frase do topo traz o total e o período ("209 álbuns publicados entre 2016 e 2026"), lidos da primeira
+  e da última página; com pesquisa, quantos álbuns foram encontrados. A pesquisa troca os resultados no lugar.
+- **`/galeria/{id}-{titulo}`** (Figma "Álbum (detalhe)"): faixa bege com o selo, "Álbum:" e o nome, e as fotos em
+  linhas que ocupam a largura toda, no ritmo do Figma (2, 3, 2, 1 e 3 fotos por linha). A altura de cada linha é
+  calculada pelas proporções reais das fotos (`largura`/`altura` da API, em `src/components/galeria/mosaico.ts`), então
+  as fotos aparecem inteiras ou quase: uma foto em pé nunca vai para um espaço largo, a linha ganha mais uma foto.
+  Quando ainda é preciso cortar um pouco, o corte fica mais embaixo (ponto a 30% do topo), para não cortar cabeças.
+  A última linha é redistribuída com a penúltima para o mosaico sempre terminar nivelado. No celular vale a mesma
+  regra, com 1 a 3 fotos por linha. Mostra 33 fotos e "Carregar mais" acrescenta outras 33. Clicar numa foto abre a
+  foto ampliada, com contador, setas, teclado (← →) e gesto de arrastar no celular.
+- Títulos em CAIXA ALTA viram caixa normal, como nas notícias.

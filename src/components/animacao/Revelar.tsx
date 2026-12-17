@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 
-export type EfeitoRevelar = "subir" | "esquerda" | "escala" | "desfoque" | "texto" | "livros";
+export type EfeitoRevelar = "subir" | "esquerda" | "escala" | "desfoque" | "texto" | "livros" | "selo";
 
 type RevelarProps = {
   as?: ElementType;

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Revelar } from "@/components/animacao";
 import { dividirPalavras } from "@/components/animacao/dividirPalavras";
+import { Selo } from "@/components/ui";
 import "./missao.css";
 
 export function MissaoBiblioteca() {
@@ -10,9 +10,7 @@ export function MissaoBiblioteca() {
         efeito="texto"
         className="missao relative mx-auto max-w-[1124px] rounded-[20px] bg-[#efebe4] px-5 pt-[84px] pb-14 text-center sm:rounded-[27px] sm:px-10 sm:pt-[120px] sm:pb-24 lg:pt-[148px] lg:pb-[150px]"
       >
-        <span className="missao-selo absolute top-0 left-1/2 block w-[71px] -translate-x-1/2 -translate-y-1/2 sm:w-[95px]">
-          <Image src="/ornamentos/selo-bpbl.svg" alt="" width={95} height={122} className="block h-auto w-full" />
-        </span>
+        <Selo />
 
         <h2
           id="titulo-missao"
