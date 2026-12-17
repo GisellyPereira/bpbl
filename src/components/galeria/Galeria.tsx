@@ -6,7 +6,6 @@ import {
   Paginacao,
   ResultadosEmEspera,
   RolarParaAncora,
-  Skeleton,
   TransicaoBusca,
 } from "@/components/ui";
 import { listarAlbuns, numerosDaGaleria, type FiltrosGaleria } from "@/lib/galeria";
@@ -103,7 +102,7 @@ export function Galeria({ filtros }: GaleriaProps) {
             </CabecalhoGaleria>
 
             <Revelar efeito="subir" className="relative z-20 mt-6 w-full sm:mt-[37px]">
-              <Suspense fallback={<Skeleton className="mx-auto h-[46px] w-full max-w-[780px] rounded-[10px] sm:h-[58px]" />}>
+              <Suspense fallback={<BuscaGaleria busca="" />}>
                 <Busca filtros={filtros} />
               </Suspense>
             </Revelar>

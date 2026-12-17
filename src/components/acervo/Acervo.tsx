@@ -6,7 +6,6 @@ import {
   Paginacao,
   ResultadosEmEspera,
   RolarParaAncora,
-  Skeleton,
   Titulo,
   TransicaoBusca,
 } from "@/components/ui";
@@ -24,10 +23,6 @@ type AcervoProps = {
 async function Busca({ filtros }: AcervoProps) {
   const { busca = "", categoria } = await filtros;
   return <BuscaAcervo busca={busca} categoria={categoria} categorias={await listarCategorias()} />;
-}
-
-function EsqueletoBusca() {
-  return <Skeleton className="mx-auto h-[46px] w-full max-w-[780px] rounded-[10px] sm:h-[58px]" />;
 }
 
 const DESCRICAO_GERAL =
@@ -98,7 +93,7 @@ export function Acervo({ filtros }: AcervoProps) {
             </Revelar>
 
             <Revelar efeito="subir" className="relative z-20 mt-5 w-full sm:mt-[41px]">
-              <Suspense fallback={<EsqueletoBusca />}>
+              <Suspense fallback={<BuscaAcervo busca="" categorias={[]} />}>
                 <Busca filtros={filtros} />
               </Suspense>
             </Revelar>
