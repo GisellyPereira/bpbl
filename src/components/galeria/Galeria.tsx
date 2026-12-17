@@ -77,9 +77,13 @@ async function Resultados({ filtros: filtrosDaUrl }: GaleriaProps) {
             />
           </Revelar>
         </>
-      ) : (
+      ) : filtros.busca ? (
         <NadaEncontrado titulo="Nenhum álbum encontrado">
           Nenhum álbum tem esse nome. Pesquise outro nome para continuar!
+        </NadaEncontrado>
+      ) : (
+        <NadaEncontrado titulo="Álbuns indisponíveis">
+          Não foi possível carregar os álbuns agora. Tente de novo em instantes.
         </NadaEncontrado>
       )}
     </>
