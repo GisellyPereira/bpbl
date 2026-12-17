@@ -18,7 +18,36 @@ const TONS = [
   [238, 230, 221],
 ];
 
-const tabela = (canal: number) => TONS.map((tom) => (tom[canal] / 255).toFixed(3)).join(" ");
+const PALETA = Array.from({ length: 256 }, (_, valor) => {
+  const posicao = (valor / 255) * (TONS.length - 1);
+  const inicio = Math.min(Math.floor(posicao), TONS.length - 2);
+  const fracao = posicao - inicio;
+  return TONS[inicio].map((tom, canal) =>
+    Math.round(tom + (TONS[inicio + 1][canal] - tom) * fracao),
+  );
+});
+
+function tingir(imagem: HTMLImageElement, tela: HTMLCanvasElement) {
+  tela.width = imagem.naturalWidth;
+  tela.height = imagem.naturalHeight;
+  const contexto = tela.getContext("2d", { willReadFrequently: true });
+  if (!contexto) return;
+  contexto.drawImage(imagem, 0, 0);
+  const pixels = contexto.getImageData(0, 0, tela.width, tela.height);
+  const dados = pixels.data;
+  for (let i = 0; i < dados.length; i += 4) {
+    const cor =
+      PALETA[
+        Math.round(
+          0.2126 * dados[i] + 0.7152 * dados[i + 1] + 0.0722 * dados[i + 2],
+        )
+      ];
+    dados[i] = cor[0];
+    dados[i + 1] = cor[1];
+    dados[i + 2] = cor[2];
+  }
+  contexto.putImageData(pixels, 0, 0);
+}
 
 const PINO = `
   <div class="mapa-pino">
@@ -55,13 +84,48 @@ export function MapaBiblioteca() {
         attributionControl: false,
       });
 
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(mapa);
-      L.control.zoom({ position: "bottomright", zoomInTitle: "Aproximar", zoomOutTitle: "Afastar" }).addTo(mapa);
-      L.control.attribution({ position: "bottomleft", prefix: false })
-        .addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>')
+      class CamadaTingida extends L.TileLayer {
+        createTile(
+          coordenadas: import("leaflet").Coords,
+          pronto: import("leaflet").DoneCallback,
+        ) {
+          const tela = document.createElement("canvas");
+          const imagem = new Image();
+          imagem.crossOrigin = "anonymous";
+          imagem.onload = () => {
+            tingir(imagem, tela);
+            pronto(undefined, tela);
+          };
+          imagem.onerror = () =>
+            pronto(new Error("Falha ao carregar o mapa"), tela);
+          imagem.src = this.getTileUrl(coordenadas);
+          return tela;
+        }
+      }
+
+      new CamadaTingida("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+      }).addTo(mapa);
+      L.control
+        .zoom({
+          position: "bottomright",
+          zoomInTitle: "Aproximar",
+          zoomOutTitle: "Afastar",
+        })
+        .addTo(mapa);
+      L.control
+        .attribution({ position: "bottomleft", prefix: false })
+        .addAttribution(
+          '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+        )
         .addTo(mapa);
       L.marker([latitude, longitude], {
-        icon: L.divIcon({ html: PINO, className: "", iconSize: [28, 38], iconAnchor: [14, 38] }),
+        icon: L.divIcon({
+          html: PINO,
+          className: "",
+          iconSize: [28, 38],
+          iconAnchor: [14, 38],
+        }),
         title: BIBLIOTECA.nome,
         keyboard: false,
       }).addTo(mapa);
@@ -74,26 +138,11 @@ export function MapaBiblioteca() {
   }, []);
 
   return (
-    <>
-      <svg aria-hidden="true" width="0" height="0" className="absolute">
-        <filter id="mapa-sepia" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"
-          />
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues={tabela(0)} />
-            <feFuncG type="table" tableValues={tabela(1)} />
-            <feFuncB type="table" tableValues={tabela(2)} />
-          </feComponentTransfer>
-        </filter>
-      </svg>
-      <div
-        ref={ref}
-        role="region"
-        aria-label={`Mapa interativo com a localização da ${BIBLIOTECA.nome}, no Centro de São Luís`}
-        className="mapa-biblioteca absolute inset-0 bg-[#ebe0d4]"
-      />
-    </>
+    <div
+      ref={ref}
+      role="region"
+      aria-label={`Mapa interativo com a localização da ${BIBLIOTECA.nome}, no Centro de São Luís`}
+      className="mapa-biblioteca absolute inset-0 bg-[#ebe0d4]"
+    />
   );
 }

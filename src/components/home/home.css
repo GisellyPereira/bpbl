@@ -49,10 +49,6 @@
   }
 }
 
-.mapa-biblioteca .leaflet-tile-pane {
-  filter: url(#mapa-sepia);
-}
-
 .mapa-biblioteca.leaflet-container {
   background: #ebe0d4;
   font-family: var(--font-texto);
