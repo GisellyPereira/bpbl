@@ -101,9 +101,15 @@ async function paginaDaApi(pagina: number, busca?: string) {
 
   const parametros = new URLSearchParams({ pagina: String(pagina) });
   if (busca) parametros.set("busca", busca);
-  const dados = desembrulhar<ListaApi>(await buscarNaApi(`/api/v1/galeria?${parametros}`));
-  const itens = (dados?.albuns ?? []).map(deAlbumApi);
-  return { itens, total: dados?.total_albuns ?? itens.length };
+  try {
+    const dados = desembrulhar<ListaApi>(await buscarNaApi(`/api/v1/galeria?${parametros}`));
+    const itens = (dados?.albuns ?? []).map(deAlbumApi);
+    return { itens, total: dados?.total_albuns ?? itens.length };
+  } catch (erro) {
+    console.error("[galeria] Falha ao buscar /api/v1/galeria:", erro);
+    cacheLife("minutes");
+    return { itens: [], total: 0 };
+  }
 }
 
 export async function listarAlbuns({ busca, pagina }: FiltrosGaleria): Promise<PaginaGaleria> {
@@ -155,8 +161,14 @@ export async function buscarAlbum(slug: string): Promise<Album | null> {
   cacheTag("galeria", `album-${id}`);
 
   if (!apiConfigurada) return null;
-  const dados = desembrulhar<AlbumApi>(await buscarNaApi(`/api/v1/galeria/${encodeURIComponent(id)}`));
-  return dados ? deAlbumApi(dados) : null;
+  try {
+    const dados = desembrulhar<AlbumApi>(await buscarNaApi(`/api/v1/galeria/${encodeURIComponent(id)}`));
+    return dados ? deAlbumApi(dados) : null;
+  } catch (erro) {
+    console.error(`[galeria] Falha ao buscar /api/v1/galeria/${id}:`, erro);
+    cacheLife("minutes");
+    return null;
+  }
 }
 
 const SUGESTOES = 8;
