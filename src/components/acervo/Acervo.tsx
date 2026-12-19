@@ -101,7 +101,7 @@ export function Acervo({ filtros }: AcervoProps) {
             <Revelar
               as="p"
               efeito="subir"
-              className="mt-6 max-w-[448px] font-texto text-[15px] leading-[1.35] font-extralight text-[#7d746f] sm:mt-[41px] sm:text-[14.6px] sm:leading-[21px]"
+              className="mt-6 max-w-[448px] font-texto text-[0.9375rem] leading-[1.35] font-extralight text-[#7d746f] sm:mt-[41px] sm:text-[0.9125rem] sm:leading-[1.3125rem]"
             >
               <Suspense fallback={DESCRICAO_GERAL}>
                 <Descricao filtros={filtros} />

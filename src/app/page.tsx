@@ -1,4 +1,4 @@
-import { AcervoDigital, AcervoHistorico, Andares, Galeria, Hero, Noticias, Visita } from "@/components/home";
+import { AcervoDigital, AcervoHistorico, Andares, Colecoes, Galeria, Hero, Noticias, Visita } from "@/components/home";
 import "@/components/home/home.css";
 
 export default function Home() {
@@ -6,8 +6,9 @@ export default function Home() {
     <>
       <Hero />
       <AcervoDigital />
-      <AcervoHistorico />
+      <Colecoes />
       <Andares />
+      <AcervoHistorico />
       <Visita />
       <Noticias />
       <Galeria />

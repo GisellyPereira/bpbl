@@ -28,7 +28,7 @@ export function DestaqueNoticia({ noticia }: { noticia: Noticia }) {
         className="flex min-w-0 flex-col items-start md:min-h-0 md:self-stretch md:justify-center md:[contain:size] lg:max-w-[560px]"
       >
         <Revelar efeito="subir" className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
-          <Rotulo tracos="nenhum" className="text-[12px] tracking-[0.16em] sm:text-sm sm:tracking-[0.16em]">
+          <Rotulo tracos="nenhum" className="text-[0.75rem] tracking-[0.16em] sm:text-sm sm:tracking-[0.16em]">
             {noticia.categoria.nome}
           </Rotulo>
           <CarimboData data={noticia.data} />
@@ -53,7 +53,7 @@ export function DestaqueNoticia({ noticia }: { noticia: Noticia }) {
         </Revelar>
 
         <Revelar efeito="subir" atraso={350} className="mt-5 shrink-0">
-          <LinkTexto href={href} sublinhado="sempre" className="font-texto text-[17px] sm:text-lg">
+          <LinkTexto href={href} sublinhado="sempre" className="font-texto text-[1.0625rem] sm:text-lg">
             Ler a notícia
           </LinkTexto>
         </Revelar>

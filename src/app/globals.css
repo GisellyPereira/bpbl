@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../components/animacao/animacoes.css";
+@import "./contraste.css";
 
 @theme {
   --color-papel: #f4f1ec;
@@ -48,6 +49,10 @@
 }
 
 @layer base {
+  html {
+    font-size: calc(100% * var(--escala-texto, 1));
+  }
+
   body {
     background: var(--color-papel);
     color: var(--color-tinta);

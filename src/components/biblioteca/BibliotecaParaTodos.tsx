@@ -14,9 +14,9 @@ export function BibliotecaParaTodos() {
     <Container
       as="section"
       aria-labelledby="titulo-para-todos"
-      className="grid items-center gap-10 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-[154px] lg:pb-[120px] xl:grid-cols-[532px_520px] xl:justify-center xl:gap-[88px]"
+      className="grid items-center gap-10 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-[154px] lg:pb-[120px] md:grid-cols-[minmax(0,532fr)_minmax(0,520fr)] md:gap-10 lg:justify-center lg:gap-[clamp(3rem,6vw,88px)] xl:grid-cols-[532px_520px]"
     >
-      <Revelar as="figure" efeito="escala" className="mx-auto flex w-full max-w-[600px] flex-col gap-3 xl:max-w-none">
+      <Revelar as="figure" efeito="escala" className="mx-auto flex w-full max-w-[600px] flex-col gap-3 md:max-w-none">
         <div className="relative aspect-[532/399] w-full overflow-hidden rounded bg-slot">
           <ImagemCarregavel
             src="/imagens/biblioteca/estantes-acessibilidade.jpg"
@@ -28,14 +28,14 @@ export function BibliotecaParaTodos() {
           />
         </div>
         <figcaption>
-          <Texto tom="cinza" className="text-[13px] italic">
+          <Texto tom="cinza" className="text-[0.8125rem] italic">
             Auditório, com os retratos dos antigos diretores. 193 anos da
             Biblioteca, 2024.
           </Texto>
         </figcaption>
       </Revelar>
 
-      <div className="mx-auto flex w-full max-w-[600px] flex-col items-start gap-4 xl:max-w-none">
+      <div className="mx-auto flex w-full max-w-[600px] flex-col items-start gap-4 md:max-w-none">
         <Revelar efeito="texto">
           <Titulo id="titulo-para-todos" className="text-[clamp(1.625rem,3.2vw,2.875rem)] leading-[1.1] text-wrap">
             <span className="font-medium">Uma biblioteca</span> <Enfase>para todos</Enfase>

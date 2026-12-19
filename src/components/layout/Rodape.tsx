@@ -3,7 +3,7 @@ import { Revelar } from "@/components/animacao";
 import { Fachada } from "@/components/fachada";
 import { Container, LinkTexto, Rotulo, Texto, Titulo } from "@/components/ui";
 import { BIBLIOTECA } from "@/conteudo/biblioteca";
-import { LINKS_INSTITUCIONAIS, NAVEGACAO_RODAPE } from "@/conteudo/navegacao";
+import { NAVEGACAO_RODAPE } from "@/conteudo/navegacao";
 
 function ColunaRodape({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -11,7 +11,7 @@ function ColunaRodape({ titulo, children }: { titulo: string; children: ReactNod
       <Rotulo as="h2" tracos="nenhum">
         {titulo}
       </Rotulo>
-      <div className="font-texto text-[15px] leading-[1.7] text-tinta sm:text-base [overflow-wrap:anywhere]">{children}</div>
+      <div className="font-texto text-[0.9375rem] leading-[1.7] text-tinta sm:text-base [overflow-wrap:anywhere]">{children}</div>
     </div>
   );
 }
@@ -54,7 +54,7 @@ export function Rodape() {
             </LinkTexto>
           </p>
           <p>
-            <LinkTexto href="/visitacao" className="hover:text-vinho">
+            <LinkTexto href="/contatos" className="hover:text-vinho">
               Visitas e informações
             </LinkTexto>
           </p>
@@ -79,15 +79,10 @@ export function Rodape() {
       <Container className="mt-8 sm:mt-10">
         <div className="flex flex-col gap-3 border-t border-linha pt-5 text-sm md:flex-row md:items-center md:justify-between">
           <p className="font-titulo font-semibold tracking-[0.08em] text-vinho">{BIBLIOTECA.sigla}</p>
+          <Texto tom="cinza" className="text-sm">
+            © Todos os direitos reservados ao Governo do Maranhão.
+          </Texto>
           <Texto className="text-sm">{BIBLIOTECA.orgao}</Texto>
-          <ul className="flex flex-wrap gap-x-1 font-texto text-vinho">
-            {LINKS_INSTITUCIONAIS.map((item, i) => (
-              <li key={item.href}>
-                {i > 0 && <span aria-hidden="true">· </span>}
-                <LinkTexto href={item.href}>{item.rotulo}</LinkTexto>
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
     </footer>

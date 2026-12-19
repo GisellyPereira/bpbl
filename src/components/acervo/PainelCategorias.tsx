@@ -24,7 +24,7 @@ function Radio({ marcado }: { marcado: boolean }) {
 export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCategoriasProps) {
   return (
     <div className="mt-2 rounded-md border border-pauta bg-[#fffdf8] px-3 pt-3 pb-1 xl:absolute xl:top-[7.5px] xl:left-[calc(100%+8px)] xl:z-40 xl:mt-0 xl:w-[242px] xl:rounded-[10px] xl:rounded-tl-md xl:border-0 xl:px-[9px] xl:pt-[52px] xl:pb-3 xl:shadow-[0_24px_30px_-28px_#2a201bcc]">
-      <p id="titulo-filtros" className="font-texto text-[17px] leading-none text-vinho xl:sr-only">
+      <p id="titulo-filtros" className="font-texto text-[1.0625rem] leading-none text-vinho xl:sr-only">
         Filtros
       </p>
       <div
@@ -43,7 +43,7 @@ export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCa
               aria-checked={marcada}
               onClick={() => onEscolher(categoria.slug)}
               className={cn(
-                "flex w-full items-center justify-between gap-4 py-2.5 text-left font-texto text-[14px] leading-[1.15] font-extralight transition-colors duration-300 hover:text-tinta xl:px-1.5 xl:py-[9px] xl:text-base xl:leading-[1.1]",
+                "flex w-full items-center justify-between gap-4 py-2.5 text-left font-texto text-[0.875rem] leading-[1.15] font-extralight transition-colors duration-300 hover:text-tinta xl:px-1.5 xl:py-[9px] xl:text-base xl:leading-[1.1]",
                 marcada ? "text-tinta" : "text-[#7d746f]",
               )}
             >

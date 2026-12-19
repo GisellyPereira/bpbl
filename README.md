@@ -26,7 +26,8 @@ src/
     biblioteca/        seções da página A Biblioteca
     livros/            capa de livro e livro 3D (usados na Biblioteca e no Acervo)
     noticias/          lista, notícia, estante de aquisições
-    acervo/            busca, filtros, grade de obras, ficha e leitor de PDF
+    acervo/            busca, filtros, grade de obras e ficha
+    leitor/            prévia de PDF (LeitorPdf) e PreviaPdf para qualquer link de PDF
   conteudo/            textos fixos (navegação, contato, acervo...)
   lib/api/             cliente da API do BPBL
   lib/noticias/        dados das notícias (API ou exemplos)
@@ -92,14 +93,18 @@ import { Botao, CampoBusca, Container, Enfase, LinkSeta, Paginacao, Rotulo, Titu
 | `TextoRico`  | texto com `*itálico*`, `**negrito**`, `[links](/caminho)` e links/e-mails soltos  |
 | `LinkTexto`  | link de texto: `sublinhado="ao-passar"` (padrão) ou `"sempre"` (vinho, o sublinhado some ao passar); `classeLinkTexto` para botões |
 | `CabecalhoSecao` | rótulo + título (`bloco`) de seção; `subtitulo`, `tracos`, `centralizado`, `classeTitulo` |
-| `EmConstrucao` | página "Fazendo essa página" |
 | `TransicaoBusca` | envolve uma página com busca: `useTransicaoBusca().navegar(endereco)` troca os resultados no lugar e `ResultadosEmEspera` os esmaece enquanto carregam (Acervo e Galeria) |
 | `RolarParaAncora` | rola até a âncora da URL (ex. `#albuns`) só se ela não estiver à vista |
 | `NadaEncontrado` | estado vazio da busca: `titulo`, texto e `ilustracao` opcional |
 | `Dialogo` | janela sobre a página (`useDialogo()` dá `ref`, `abrir`, `fechar`); fecha ao clicar fora e pausa a rolagem; `BotaoFecharDialogo` |
+| `Paginacao` com `aoEscolher` | mesma paginação, mas trocando a página no lugar (sem link), como nos diretores da Biblioteca |
+| `Cartao` | card claro (`tom="claro"`) ou areia (`tom="areia"`) usado em Contatos e Acessibilidade |
+| `TextoRecolhivel` | em telas pequenas (até 639px) corta textos longos com esmaecimento e botão "Ver mais"; no tablet e no desktop mostra tudo (A Biblioteca) |
+| `ListaMarcada` | lista com marcador vinho |
+| `ListaContada` | lista com quantidade de dois dígitos (`01 Impressora braille`) |
 | `Selo` | selo BPBL vermelho centralizado na borda de cima de uma faixa, com a animação de entrada (Missão, álbum da Galeria) |
 
-Livros (`@/components/livros`): `CapaLivro` (capa plana), `CapaFlutuante` (capa com sombra que sobe ao passar o
+Livros (`@/components/livros`): `LivroCarregando` (carregamento: livro 3D com a mesma capa que abre as folhas em leque e fecha; usado ao abrir a ficha de uma obra e o leitor de PDF, na cor da obra, e mostrado por pelo menos um ciclo da animação, 5 s, com `AberturaComLivro` e `useTempoMinimo`), `CapaLivro` (capa plana), `CapaFlutuante` (capa com sombra que sobe ao passar o
 mouse, usada nos cartões do Acervo e no Regulamento), `Livro3D`, e `Estante` + `LivroDaEstante` (lista de livros que
 caem na prateleira; usada em Serviços, na Home e em Notícias).
 
@@ -155,7 +160,7 @@ estante do topo leva à seção correspondente (`#emprestimo`, `#visitas`, `#sal
   visitas e a Sala de Estudo usam `informacaoutilitaria.bpbl@gmail.com`; a Terça na Biblioteca, o
   telefone 3218-9961, ramal 214.
 - **Regulamento interno:** o PDF da Portaria nº 135/2025 fica em `public/documentos/regulamento-interno.pdf`;
-  para trocar, substitua o arquivo (ou mude `REGULAMENTO.pdf`).
+  para trocar, substitua o arquivo (ou mude `DOCUMENTOS.regulamentoInterno`).
 
 ## API do BPBL (notícias, acervo, galeria)
 
@@ -285,3 +290,35 @@ e `capa` (`url`, `largura`, `altura`). `GET /api/v1/galeria/{id}` traz o mesmo e
   regra, com 1 a 3 fotos por linha. Mostra 33 fotos e "Carregar mais" acrescenta outras 33. Clicar numa foto abre a
   foto ampliada, com contador, setas, teclado (← →) e gesto de arrastar no celular.
 - Títulos em CAIXA ALTA viram caixa normal, como nas notícias.
+
+## Acessibilidade no cabeçalho
+
+Ao lado do Instagram ficam os botões de **alto contraste** e de **diminuir/aumentar o texto** (no celular, no rodapé
+do menu). O contraste deixa o site em preto e tons de cinza (`src/app/contraste.css`): fundo preto, cards e livros em cinzas variados com texto claro, botões claros com texto escuro, sem sombras e com o selo redesenhado, e o texto tem dois passos para menos e dois para mais (85% a 130%) (muda o tamanho da letra da página: os tamanhos de texto ficam em `rem`, então o texto cresce e quebra linha dentro do mesmo layout, sem mudar os pontos de quebra da tela). A escolha fica salva no navegador (`localStorage`) e é aplicada antes da página aparecer
+(`src/components/layout/preferencias.ts`).
+
+## Diretores (A Biblioteca)
+
+`GET /api/v1/diretores` devolve `{ diretores, pagina, total, total_paginas }`, com `numero`, `nome`, `data_exibicao`
+("s/d" sem data) e `foto`. O portal lê todos (100 por página da API, em cache por horas, tag `diretores`) e mostra 16 por
+página na seção "Ao longo dos anos, diferentes lideranças". Sem foto, aparece o logo da Biblioteca.
+
+## Documentos em PDF
+
+Os documentos ficam em `src/conteudo/documentos.ts`, cada um com `titulo` e `arquivo` ("Formação e desenvolvimento
+de coleções" na Home, "Conhecer o SEBP-MA" e "Ver organograma" na Biblioteca, Regulamento Interno em Serviços).
+Enquanto o arquivo estiver vazio, o botão não aparece.
+
+Todo link de PDF abre a prévia no próprio clique, com o botão Baixar dentro dela: basta envolver o link com
+`<PreviaPdf pdf={...} titulo={...}>` (`@/components/leitor`). Ctrl/Cmd + clique continua abrindo o arquivo em outra aba.
+
+## Contatos e Acessibilidade
+
+- **`/contatos`** (Figma "Atendimento e contatos"): topo "Fale com a Biblioteca" com a ilustração da fachada
+  (`public/imagens/contatos/fachada.webp`), faixa com endereço, horário e como chegar, seis canais de atendimento
+  (e-mails e WhatsApp) e o bloco final com o selo e o mapa interativo (o mesmo da Home, em tons de cinza como no Figma: `<MapaBiblioteca tom="cinza" />`). O botão "Como chegar" leva ao mapa.
+  Textos em `src/conteudo/contatos.ts`.
+- **`/acessibilidade`** (Figma "Acessibilidade (oficial)"): apresentação com atalhos para os três eixos (Física,
+  Comunicacional, Bibliográfica), formação das equipes e kit entregue, "Visita e circulação", "Atendimento e atividades",
+  faixa da exposição e "Acervo e tecnologia" com os números e as listas de equipamentos. Textos em
+  `src/conteudo/acessibilidade.ts`.

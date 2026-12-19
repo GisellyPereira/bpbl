@@ -35,7 +35,7 @@ export function ListaSugestoes({ sugestoes, rotulo = "Sugestões de obras", clas
             }}
             onMouseEnter={() => setDestaque(indice)}
             className={cn(
-              "block px-3 py-2.5 font-texto text-[14px] leading-[1.3] font-extralight text-[#7d746f] transition-colors duration-200 sm:mx-[11px] sm:rounded-md sm:px-[14px] sm:py-[9px] sm:text-base sm:leading-[1.35]",
+              "block px-3 py-2.5 font-texto text-[0.875rem] leading-[1.3] font-extralight text-[#7d746f] transition-colors duration-200 sm:mx-[11px] sm:rounded-md sm:px-[14px] sm:py-[9px] sm:text-base sm:leading-[1.35]",
               indice === destaque && "bg-amarelo-claro/70 text-tinta",
             )}
           >

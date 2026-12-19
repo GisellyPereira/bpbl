@@ -17,7 +17,7 @@ export function NaMesmaEstante({ noticias }: { noticias: Noticia[] }) {
             Na mesma estante
           </Titulo>
         </Revelar>
-        <LinkSeta href="/noticias" className="text-base underline decoration-current sm:text-[17px] hover:decoration-transparent">
+        <LinkSeta href="/noticias" className="text-base underline decoration-current sm:text-[1.0625rem] hover:decoration-transparent">
           Todas as notícias
         </LinkSeta>
       </div>

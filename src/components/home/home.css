@@ -66,13 +66,21 @@
   top: 6px;
   left: 34px;
   width: max-content;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.15;
   color: #7a4a26;
   text-shadow:
     0 0 3px #f1e6da,
     0 0 3px #f1e6da,
     0 0 3px #f1e6da;
+}
+
+.mapa-pino--cinza span {
+  color: #3f3f3f;
+  text-shadow:
+    0 0 3px #f0f0f0,
+    0 0 3px #f0f0f0,
+    0 0 3px #f0f0f0;
 }
 
 .mapa-biblioteca .leaflet-bar {
@@ -85,7 +93,7 @@
 .mapa-biblioteca .leaflet-bar a {
   width: 32px;
   height: 32px;
-  line-height: 30px;
+  line-height: 1.875rem;
   background: var(--color-papel-claro);
   color: var(--color-marrom);
   border-color: var(--color-linha);
@@ -100,7 +108,7 @@
 .mapa-biblioteca .leaflet-control-attribution {
   background: rgb(244 241 236 / 0.8);
   color: var(--color-cinza);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .mapa-biblioteca .leaflet-control-attribution a {

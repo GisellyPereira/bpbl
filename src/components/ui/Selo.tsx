@@ -12,7 +12,12 @@ export function Selo({ className }: { className?: string }) {
         className,
       )}
     >
-      <Image src="/ornamentos/selo-bpbl.svg" alt="" width={95} height={122} className="block h-auto w-full" />
+      <Image src="/ornamentos/selo-bpbl.svg" alt="" width={95} height={122} className="selo-imagem block h-auto w-full" />
+      <span aria-hidden="true" className="selo-contraste">
+        BP
+        <br />
+        BL
+      </span>
     </Revelar>
   );
 }

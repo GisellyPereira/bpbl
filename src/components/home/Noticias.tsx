@@ -23,7 +23,7 @@ export async function Noticias() {
       </ul>
 
       <Revelar efeito="subir" atraso={200} className="flex justify-end pt-[18px]">
-        <LinkSeta href="/noticias" className="sm:text-[19px]">
+        <LinkSeta href="/noticias" className="sm:text-[1.1875rem]">
           Todas as notícias
         </LinkSeta>
       </Revelar>

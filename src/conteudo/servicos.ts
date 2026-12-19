@@ -1,3 +1,4 @@
+import { DOCUMENTOS } from "./documentos";
 import { BIBLIOTECA } from "./biblioteca";
 
 const EMAIL_EMPRESTIMO = BIBLIOTECA.contato.email;
@@ -91,11 +92,14 @@ export const ACERVO_RARO = {
 
 export const BIBLIOTECA_INFANTIL = {
   rotulo: "Anexo · Entrada pela Av. Silva Maia",
-  texto: "Mais de 8 mil livros literários e informativos, para ler no local ou levar para casa.",
+  texto:
+    "Situada no anexo da Biblioteca Pública Benedito Leite, a Viriato Corrêa é o setor destinado a atender crianças e jovens, entre 05 e 16 anos. São mais de 8.000 livros literários e informativos à disposição da comunidade, para leitura local e empréstimo domiciliar.",
   publicos: [
-    { chamada: "Para leitores de", faixa: "5 a 16", nome: "Biblioteca Infantil e Juvenil" },
-    { chamada: "Para os pequenos de", faixa: "0 a 4", nome: "Biblioteca do Bebê" },
+    { chamada: "Horário", destaque: "08:30 às 18:30", unidade: "", nome: "De segunda a sexta" },
+    { chamada: "Para leitores de", destaque: "5 a 16", unidade: "anos", nome: "Biblioteca Infantil e Juvenil" },
+    { chamada: "Para os pequenos de", destaque: "0 a 4", unidade: "anos", nome: "Biblioteca do Bebê" },
   ],
+  agendar: { rotulo: "Agendar visita", href: email(EMAIL_AGENDAMENTO, "Agendamento de visita à Biblioteca Infantil") },
   projetos: [
     "Lendo o Carnaval",
     "Quinzena do Livro Infantil",
@@ -105,11 +109,23 @@ export const BIBLIOTECA_INFANTIL = {
     "Lendo o Natal",
     "Terça na Biblioteca",
   ],
+  autores: [
+    "Roger Mello",
+    "Ruth Rocha",
+    "Ana Maria Machado",
+    "Bartolomeu Campos de Queirós",
+    "Ângela Lago",
+    "Josué Montello",
+    "Wilson Marques",
+    "Lenita Estrela de Sá",
+    "Natinho Costa Fênix",
+    "Sharlene Serra",
+  ],
 } as const;
 
 export const REGULAMENTO = {
   portaria: "Portaria nº 135/2025",
-  pdf: "/documentos/regulamento-interno.pdf",
+  documento: DOCUMENTOS.regulamentoInterno,
 };
 
 export const NORMAS = [

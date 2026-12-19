@@ -82,7 +82,7 @@ function LivroDeServico({
         />
         <div className="flex min-w-0 flex-1 py-3 pr-3 pl-2 sm:py-[22px] sm:pr-[22px] sm:pl-[10px]">
           <div
-            className="relative flex w-full flex-col border px-5 pt-12 pb-12 min-[400px]:px-7 sm:px-[54px] sm:pt-[58px] sm:pb-[56px]"
+            className="relative flex w-full flex-col border px-3 pt-12 pb-12 min-[300px]:px-5 min-[400px]:px-7 sm:px-[54px] sm:pt-[58px] sm:pb-[56px]"
             style={
               {
                 borderColor: encadernacao.moldura,

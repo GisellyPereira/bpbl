@@ -54,7 +54,7 @@ export function BotaoFecharDialogo({ onFechar, className }: { onFechar: () => vo
       type="button"
       onClick={onFechar}
       className={cn(
-        "flex items-center gap-1.5 rounded-full px-2.5 py-1 font-texto text-[15px] text-papel/85 transition-colors duration-300 hover:bg-white/10 hover:text-papel",
+        "flex items-center gap-1.5 rounded-full px-2.5 py-1 font-texto text-[0.9375rem] text-papel/85 transition-colors duration-300 hover:bg-white/10 hover:text-papel",
         className,
       )}
     >

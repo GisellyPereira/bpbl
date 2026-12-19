@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { LivroCarregando, useTempoMinimo, type CorLivro } from "@/components/livros";
 import { Botao, cn } from "@/components/ui";
-import { IconeFechar } from "../Icones";
+import { IconeBaixar, IconeFechar } from "@/components/acervo/Icones";
 import { abrirPdf, type PDFDocumentProxy } from "./pdf";
 import { PaginaPdf } from "./PaginaPdf";
 import "./leitor.css";
@@ -13,6 +14,7 @@ type LeitorPdfProps = {
   detalhes: string;
   url: string;
   nomeArquivo: string;
+  cor?: CorLivro;
   onFechar: () => void;
 };
 
@@ -20,10 +22,11 @@ type Documento = { pdf: PDFDocumentProxy; proporcao: number };
 
 const RECUO_DA_PAGINA = 22;
 
-function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo">) {
+function Leitura({ url, nomeArquivo, cor }: Pick<LeitorPdfProps, "url" | "nomeArquivo" | "cor">) {
   const area = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const [documento, setDocumento] = useState<Documento | null>(null);
+  const tempoMinimo = useTempoMinimo();
   const [falhou, setFalhou] = useState(false);
   const [atual, setAtual] = useState(1);
 
@@ -69,7 +72,7 @@ function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo
     if (folha) area.current?.scrollTo({ top: folha.offsetTop - RECUO_DA_PAGINA, behavior: "smooth" });
   };
 
-  const total = documento?.pdf.numPages ?? 0;
+  const total = tempoMinimo ? (documento?.pdf.numPages ?? 0) : 0;
 
   return (
     <>
@@ -101,7 +104,7 @@ function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo
                 >
                   <span
                     className={cn(
-                      "flex h-[27.8px] min-w-[26px] items-center justify-center rounded-[3.3px] px-1 font-titulo text-[10px] font-medium text-vinho",
+                      "flex h-[27.8px] min-w-[26px] items-center justify-center rounded-[3.3px] px-1 font-titulo text-[0.625rem] font-medium text-vinho",
                       ativa ? "bg-[#fffcf7]" : "bg-[#f5e6e8]",
                     )}
                   >
@@ -129,7 +132,7 @@ function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo
                 Baixar PDF
               </Botao>
             </div>
-          ) : documento ? (
+          ) : documento && tempoMinimo ? (
             <div className="mx-auto flex max-w-[760px] flex-col gap-5 px-4 py-[22px] sm:px-10 lg:px-16">
               {Array.from({ length: total }, (_, indice) => (
                 <PaginaPdf
@@ -142,16 +145,14 @@ function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo
               ))}
             </div>
           ) : (
-            <div className="mx-auto flex max-w-[760px] flex-col px-4 py-[22px] sm:px-10 lg:px-16">
-              <div className="relative flex aspect-[1/1.3] w-full animate-pulse items-center justify-center rounded-[1.6px] border-[0.8px] border-[#cbbda9] bg-[#f8f0e1]">
-                <span className="font-texto text-sm font-extralight text-[#65574e]">Abrindo o PDF…</span>
-              </div>
+            <div className="flex h-full min-h-[320px] items-center justify-center px-4 py-10">
+              <LivroCarregando cor={cor} rotulo="Abrindo o PDF" />
             </div>
           )}
         </div>
       </div>
 
-      <div className="flex h-10 shrink-0 items-center justify-between gap-4 bg-[#fffcf7] px-[19.6px] font-texto text-[13px] font-extralight text-[#65574e]">
+      <div className="flex h-10 shrink-0 items-center justify-between gap-4 bg-[#fffcf7] px-[19.6px] font-texto text-[0.8125rem] font-extralight text-[#65574e]">
         <p className="hidden sm:block">Role para ver as páginas ou selecione uma na lateral.</p>
         <p className="sm:hidden">Role para ver as páginas.</p>
         {total > 0 && (
@@ -164,7 +165,7 @@ function Leitura({ url, nomeArquivo }: Pick<LeitorPdfProps, "url" | "nomeArquivo
   );
 }
 
-export function LeitorPdf({ aberto, titulo, detalhes, url, nomeArquivo, onFechar }: LeitorPdfProps) {
+export function LeitorPdf({ aberto, titulo, detalhes, url, nomeArquivo, cor, onFechar }: LeitorPdfProps) {
   const dialogo = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -192,23 +193,33 @@ export function LeitorPdf({ aberto, titulo, detalhes, url, nomeArquivo, onFechar
       }}
       className="leitor-pdf"
     >
-      <div className="leitor-pdf-janela flex size-full max-h-[860px] max-w-[1080px] flex-col overflow-hidden bg-papel shadow-[0_16px_55px_0_#261a1340] sm:rounded-[11.4px]">
-        <header className="flex min-h-[72px] shrink-0 items-center justify-between gap-4 border-b border-[#cdc5be] bg-[#fffcf7] px-5 py-3">
-          <div className="flex min-w-0 flex-col gap-1">
+      <div className="leitor-pdf-janela flex size-full text-left max-h-[860px] max-w-[1080px] flex-col overflow-hidden bg-papel shadow-[0_16px_55px_0_#261a1340] sm:rounded-[11.4px]">
+        <header className="flex min-h-[72px] shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-b border-[#cdc5be] bg-[#fffcf7] px-5 py-3">
+          <div className="flex min-w-[min(100%,9rem)] flex-1 flex-col gap-1">
             <h2 title={titulo} className="line-clamp-2 font-titulo text-base leading-[1.3] font-medium text-pretty text-tinta">{titulo}</h2>
             <p className="font-texto text-xs leading-none font-extralight text-[#65574e]">{detalhes}</p>
           </div>
-          <button
-            type="button"
-            onClick={onFechar}
-            className="flex shrink-0 cursor-pointer items-center gap-[7px] rounded-[4.9px] border-[0.8px] border-borda bg-papel px-[11.4px] py-[8.2px] font-texto text-sm leading-none font-extralight text-tinta transition-colors duration-300 hover:bg-areia"
-          >
-            <IconeFechar className="size-[7px]" />
-            Fechar
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={url}
+              download={nomeArquivo}
+              className="flex cursor-pointer items-center gap-[7px] rounded-[4.9px] border-[0.8px] border-vinho bg-vinho px-[11.4px] py-[8.2px] font-texto text-sm leading-none font-extralight text-white transition-colors duration-300 hover:bg-vinho/90"
+            >
+              <IconeBaixar className="size-[11px]" />
+              Baixar
+            </a>
+            <button
+              type="button"
+              onClick={onFechar}
+              className="flex cursor-pointer items-center gap-[7px] rounded-[4.9px] border-[0.8px] border-borda bg-papel px-[11.4px] py-[8.2px] font-texto text-sm leading-none font-extralight text-tinta transition-colors duration-300 hover:bg-areia"
+            >
+              <IconeFechar className="size-[7px]" />
+              Fechar
+            </button>
+          </div>
         </header>
 
-        {aberto && <Leitura key={url} url={url} nomeArquivo={nomeArquivo} />}
+        {aberto && <Leitura key={url} url={url} nomeArquivo={nomeArquivo} cor={cor} />}
       </div>
     </dialog>
   );

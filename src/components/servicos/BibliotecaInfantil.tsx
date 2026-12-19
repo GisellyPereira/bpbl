@@ -1,13 +1,39 @@
 import { Revelar } from "@/components/animacao";
 import {
+  Botao,
   CabecalhoSecao,
   Container,
   Enfase,
   Rotulo,
   Texto,
-  Titulo,
 } from "@/components/ui";
 import { BIBLIOTECA_INFANTIL } from "@/conteudo/servicos";
+import { CarrosselListas, type QuadroDoCarrossel } from "./CarrosselListas";
+
+const AUTORES_POR_QUADRO = 7;
+
+const QUADROS: QuadroDoCarrossel[] = [
+  {
+    rotulo: "Os projetos do ano",
+    itens: BIBLIOTECA_INFANTIL.projetos,
+    primeiro: 1,
+  },
+  ...Array.from(
+    {
+      length: Math.ceil(
+        BIBLIOTECA_INFANTIL.autores.length / AUTORES_POR_QUADRO,
+      ),
+    },
+    (_, indice) => ({
+      rotulo: "Autores que temos",
+      itens: BIBLIOTECA_INFANTIL.autores.slice(
+        indice * AUTORES_POR_QUADRO,
+        (indice + 1) * AUTORES_POR_QUADRO,
+      ),
+      primeiro: indice * AUTORES_POR_QUADRO + 1,
+    }),
+  ),
+];
 
 export function BibliotecaInfantil() {
   return (
@@ -29,62 +55,43 @@ export function BibliotecaInfantil() {
             >
               Biblioteca Infantil e Juvenil <Enfase>Viriato Corrêa</Enfase>
             </CabecalhoSecao>
-            <Texto tamanho="medio" className="mt-3">
+            <Texto className="mt-3 max-w-[516px] leading-[1.7]">
               {BIBLIOTECA_INFANTIL.texto}
             </Texto>
-            <ul className="mt-6 grid grid-cols-2 grid-rows-[auto_auto_auto] gap-x-3 gap-y-1 sm:gap-x-4">
+            <ul className="mt-5 grid max-w-[527px] grid-cols-[repeat(auto-fit,minmax(min(100%,8.25rem),1fr))] gap-x-1 gap-y-4 sm:mt-6">
               {BIBLIOTECA_INFANTIL.publicos.map((publico) => (
                 <li
                   key={publico.nome}
-                  className="row-span-3 grid grid-rows-subgrid items-end justify-items-center py-2 text-center sm:px-4 sm:py-5"
+                  className="flex min-w-0 flex-col items-center gap-1.5 px-2 py-3 text-center"
                 >
                   <Rotulo
                     as="span"
                     tracos="nenhum"
                     tom="cinza"
-                    className="text-balance"
+                    className="text-[0.5625rem] whitespace-nowrap sm:text-[0.5625rem]"
                   >
                     {publico.chamada}
                   </Rotulo>
-                  <Titulo
-                    as="span"
-                    tamanho="card"
-                    animarPalavras={false}
-                    className="whitespace-nowrap text-vinho"
-                  >
-                    {publico.faixa} <em className="italic">anos</em>
-                  </Titulo>
-                  <Texto className="self-start text-balance">
+                  <span className="font-titulo text-[1.375rem] leading-[1.2] text-vinho min-[360px]:whitespace-nowrap">
+                    {publico.destaque}
+                    {publico.unidade && ` ${publico.unidade}`}
+                  </span>
+                  <Texto className="text-xs leading-[1.2] min-[360px]:whitespace-nowrap sm:text-xs">
                     {publico.nome}
                   </Texto>
                 </li>
               ))}
             </ul>
+            <Botao
+              href={BIBLIOTECA_INFANTIL.agendar.href}
+              variante="contorno"
+              className="mt-5 self-start"
+            >
+              {BIBLIOTECA_INFANTIL.agendar.rotulo}
+            </Botao>
           </div>
 
-          <div className="lg:pt-[5px]">
-            <Rotulo tracos="nenhum">Os projetos do ano</Rotulo>
-            <ol className="mt-3.5">
-              {BIBLIOTECA_INFANTIL.projetos.map((projeto, indice) => (
-                <li
-                  key={projeto}
-                  className="flex items-baseline gap-3 border-t border-tinta/8 py-[9px] sm:gap-3.5 sm:py-[11px]"
-                >
-                  <Rotulo
-                    as="span"
-                    tracos="nenhum"
-                    tom="cinza"
-                    className="w-6 shrink-0"
-                  >
-                    {String(indice + 1).padStart(2, "0")}
-                  </Rotulo>
-                  <Texto tamanho="medio" tom="tinta" className="italic">
-                    {projeto}
-                  </Texto>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <CarrosselListas quadros={QUADROS} className="lg:pt-[5px]" />
         </Revelar>
       </Container>
     </section>

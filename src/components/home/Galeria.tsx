@@ -49,7 +49,7 @@ export function Galeria() {
             {coluna.map((foto, f) => (
               <div
                 key={foto.src}
-                className="group relative min-h-0 overflow-hidden"
+                className="group relative min-h-0 overflow-hidden rounded-[10px] sm:rounded-[12px]"
                 style={{ flex: ALTURAS[c][f] }}
               >
                 <ImagemCarregavel

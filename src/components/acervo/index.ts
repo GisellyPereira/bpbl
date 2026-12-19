@@ -1,2 +1,2 @@
 export { Acervo } from "./Acervo";
-export { EsqueletoFicha, FichaObra } from "./FichaObra";
+export { FichaObra } from "./FichaObra";

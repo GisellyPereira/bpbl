@@ -1,7 +1,7 @@
 import { Revelar } from "@/components/animacao";
 import { dividirPalavras } from "@/components/animacao/dividirPalavras";
 import { CORES_LIVRO, type CorLivro } from "@/components/livros";
-import { cn, renderizarMarcacao, Rotulo, Skeleton } from "@/components/ui";
+import { cn, renderizarMarcacao, Rotulo } from "@/components/ui";
 import { anoOuSemData, tamanhoArquivo, type Obra } from "@/lib/acervo";
 import { enfatizarFinal } from "@/lib/texto";
 import { AcoesObra } from "./AcoesObra";
@@ -11,8 +11,8 @@ import { LivroDaFicha } from "./LivroDaFicha";
 const TITULO_POR_TAMANHO = [
   { ate: 30, classe: "text-[clamp(1.75rem,8.5vw,2.25rem)] leading-[1.05] sm:text-[clamp(2.75rem,4.3vw,3.875rem)] sm:leading-[0.95]" },
   { ate: 60, classe: "text-[clamp(1.5rem,7vw,1.875rem)] leading-[1.08] sm:text-5xl sm:leading-[1]" },
-  { ate: 120, classe: "text-[clamp(1.25rem,5.6vw,1.5rem)] leading-[1.15] sm:text-[34px] sm:leading-[1.08]" },
-  { ate: Infinity, classe: "text-[clamp(1.125rem,4.8vw,1.25rem)] leading-[1.2] sm:text-[26px] sm:leading-[1.15]" },
+  { ate: 120, classe: "text-[clamp(1.25rem,5.6vw,1.5rem)] leading-[1.15] sm:text-[2.125rem] sm:leading-[1.08]" },
+  { ate: Infinity, classe: "text-[clamp(1.125rem,4.8vw,1.25rem)] leading-[1.2] sm:text-[1.625rem] sm:leading-[1.15]" },
 ];
 
 function tamanhoDoTitulo(titulo: string) {
@@ -25,7 +25,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
       <Rotulo as="dt" tracos="nenhum" tom="cinza">
         {rotulo}
       </Rotulo>
-      <dd className="font-titulo text-base leading-5 text-tinta sm:text-[15px]">{valor}</dd>
+      <dd className="font-titulo text-base leading-5 text-tinta sm:text-[0.9375rem]">{valor}</dd>
     </div>
   );
 }
@@ -38,11 +38,12 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
   const arquivo = ["PDF", tamanhoArquivo(obra.tamanhoBytes)].filter(Boolean).join(", ");
   const data = anoOuSemData(obra.ano);
   const categoria = obra.categoria?.nome ?? "Sem categoria";
+  const corDoLivro = corValida(cor) ? cor : corDaObra(obra.id);
 
   return (
     <div className="mx-auto grid max-w-[1040px] items-center gap-16 pt-9 sm:gap-14 sm:pt-16 lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16 lg:pt-[78px]">
       <Revelar efeito="escala" className="relative mx-auto w-full max-w-[354px]">
-        <LivroDaFicha cor={corValida(cor) ? cor : corDaObra(obra.id)} />
+        <LivroDaFicha cor={corDoLivro} />
       </Revelar>
 
       <div className="flex min-w-0 flex-col">
@@ -62,14 +63,14 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
           <Revelar
             as="p"
             efeito="subir"
-            className="mt-2.5 font-texto text-[17px] leading-[22px] text-[#62564e] [overflow-wrap:anywhere] sm:mt-[30px] sm:text-[15px] sm:leading-[19px] sm:text-marrom"
+            className="mt-2.5 font-texto text-[1.0625rem] leading-[1.375rem] text-[#62564e] [overflow-wrap:anywhere] sm:mt-[30px] sm:text-[0.9375rem] sm:leading-[1.1875rem] sm:text-marrom"
           >
             {obra.descricao}
           </Revelar>
         )}
 
         <Revelar efeito="subir" className="mt-[21px] sm:mt-[27px]">
-          <AcoesObra titulo={obra.tituloCompleto} detalhes={`Arquivo ${arquivo}`} pdf={obra.pdf} nomeArquivo={obra.nomeArquivo} />
+          <AcoesObra titulo={obra.tituloCompleto} detalhes={`Arquivo ${arquivo}`} pdf={obra.pdf} nomeArquivo={obra.nomeArquivo} cor={corDoLivro} />
         </Revelar>
 
         <Revelar efeito="subir" className="mt-[21px] border-t border-linha pt-[21px] sm:mt-[63px] sm:border-0 sm:pt-0">
@@ -80,23 +81,6 @@ export function FichaObra({ obra, cor }: { obra: Obra; cor?: string }) {
             <Dado rotulo="Arquivo" valor={arquivo} />
           </dl>
         </Revelar>
-      </div>
-    </div>
-  );
-}
-
-export function EsqueletoFicha() {
-  return (
-    <div className="mx-auto grid max-w-[1040px] items-center gap-8 pt-9 sm:pt-16 lg:pt-[78px] lg:grid-cols-[354px_minmax(0,496px)] lg:justify-between lg:gap-x-16">
-      <Skeleton className="mx-auto aspect-square w-[70%] rounded-full sm:w-full" />
-      <div className="flex flex-col gap-4">
-        <Skeleton className="h-14 w-[85%]" />
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="h-20 w-full" />
-        <div className="flex gap-4">
-          <Skeleton className="h-[43px] w-[103px]" />
-          <Skeleton className="h-[43px] w-[103px]" />
-        </div>
       </div>
     </div>
   );

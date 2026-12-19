@@ -29,7 +29,7 @@ export function Botao(props: BotaoProps) {
   const cores = VARIANTES[variante];
   const face = cn(
     "flex min-h-(--altura) w-full items-center justify-center gap-2 rounded px-(--recuo) py-1.5 text-center font-texto leading-tight text-balance",
-    versalete ? "text-[11px] uppercase tracking-[0.12em] sm:text-xs" : "text-sm sm:text-base",
+    versalete ? "text-[0.6875rem] uppercase tracking-[0.12em] sm:text-xs" : "text-sm sm:text-base",
   );
 
   const conteudo = (

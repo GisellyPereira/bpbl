@@ -16,14 +16,13 @@ export const NAVEGACAO_PRINCIPAL: ItemNavegacao[] = [
 
 export const NAVEGACAO_RODAPE: ItemNavegacao[] = [
   { rotulo: "A Biblioteca", href: "/a-biblioteca" },
-  { rotulo: "Visitação", href: "/visitacao" },
+  { rotulo: "Visitação", href: "/servicos#visitas" },
   { rotulo: "Notícias", href: "/noticias" },
   { rotulo: "Galeria", href: "/galeria" },
   { rotulo: "Acervo Digital", href: "/acervo" },
 ];
 
-export const LINKS_INSTITUCIONAIS: ItemNavegacao[] = [
-  { rotulo: "Domínio Público", href: "http://www.dominiopublico.gov.br" },
-  { rotulo: "MEC Livros", href: "https://meclivros.mec.gov.br" },
-  { rotulo: "Acessibilidade", href: "/acessibilidade" },
+export const BIBLIOTECAS_DIGITAIS: ItemNavegacao[] = [
+  { rotulo: "Domínio público", href: "http://www.dominiopublico.gov.br" },
+  { rotulo: "MEC livros", href: "https://meclivros.mec.gov.br" },
 ];

@@ -31,10 +31,6 @@ export type PaginaAcervo = {
   totalPaginas: number;
 };
 
-export type NumerosDaBusca = {
-  total: number;
-  anoMaisAntigo?: number;
-};
 
 export type Sugestao = {
   titulo: string;

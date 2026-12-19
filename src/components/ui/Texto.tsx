@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "./cn";
 
 const TAMANHOS = {
-  padrao: "text-[15px] sm:text-base",
+  padrao: "text-[0.9375rem] sm:text-base",
   medio: "text-base sm:text-lg",
   leitura: "text-[clamp(1.0625rem,0.5vw_+_0.8rem,1.25rem)] font-light leading-[1.6]",
 } as const;

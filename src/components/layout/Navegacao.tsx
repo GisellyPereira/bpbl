@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import { cn, Rotulo } from "@/components/ui";
 import { BIBLIOTECA } from "@/conteudo/biblioteca";
 import { NAVEGACAO_PRINCIPAL } from "@/conteudo/navegacao";
+import { ControlesAcessibilidade } from "./ControlesAcessibilidade";
 import { IconeInstagram } from "./IconeInstagram";
 import { MarcadorPagina } from "./MarcadorPagina";
 
@@ -141,7 +142,7 @@ export function Navegacao() {
         <ul
           id="menu-principal"
           className={cn(
-            "hidden lg:flex lg:h-[58px] lg:flex-row lg:items-center lg:justify-center lg:gap-[clamp(18px,2.2vw,31.68px)]",
+            "hidden lg:flex lg:min-h-[58px] lg:flex-row lg:flex-wrap lg:items-center lg:justify-center lg:gap-x-[clamp(18px,2.2vw,31.68px)] lg:gap-y-0.5 lg:px-[150px] lg:py-1",
           )}
         >
           {NAVEGACAO_PRINCIPAL.map((item, indice) => {
@@ -158,7 +159,7 @@ export function Navegacao() {
                   href={item.href}
                   aria-current={ativo ? "page" : undefined}
                   className={cn(
-                    "inline-block py-1.5 font-texto text-[17px] font-extralight underline decoration-1 underline-offset-[5px] transition-[color,text-decoration-color] duration-300 ease-out hover:text-vinho",
+                    "inline-block py-1.5 font-texto text-[1.0625rem] font-extralight underline decoration-1 underline-offset-[5px] transition-[color,text-decoration-color] duration-300 ease-out hover:text-vinho",
                     ativo
                       ? "text-vinho decoration-current"
                       : "text-cinza decoration-transparent hover:decoration-vinho/40",
@@ -201,7 +202,7 @@ export function Navegacao() {
                         onClick={() => setAberto(false)}
                         className="group flex items-baseline gap-3.5 py-3.5"
                       >
-                        <span className="w-5 font-texto text-[11px] tabular-nums text-cinza">
+                        <span className="w-5 font-texto text-[0.6875rem] tabular-nums text-cinza">
                           {String(indice + 1).padStart(2, "0")}
                         </span>
                         <span
@@ -227,6 +228,7 @@ export function Navegacao() {
                 <Rotulo tracos="nenhum" tom="cinza">
                   {BIBLIOTECA.subtitulo}
                 </Rotulo>
+                <ControlesAcessibilidade className="shrink-0" />
                 <a
                   href={BIBLIOTECA.contato.instagram}
                   target="_blank"

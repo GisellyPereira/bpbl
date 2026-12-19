@@ -14,11 +14,11 @@ export function MissaoBiblioteca() {
 
         <h2
           id="titulo-missao"
-          className="missao-rotulo font-titulo text-[15px] leading-6 font-medium tracking-[0.21em] text-vinho uppercase sm:text-[17px]"
+          className="missao-rotulo font-titulo text-[0.9375rem] leading-6 font-medium tracking-[0.21em] text-vinho uppercase sm:text-[1.0625rem]"
         >
           Missão
         </h2>
-        <div className="mx-auto mt-8 flex max-w-[961px] flex-col gap-[11px] font-titulo text-[clamp(1.25rem,2.08vw,1.875rem)] leading-[1.1] tracking-[-0.02em] text-pretty text-[#382324] italic sm:mt-[46px]">
+        <div className="mx-auto mt-8 flex max-w-[961px] flex-col gap-[11px] font-titulo text-[clamp(1.25rem,2.08vw,1.875rem)] leading-[1.1] tracking-[-0.02em] text-pretty text-[#382324] italic hyphens-auto [overflow-wrap:anywhere] sm:mt-[46px]">
           {dividirPalavras(
             <>
               <p>

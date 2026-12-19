@@ -7,16 +7,16 @@ export function ColecaoJornais() {
     <Container
       as="section"
       aria-labelledby="titulo-jornais"
-      className="grid items-center gap-14 overflow-x-clip py-20 sm:py-28 xl:grid-cols-[minmax(0,1fr)_524px] xl:gap-[110px] lg:pt-[182px] lg:pb-[120px]"
+      className="grid items-center gap-14 overflow-x-clip py-20 sm:py-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,524px)] lg:gap-[clamp(3rem,7vw,110px)] lg:pt-[182px] lg:pb-[120px]"
     >
       <Revelar
         efeito="subir"
-        className="mx-auto w-full max-w-[506px] xl:mx-0 xl:justify-self-end"
+        className="mx-auto w-full max-w-[506px] md:mx-0 md:justify-self-end"
       >
         <PilhaLivros />
       </Revelar>
 
-      <div className="mx-auto flex max-w-[600px] flex-col items-start gap-5 xl:mx-0">
+      <div className="mx-auto flex max-w-[600px] flex-col items-start gap-5 md:mx-0">
         <Revelar efeito="texto">
           <Titulo id="titulo-jornais" tamanho="bloco" className="max-w-[524px] font-medium">
             A maior coleção de <Enfase>jornais maranhenses</Enfase>

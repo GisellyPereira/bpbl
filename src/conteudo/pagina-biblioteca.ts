@@ -1,3 +1,5 @@
+import { DOCUMENTOS } from "./documentos";
+
 export type BlocoTexto = { tipo: "paragrafo" | "intertitulo"; texto: string };
 
 const p = (texto: string): BlocoTexto => ({ tipo: "paragrafo", texto });
@@ -42,3 +44,12 @@ export const TEXTO_SERVICOS: BlocoTexto[] = [
   p("Ser uma biblioteca de todos e para todos significa reconhecer que o acesso ao livro, à leitura, à informação, à cultura e ao conhecimento não é um privilégio, mas um direito de cada cidadão."),
   p("A Biblioteca Pública Benedito Leite está aberta ao público de segunda a sexta-feira, das 8h30 às 18h30, com acesso gratuito aos seus espaços, acervos e serviços, trabalhando diariamente para a construção de um Maranhão mais leitor, mais inclusivo e com oportunidades para todos."),
 ];
+
+export const REDE_DE_BIBLIOTECAS = {
+  texto:
+    "O Sistema Estadual de Bibliotecas Públicas do Maranhão (SEBP-MA), coordenado pela Biblioteca Pública Benedito Leite, atua no fortalecimento das bibliotecas públicas e comunitárias do estado, promovendo ações de implantação, modernização, capacitação e apoio técnico. Seu trabalho contribui para ampliar o acesso à leitura, à informação e à cultura em todo o território maranhense.",
+  links: [
+    { rotulo: "Conhecer o SEBP-MA", documento: DOCUMENTOS.sistemaEstadual },
+    { rotulo: "Ver organograma", documento: DOCUMENTOS.organograma },
+  ],
+};

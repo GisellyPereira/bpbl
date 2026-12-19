@@ -31,7 +31,7 @@ export function CartaoAlbum({ album, alto, esticar = false }: CartaoAlbumProps) 
         )}
       </span>
       {album.data && (
-        <span className="mt-2.5 font-texto text-[13px] leading-[1.6] font-extralight text-cinza sm:text-[14.6px]">
+        <span className="mt-2.5 font-texto text-[0.8125rem] leading-[1.6] font-extralight text-cinza sm:text-[0.9125rem]">
           Publicado em {dataNumerica(album.data)}
         </span>
       )}

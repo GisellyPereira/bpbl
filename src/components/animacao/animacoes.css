@@ -1,5 +1,6 @@
 .palavra {
   display: inline-block;
+  max-width: 100%;
   padding-bottom: 0.34em;
   margin-bottom: -0.34em;
   clip-path: inset(-0.6em -0.4em 0 -0.4em);

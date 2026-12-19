@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import { BIBLIOTECA } from "@/conteudo/biblioteca";
 
-const TONS = [
+const TONS_MARROM = [
   [100, 55, 25],
   [110, 62, 30],
   [122, 74, 40],
@@ -18,16 +18,37 @@ const TONS = [
   [238, 230, 221],
 ];
 
-const PALETA = Array.from({ length: 256 }, (_, valor) => {
-  const posicao = (valor / 255) * (TONS.length - 1);
-  const inicio = Math.min(Math.floor(posicao), TONS.length - 2);
-  const fracao = posicao - inicio;
-  return TONS[inicio].map((tom, canal) =>
-    Math.round(tom + (TONS[inicio + 1][canal] - tom) * fracao),
-  );
-});
+const TONS_CINZA = [
+  [92, 92, 92],
+  [108, 108, 108],
+  [124, 124, 124],
+  [140, 140, 140],
+  [158, 158, 158],
+  [176, 176, 176],
+  [194, 194, 194],
+  [208, 208, 208],
+  [220, 220, 220],
+  [229, 229, 229],
+  [236, 236, 236],
+];
 
-function tingir(imagem: HTMLImageElement, tela: HTMLCanvasElement) {
+function criarPaleta(tons: number[][]) {
+  return Array.from({ length: 256 }, (_, valor) => {
+    const posicao = (valor / 255) * (tons.length - 1);
+    const inicio = Math.min(Math.floor(posicao), tons.length - 2);
+    const fracao = posicao - inicio;
+    return tons[inicio].map((tom, canal) => Math.round(tom + (tons[inicio + 1][canal] - tom) * fracao));
+  });
+}
+
+const PALETAS = {
+  marrom: { cores: criarPaleta(TONS_MARROM), fundo: "#ebe0d4", pino: "#a9784f", miolo: "#f4ebe1" },
+  cinza: { cores: criarPaleta(TONS_CINZA), fundo: "#e6e6e6", pino: "#5f5f5f", miolo: "#f2f2f2" },
+};
+
+type TomDoMapa = keyof typeof PALETAS;
+
+function tingir(imagem: HTMLImageElement, tela: HTMLCanvasElement, PALETA: number[][]) {
   tela.width = imagem.naturalWidth;
   tela.height = imagem.naturalHeight;
   const contexto = tela.getContext("2d", { willReadFrequently: true });
@@ -49,17 +70,17 @@ function tingir(imagem: HTMLImageElement, tela: HTMLCanvasElement) {
   contexto.putImageData(pixels, 0, 0);
 }
 
-const PINO = `
-  <div class="mapa-pino">
+const pino = (tom: TomDoMapa) => `
+  <div class="mapa-pino mapa-pino--${tom}">
     <svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true">
-      <path d="M14 0C6.3 0 0 6.2 0 13.9 0 24.3 14 38 14 38s14-13.7 14-24.1C28 6.2 21.7 0 14 0Z" fill="#a9784f"/>
-      <circle cx="14" cy="14" r="5" fill="#f4ebe1"/>
+      <path d="M14 0C6.3 0 0 6.2 0 13.9 0 24.3 14 38 14 38s14-13.7 14-24.1C28 6.2 21.7 0 14 0Z" fill="${PALETAS[tom].pino}"/>
+      <circle cx="14" cy="14" r="5" fill="${PALETAS[tom].miolo}"/>
     </svg>
     <span>Biblioteca Pública<br/>Benedito Leite</span>
   </div>
 `;
 
-export function MapaBiblioteca() {
+export function MapaBiblioteca({ tom = "marrom" }: { tom?: TomDoMapa }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -93,7 +114,7 @@ export function MapaBiblioteca() {
           const imagem = new Image();
           imagem.crossOrigin = "anonymous";
           imagem.onload = () => {
-            tingir(imagem, tela);
+            tingir(imagem, tela, PALETAS[tom].cores);
             pronto(undefined, tela);
           };
           imagem.onerror = () =>
@@ -121,7 +142,7 @@ export function MapaBiblioteca() {
         .addTo(mapa);
       L.marker([latitude, longitude], {
         icon: L.divIcon({
-          html: PINO,
+          html: pino(tom),
           className: "",
           iconSize: [28, 38],
           iconAnchor: [14, 38],
@@ -135,14 +156,15 @@ export function MapaBiblioteca() {
       ativo = false;
       mapa?.remove();
     };
-  }, []);
+  }, [tom]);
 
   return (
     <div
       ref={ref}
       role="region"
       aria-label={`Mapa interativo com a localização da ${BIBLIOTECA.nome}, no Centro de São Luís`}
-      className="mapa-biblioteca absolute inset-0 bg-[#ebe0d4]"
+      className="mapa-biblioteca absolute inset-0"
+      style={{ backgroundColor: PALETAS[tom].fundo }}
     />
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { classeLinkTexto, cn, Rotulo } from "@/components/ui";
 
-const estiloLink = classeLinkTexto("sempre", "font-texto text-[15px] sm:text-base");
+const estiloLink = classeLinkTexto("sempre", "font-texto text-[0.9375rem] sm:text-base");
 
 async function copiar(texto: string) {
   try {

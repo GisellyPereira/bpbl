@@ -7,7 +7,7 @@ export function CarimboData({ data, className }: { data: string; className?: str
     <time
       dateTime={data}
       className={cn(
-        "inline-block -rotate-3 border-[1.5px] border-vinho px-2.5 py-0.5 font-texto text-[13px] leading-normal tracking-[0.08em] whitespace-nowrap text-vinho uppercase sm:text-sm",
+        "inline-block -rotate-3 border-[1.5px] border-vinho px-2.5 py-0.5 font-texto text-[0.8125rem] leading-normal tracking-[0.08em] whitespace-nowrap text-vinho uppercase sm:text-sm",
         className,
       )}
     >

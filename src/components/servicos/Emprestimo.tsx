@@ -105,7 +105,7 @@ function BolsoDeEmprestimo() {
               <p className="font-titulo text-[clamp(1.125rem,5.6vw,1.5rem)] leading-tight text-tinta">
                 Bolso de <em className="italic">empréstimo</em>
               </p>
-              <p className="max-w-[260px] font-texto text-[13px] leading-snug text-balance text-[#65574e] sm:max-w-none sm:text-sm">
+              <p className="max-w-[260px] font-texto text-[0.8125rem] leading-snug text-balance text-[#65574e] sm:max-w-none sm:text-sm">
                 Devolva o livro nas mesmas condições em que saiu
               </p>
             </div>

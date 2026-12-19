@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Crimson_Pro, Lora, Pinyon_Script } from "next/font/google";
 import { Cabecalho } from "@/components/layout/Cabecalho";
+import { SCRIPT_ACESSIBILIDADE } from "@/components/layout/preferencias";
 import { RolagemSuave } from "@/components/layout/RolagemSuave";
 import { Rodape } from "@/components/layout/Rodape";
 import "./globals.css";
@@ -33,7 +34,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${lora.variable} ${crimson.variable} ${pinyon.variable} antialiased`}>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${lora.variable} ${crimson.variable} ${pinyon.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_ACESSIBILIDADE }} />
+      </head>
       <body className="flex min-h-svh flex-col">
         <RolagemSuave />
         <a

@@ -1,4 +1,5 @@
 import { Revelar } from "@/components/animacao";
+import { PreviaPdf } from "@/components/leitor";
 import { CapaFlutuante } from "@/components/livros";
 import {
   CabecalhoSecao,
@@ -33,27 +34,27 @@ function Regulamento() {
       efeito="subir"
       className="mx-auto flex w-full max-w-[280px] flex-col items-center text-center"
     >
-      <a
-        href={REGULAMENTO.pdf}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group block w-[170px] sm:w-[240px]"
-        tabIndex={-1}
-        aria-hidden="true"
+      <PreviaPdf
+        pdf={REGULAMENTO.documento.arquivo}
+        titulo={REGULAMENTO.documento.titulo}
+        detalhes={`${REGULAMENTO.portaria} · PDF`}
+        cor="vinho"
       >
-        {capa}
-      </a>
-      <Rotulo tracos="nenhum" tom="cinza" className="mt-6">
-        Documento oficial · PDF
-      </Rotulo>
-      <LinkSeta
-        href={REGULAMENTO.pdf}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-1"
-      >
-        Abrir o regulamento completo
-      </LinkSeta>
+        <a
+          href={REGULAMENTO.documento.arquivo}
+          className="group block w-[170px] sm:w-[240px]"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          {capa}
+        </a>
+        <Rotulo tracos="nenhum" tom="cinza" className="mt-6">
+          Documento oficial · PDF
+        </Rotulo>
+        <LinkSeta href={REGULAMENTO.documento.arquivo} className="mt-1">
+          Abrir o regulamento completo
+        </LinkSeta>
+      </PreviaPdf>
     </Revelar>
   );
 }

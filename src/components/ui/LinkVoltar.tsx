@@ -23,7 +23,7 @@ export function LinkVoltar({ href, className }: LinkVoltarProps) {
         router.back();
       }}
       className={cn(
-        "group inline-flex items-center gap-[0.45em] py-1.5 font-texto text-base font-light text-vinho sm:text-[17px]",
+        "group inline-flex items-center gap-[0.45em] py-1.5 font-texto text-base font-light text-vinho sm:text-[1.0625rem]",
         className,
       )}
     >

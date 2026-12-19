@@ -22,6 +22,11 @@ const ALTURA_PADRAO = 460;
 
 const CATEGORIA_PADRAO = { slug: "noticia", nome: "Notícia" };
 
+export const TEXTO_PADRAO = [
+  "A Biblioteca Pública Benedito Leite compartilha esta notícia com o público como parte do seu compromisso de manter a comunidade informada sobre as ações, os eventos e as novidades da instituição. Ao longo do ano, a Biblioteca promove atividades culturais, encontros literários, exposições, oficinas e projetos de incentivo à leitura, sempre abertos a pessoas de todas as idades.",
+  "Para saber mais sobre esta notícia, fale com a nossa equipe pelos canais de atendimento ou visite a Biblioteca, de segunda a sexta-feira, das 8h30 às 18h30. Acompanhe também as nossas redes sociais para ficar por dentro de toda a programação.",
+];
+
 const ENTIDADES: Record<string, string> = {
   amp: "&",
   lt: "<",
@@ -129,7 +134,8 @@ export function estaPublicada(dto: NoticiaApi) {
 }
 
 export function deNoticiaApi(dto: NoticiaApi, urlCompleta: (caminho?: string | null) => string | undefined): Noticia {
-  const corpo = htmlParaParagrafos(dto.descricao);
+  const paragrafos = htmlParaParagrafos(dto.descricao).filter((paragrafo) => paragrafo.trim());
+  const corpo = paragrafos.length ? paragrafos : TEXTO_PADRAO;
   const src = urlCompleta(dto.imagem);
   const titulo = semCaixaAlta(decodificarEntidades(dto.titulo.replace(/<[^>]+>/g, "")).trim());
   const textoLegenda = semCaixaAlta(decodificarEntidades(dto.legenda_imagem ?? "").trim());

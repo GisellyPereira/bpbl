@@ -1,5 +1,6 @@
 import { Fachada } from "@/components/fachada";
-import { Container, Enfase, Titulo } from "@/components/ui";
+import { Botao, Container, Enfase, Titulo } from "@/components/ui";
+import { BIBLIOTECAS_DIGITAIS } from "@/conteudo/navegacao";
 
 export function AberturaBiblioteca() {
   return (
@@ -19,7 +20,17 @@ export function AberturaBiblioteca() {
           Benedito <Enfase>Leite</Enfase>
         </Titulo>
 
-        <Fachada atrasoInicial={700} className="mt-16 lg:mt-[72px]" />
+        <ul data-entrada className="mt-6 flex flex-wrap justify-center gap-3 [--atraso:450ms] sm:mt-[37px] sm:gap-4">
+          {BIBLIOTECAS_DIGITAIS.map((item) => (
+            <li key={item.href}>
+              <Botao href={item.href} variante="contorno" target="_blank" rel="noopener noreferrer">
+                {item.rotulo}
+              </Botao>
+            </li>
+          ))}
+        </ul>
+
+        <Fachada atrasoInicial={700} className="mt-12 lg:mt-[56px]" />
       </Container>
     </section>
   );

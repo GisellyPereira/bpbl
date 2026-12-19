@@ -114,7 +114,7 @@ export function FotosDoAlbum({ fotos, titulo }: FotosDoAlbumProps) {
       </ul>
 
       <div className="mt-10 flex flex-col items-center gap-[27px] text-center sm:mt-[30px]">
-        <p aria-live="polite" className="font-texto text-[15px] font-light text-cinza sm:text-base">
+        <p aria-live="polite" className="font-texto text-[0.9375rem] font-light text-cinza sm:text-base">
           Mostrando {visiveis.length} de {total} {total === 1 ? "foto" : "fotos"}
         </p>
         {quantidade < total && (
@@ -155,7 +155,7 @@ export function FotosDoAlbum({ fotos, titulo }: FotosDoAlbumProps) {
               </div>
               <Seta direcao="proxima" onClick={() => passar(1)} />
             </div>
-            <p className="max-w-[640px] text-center font-texto text-[15px] text-[#ccb9aa] sm:text-base">{titulo}</p>
+            <p className="max-w-[640px] text-center font-texto text-[0.9375rem] text-[#ccb9aa] sm:text-base">{titulo}</p>
           </div>
         )}
       </Dialogo>

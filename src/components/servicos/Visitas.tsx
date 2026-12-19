@@ -35,7 +35,7 @@ function Ingresso({
         </Titulo>
         <Texto tom="cinza">{visita.quando}</Texto>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2 px-6 pt-6 pb-7 sm:px-9 sm:py-7">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 px-6 pt-6 pb-7 pr-16 sm:px-9 sm:py-7 sm:pr-20">
         <Titulo
           as="h3"
           tamanho="card"
@@ -48,7 +48,7 @@ function Ingresso({
         <LinkTexto
           href={visita.acao.href}
           sublinhado="sempre"
-          className="self-start font-texto text-[15px] break-all sm:text-base"
+          className="self-start font-texto text-[0.9375rem] break-all sm:text-base"
         >
           {visita.acao.rotulo}
         </LinkTexto>

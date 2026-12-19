@@ -34,7 +34,7 @@ export function Album({ album }: { album: AlbumDaGaleria }) {
   return (
     <Faixa>
       <Revelar efeito="subir" className="mx-auto flex max-w-[260px] flex-col items-center gap-2 text-center">
-        <p className="font-titulo text-[15px] font-medium text-tinta italic sm:text-base">Álbum:</p>
+        <p className="font-titulo text-[0.9375rem] font-medium text-tinta italic sm:text-base">Álbum:</p>
         <Subtitulo
           id="titulo-album"
           role="heading"

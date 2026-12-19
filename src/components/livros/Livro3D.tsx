@@ -132,6 +132,7 @@ export function Livro3D({
     <div
       ref={cena}
       aria-hidden="true"
+      data-capa={cor}
       className={cn("livro3d", className)}
       style={
         {

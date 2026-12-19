@@ -17,3 +17,11 @@ export function IconeFechar(props: IconeProps) {
     </svg>
   );
 }
+
+export function IconeBaixar(props: IconeProps) {
+  return (
+    <svg viewBox="0 0 10 11" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M5 0.75V7.25M2.25 4.75L5 7.5L7.75 4.75M0.75 10.25H9.25" />
+    </svg>
+  );
+}

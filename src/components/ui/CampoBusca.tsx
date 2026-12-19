@@ -140,7 +140,7 @@ export function CampoBusca({
                 mudarTermo(evento.target.value);
                 sugestoes.abrir();
               }}
-              className="h-full min-w-0 flex-1 bg-transparent font-texto text-[14px] leading-normal font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-full min-w-0 flex-1 bg-transparent font-texto text-[0.875rem] leading-normal font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none"
             />
             {termo && <BotaoLimpar onLimpar={limpar} />}
           </label>
@@ -149,7 +149,7 @@ export function CampoBusca({
             variante="amarelo"
             className="shrink-0 rounded-md [--altura:46px] [--recuo:10px] max-[359px]:flex-1 sm:[--altura:43px] sm:[--recuo:30px]"
           >
-            <span className="text-[13px] leading-none font-extralight tracking-normal uppercase sm:text-base">Buscar</span>
+            <span className="text-[0.8125rem] leading-none font-extralight tracking-normal uppercase sm:text-base">Buscar</span>
           </Botao>
         </form>
         {aoLado}

@@ -13,7 +13,7 @@ export function NadaEncontrado({ titulo, children, ilustracao }: NadaEncontradoP
       <h2 className="mt-5 font-titulo text-[clamp(1.875rem,4.2vw,3.75rem)] leading-[0.87] font-medium text-tinta sm:mt-6">
         {titulo}
       </h2>
-      <p className="mt-4 max-w-[300px] font-texto text-[15px] leading-[1.35] font-extralight text-[#7d746f] sm:mt-5 sm:max-w-[243px] sm:text-[14.6px] sm:leading-[0.94]">
+      <p className="mt-4 max-w-[300px] font-texto text-[0.9375rem] leading-[1.35] font-extralight text-[#7d746f] sm:mt-5 sm:max-w-[243px] sm:text-[0.9125rem] sm:leading-[0.94]">
         {children}
       </p>
     </div>

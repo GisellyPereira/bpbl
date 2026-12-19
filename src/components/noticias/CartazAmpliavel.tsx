@@ -36,12 +36,12 @@ export function CartazAmpliavel({ imagem, titulo, data, className }: CartazAmpli
         <CapaCartaz imagem={imagem} proporcao={proporcao} sizes="(min-width: 1024px) 436px, 90vw" />
         <span
           aria-hidden="true"
-          className="absolute top-[2.5%] right-[5.5%] rounded-[5px] border border-tinta/18 bg-papel px-3 py-1.5 font-texto text-[13px] leading-none text-vinho shadow-[0_6px_14px_-10px_rgb(42_33_28/0.6)] transition-[translate,background-color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:bg-papel-claro sm:text-[15px]"
+          className="absolute top-[2.5%] right-[5.5%] rounded-[5px] border border-tinta/18 bg-papel px-3 py-1.5 font-texto text-[0.8125rem] leading-none text-vinho shadow-[0_6px_14px_-10px_rgb(42_33_28/0.6)] transition-[translate,background-color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:bg-papel-claro sm:text-[0.9375rem]"
         >
           Ampliar imagem
         </span>
       </button>
-      <figcaption className="font-texto text-sm text-cinza italic sm:text-[15px]">Cartaz publicado pela Biblioteca</figcaption>
+      <figcaption className="font-texto text-sm text-cinza italic sm:text-[0.9375rem]">Cartaz publicado pela Biblioteca</figcaption>
 
       <Dialogo ref={ref} rotulo={`Cartaz: ${titulo}`}>
         <div className="flex w-[min(480px,100%)] flex-col items-center gap-4">
@@ -58,9 +58,9 @@ export function CartazAmpliavel({ imagem, titulo, data, className }: CartazAmpli
             />
           </div>
           <div className="flex flex-col items-center gap-1.5 text-center">
-            <p className="font-titulo text-[17px] leading-[1.35] font-medium text-papel sm:text-xl">{titulo}</p>
+            <p className="font-titulo text-[1.0625rem] leading-[1.35] font-medium text-papel sm:text-xl">{titulo}</p>
             {data && (
-              <p className="font-texto text-[13px] tracking-[0.07em] text-[#ccb9aa] uppercase sm:text-[15px]">
+              <p className="font-texto text-[0.8125rem] tracking-[0.07em] text-[#ccb9aa] uppercase sm:text-[0.9375rem]">
                 {dataCurta(data)}
               </p>
             )}

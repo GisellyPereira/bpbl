@@ -73,7 +73,7 @@ export function DetalheNoticia({ noticia, relacionadas }: DetalheNoticiaProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       sublinhado="sempre"
-                      className="font-texto text-base [overflow-wrap:anywhere] sm:text-[17px]"
+                      className="font-texto text-base [overflow-wrap:anywhere] sm:text-[1.0625rem]"
                     >
                       {anexo.nome}
                       <span className="sr-only"> (abre em nova aba)</span>

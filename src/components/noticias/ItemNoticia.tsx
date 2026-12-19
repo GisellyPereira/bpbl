@@ -56,10 +56,10 @@ export function ItemNoticia({ noticia, italico = false }: ItemNoticiaProps) {
           dateTime={noticia.data}
           className="col-start-1 row-start-2 flex flex-row-reverse items-baseline justify-end gap-1 self-start text-vinho sm:gap-1.5 lg:col-start-auto lg:row-start-auto lg:flex-col lg:items-end lg:gap-0 lg:self-center"
         >
-          <span className="font-texto text-[13px] leading-none min-[360px]:text-[15px] sm:text-lg lg:leading-[22px]">
+          <span className="font-texto text-[0.8125rem] leading-none min-[360px]:text-[0.9375rem] sm:text-lg lg:leading-[1.375rem]">
             {mesCurto(noticia.data)}
           </span>
-          <span className="font-titulo text-[15px] leading-none min-[360px]:text-lg sm:text-2xl lg:text-[54px] lg:leading-[56px]">
+          <span className="font-titulo text-[0.9375rem] leading-none min-[360px]:text-lg sm:text-2xl lg:text-[3.375rem] lg:leading-[3.5rem]">
             {dia(noticia.data)}
           </span>
         </time>

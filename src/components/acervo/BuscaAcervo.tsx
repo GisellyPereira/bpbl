@@ -47,7 +47,7 @@ export function BuscaAcervo({ busca, categoria, categorias }: BuscaAcervoProps) 
             type="button"
             onClick={() => navegar(undefined)}
             aria-label={`Remover filtro: ${escolhida.nome}`}
-            className="flex min-h-8 max-w-full min-w-0 items-center gap-2 rounded-[4px] bg-papel py-1 pr-2.5 pl-2 font-texto text-[13px] leading-none font-extralight text-[#7d746f] transition-colors hover:bg-areia hover:text-tinta"
+            className="flex min-h-8 max-w-full min-w-0 items-center gap-2 rounded-[4px] bg-papel py-1 pr-2.5 pl-2 font-texto text-[0.8125rem] leading-none font-extralight text-[#7d746f] transition-colors hover:bg-areia hover:text-tinta"
           >
             <IconeFechar className="size-[9px] shrink-0" />
             <span className="min-w-0 truncate" title={escolhida.nome}>

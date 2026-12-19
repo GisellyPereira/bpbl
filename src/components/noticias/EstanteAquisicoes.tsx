@@ -146,7 +146,7 @@ export function EstanteAquisicoes({ aquisicoes }: { aquisicoes: Aquisicao[] }) {
       </div>
 
       <Revelar efeito="subir" className="mt-8">
-        <LinkSeta href="/acervo" className="text-base sm:text-[17px]">
+        <LinkSeta href="/acervo" className="text-base sm:text-[1.0625rem]">
           Confira as novas aquisições no acervo
         </LinkSeta>
       </Revelar>

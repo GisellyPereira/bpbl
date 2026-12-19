@@ -118,6 +118,7 @@ export function CapaLivro({ cor, tamanhoSigla, className, style, children }: Cap
   return (
     <div
       aria-hidden="true"
+      data-capa={cor}
       className={cn(
         "relative aspect-[306.485/499] w-full overflow-hidden [container-type:inline-size] rounded-[1.5cqw_1cqw_1cqw_1.5cqw]",
         className,
@@ -175,7 +176,7 @@ export function CapaLivro({ cor, tamanhoSigla, className, style, children }: Cap
 
       {children ?? (
         <span
-          className="absolute top-[50.12%] left-[53.3%] -translate-x-1/2 -translate-y-1/2 font-titulo leading-none tracking-[-0.03em]"
+          className="capa-sigla absolute top-[50.12%] left-[53.3%] -translate-x-1/2 -translate-y-1/2 font-titulo leading-none tracking-[-0.03em]"
           style={{ color: c.ornamento, fontSize: tamanhoSigla ?? c.sigla }}
         >
           BPBL
