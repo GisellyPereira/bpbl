@@ -29,7 +29,7 @@ export function PreviaPdf({ pdf, titulo, detalhes = "Documento em PDF", cor, chi
 
   return (
     <>
-      <span onClick={abrir} className="contents">
+      <span onClickCapture={abrir} className="contents">
         {children}
       </span>
       <LeitorPdf

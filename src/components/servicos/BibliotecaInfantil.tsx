@@ -84,7 +84,7 @@ export function BibliotecaInfantil() {
             </ul>
             <Botao
               href={BIBLIOTECA_INFANTIL.agendar.href}
-              variante="contorno"
+              variante="vazado"
               className="mt-5 self-start"
             >
               {BIBLIOTECA_INFANTIL.agendar.rotulo}

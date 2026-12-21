@@ -1,12 +1,10 @@
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, Texto, Titulo } from "@/components/ui";
+import { AvisoSemDados, Container, Enfase, Texto, Titulo } from "@/components/ui";
 import { listarDiretores } from "@/lib/diretores";
 import { GradeDiretores } from "./GradeDiretores";
 
 export async function DiretoresBiblioteca() {
   const diretores = await listarDiretores();
-  if (!diretores.length) return null;
-
   return (
     <Container
       as="section"
@@ -27,7 +25,13 @@ export async function DiretoresBiblioteca() {
           </Texto>
         </Revelar>
       </div>
-      <GradeDiretores diretores={diretores} />
+      {diretores.length ? (
+        <GradeDiretores diretores={diretores} />
+      ) : (
+        <AvisoSemDados titulo="Diretores indisponíveis" className="mt-10 sm:mt-14">
+          Não foi possível carregar a lista de diretores agora. Tente de novo em instantes.
+        </AvisoSemDados>
+      )}
     </Container>
   );
 }

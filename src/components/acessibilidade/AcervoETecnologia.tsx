@@ -1,7 +1,8 @@
 import { Revelar } from "@/components/animacao";
-import { Cartao, cn, Container, Enfase, ListaContada, Texto, Titulo } from "@/components/ui";
+import { Cartao, Container, Enfase, ListaContada, Texto, Titulo } from "@/components/ui";
 import { LISTAS_DO_ACERVO, NUMEROS_DO_ACERVO } from "@/conteudo/acessibilidade";
 import { CabecalhoEixo } from "./CabecalhoEixo";
+import "./acessibilidade.css";
 
 export function AcervoETecnologia() {
   return (
@@ -25,24 +26,14 @@ export function AcervoETecnologia() {
           são os publicados pela Biblioteca.
         </CabecalhoEixo>
 
-        <ul className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-3 sm:gap-4">
+        <ul className="numeros-acervo mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-3 sm:gap-4">
           {NUMEROS_DO_ACERVO.map((item, indice) => (
             <Revelar as="li" efeito="subir" atraso={indice * 70} key={item.rotulo} className="flex">
-              <Cartao
-                className={cn(
-                  "flex w-full flex-col gap-1.5 p-5 sm:p-5",
-                  indice === 0 && "border-livro-verde bg-livro-verde text-creme",
-                )}
-              >
-                <Titulo
-                  as="p"
-                  tamanho="bloco"
-                  animarPalavras={false}
-                  className={indice === 0 ? "text-creme" : "text-vinho"}
-                >
+              <Cartao className="numero-cartao flex w-full flex-col gap-1.5 p-5 sm:p-5">
+                <Titulo as="p" tamanho="bloco" animarPalavras={false} className="numero-valor text-vinho">
                   {item.numero}
                 </Titulo>
-                <Texto tom="tinta" className={cn("text-[0.9375rem] sm:text-[0.9375rem]", indice === 0 && "text-creme")}>
+                <Texto tom="tinta" className="numero-rotulo text-[0.9375rem] sm:text-[0.9375rem]">
                   {item.rotulo}
                 </Texto>
               </Cartao>

@@ -33,39 +33,39 @@ const email = (endereco: string) => ({ rotulo: endereco, href: `mailto:${enderec
 
 export const CANAIS: CanalDeContato[] = [
   {
-    rotulo: "Segunda a sexta",
+    rotulo: "Agendamentos",
     titulo: "Agendamento e informações diversas",
     texto:
       "Precisa de orientação ou deseja agendar um atendimento? Entre em contato com nosso Serviço de Informação Utilitária.",
     contato: email(EMAIL_INFORMACAO),
   },
   {
-    rotulo: "Grupos",
+    rotulo: "Renovação",
     titulo: "Renovação de livros",
     texto: "Prorrogue o prazo de empréstimo dos seus livros entrando em contato com a equipe da Biblioteca.",
     contato: email(BIBLIOTECA.contato.email),
   },
   {
-    rotulo: "Biblioteca Infantil",
+    rotulo: "Direção",
     titulo: "Falar com a direção",
     texto:
       "Entre em contato com a direção da Biblioteca Infantil para tratar de atividades, visitas e outras informações.",
     contato: email(EMAIL_DIRECAO_INFANTIL),
   },
   {
-    rotulo: "Segunda a sexta",
+    rotulo: "Fale conosco",
     titulo: "WhatsApp",
     texto: "Fale diretamente com a Biblioteca pelo WhatsApp para esclarecer dúvidas e solicitar informações.",
     contato: { rotulo: `+55 ${BIBLIOTECA.contato.whatsapp}`, href: BIBLIOTECA.contato.whatsappLink },
   },
   {
-    rotulo: "Grupos",
+    rotulo: "Carteirinha",
     titulo: "Cadastro para carteirinha",
     texto: "Documentos necessários: RG, CPF, comprovante de endereço atualizado e e-mail válido.",
     contato: email(EMAIL_INFORMACAO),
   },
   {
-    rotulo: "Biblioteca Infantil",
+    rotulo: "Empréstimos",
     titulo: "Empréstimos de livros",
     itens: [
       "É necessário ter carteirinha",

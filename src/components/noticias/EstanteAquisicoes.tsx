@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Revelar } from "@/components/animacao";
 import { Estante, LivroDaEstante } from "@/components/livros";
-import { CabecalhoSecao, cn, LinkSeta } from "@/components/ui";
+import { AvisoSemDados, CabecalhoSecao, cn, LinkSeta } from "@/components/ui";
 import { dataCurta } from "@/lib/noticias/formatar";
 import type { Aquisicao } from "@/lib/noticias/tipos";
 
@@ -88,68 +88,77 @@ export function EstanteAquisicoes({ aquisicoes }: { aquisicoes: Aquisicao[] }) {
         Novas aquisições
       </CabecalhoSecao>
 
-      <div className="mt-10 w-full max-w-[370px] [container-type:inline-size]">
-        <Estante
-          className="text-[length:min(1px,calc(100cqw/370))]"
-          classeLista="gap-[6em] px-[24em]"
-          prateleira={
-            <div
-              aria-hidden="true"
-              className="h-[10em] w-full bg-vinho-escuro"
-            />
-          }
-        >
-          {emPe.map((aquisicao, i) => {
-            const lombada = LOMBADAS[i % LOMBADAS.length];
-            return (
-              <LivroDaEstante key={aquisicao.slug} indice={i}>
-                <Link
-                  href={`/noticias/${aquisicao.slug}`}
-                  aria-label={rotulo(aquisicao)}
-                  className={cn(
-                    "relative flex flex-col items-center justify-between py-[13em] pb-[14em]",
-                    efeitoLivro,
-                    lombada.fundo,
-                    lombada.texto,
-                  )}
-                  style={{
-                    width: `${lombada.largura}em`,
-                    height: `${lombada.altura}em`,
-                  }}
-                >
-                  <TextoLombada
-                    aquisicao={aquisicao}
-                    tamanhoMes={lombada.mes}
-                  />
-                </Link>
-              </LivroDaEstante>
-            );
-          })}
-          {inclinado && (
-            <LivroDaEstante
-              indice={emPe.length}
-              className="relative -ml-[6em] h-[174.5em] w-[68em] shrink-0"
+      {aquisicoes.length ? (
+        <>
+          <div className="mt-10 w-full max-w-[370px] [container-type:inline-size]">
+            <Estante
+              className="text-[length:min(1px,calc(100cqw/370))]"
+              classeLista="gap-[6em] px-[24em]"
+              prateleira={
+                <div
+                  aria-hidden="true"
+                  className="h-[10em] w-full bg-vinho-escuro"
+                />
+              }
             >
-              <Link
-                href={`/noticias/${inclinado.slug}`}
-                aria-label={rotulo(inclinado)}
-                className={cn(
-                  "absolute bottom-0 left-[24em] flex h-[170em] w-[44em] origin-bottom-left -rotate-8 flex-col items-center justify-between bg-[#006168] py-[13em] pb-[14em] text-creme",
-                  efeitoLivro,
-                )}
-              >
-                <TextoLombada aquisicao={inclinado} tamanhoMes={20} />
-              </Link>
-            </LivroDaEstante>
-          )}
-        </Estante>
-      </div>
+              {emPe.map((aquisicao, i) => {
+                const lombada = LOMBADAS[i % LOMBADAS.length];
+                return (
+                  <LivroDaEstante key={aquisicao.slug} indice={i}>
+                    <Link
+                      href={`/noticias/${aquisicao.slug}`}
+                      aria-label={rotulo(aquisicao)}
+                      className={cn(
+                        "relative flex flex-col items-center justify-between py-[13em] pb-[14em]",
+                        efeitoLivro,
+                        lombada.fundo,
+                        lombada.texto,
+                      )}
+                      style={{
+                        width: `${lombada.largura}em`,
+                        height: `${lombada.altura}em`,
+                      }}
+                    >
+                      <TextoLombada
+                        aquisicao={aquisicao}
+                        tamanhoMes={lombada.mes}
+                      />
+                    </Link>
+                  </LivroDaEstante>
+                );
+              })}
+              {inclinado && (
+                <LivroDaEstante
+                  indice={emPe.length}
+                  className="relative -ml-[6em] h-[174.5em] w-[68em] shrink-0"
+                >
+                  <Link
+                    href={`/noticias/${inclinado.slug}`}
+                    aria-label={rotulo(inclinado)}
+                    className={cn(
+                      "absolute bottom-0 left-[24em] flex h-[170em] w-[44em] origin-bottom-left -rotate-8 flex-col items-center justify-between bg-[#006168] py-[13em] pb-[14em] text-creme",
+                      efeitoLivro,
+                    )}
+                  >
+                    <TextoLombada aquisicao={inclinado} tamanhoMes={20} />
+                  </Link>
+                </LivroDaEstante>
+              )}
+            </Estante>
+          </div>
 
-      <Revelar efeito="subir" className="mt-8">
-        <LinkSeta href="/acervo" className="text-base sm:text-[1.0625rem]">
-          Confira as novas aquisições no acervo
-        </LinkSeta>
-      </Revelar>
+          <Revelar efeito="subir" className="mt-8">
+            <LinkSeta href="/acervo" className="text-base sm:text-[1.0625rem]">
+              Confira as novas aquisições no acervo
+            </LinkSeta>
+          </Revelar>
+        </>
+      ) : (
+        <AvisoSemDados titulo="Lista indisponível" className="mt-10">
+          Não foi possível carregar as novas aquisições agora. Tente de novo em
+          instantes.
+        </AvisoSemDados>
+      )}
     </section>
   );
 }

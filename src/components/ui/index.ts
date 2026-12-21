@@ -1,3 +1,4 @@
+export { AvisoSemDados } from "./AvisoSemDados";
 export { Botao, type BotaoProps } from "./Botao";
 export { CabecalhoSecao } from "./CabecalhoSecao";
 export { Cartao } from "./Cartao";

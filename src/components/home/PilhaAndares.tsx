@@ -49,7 +49,6 @@ export function PilhaAndares() {
               className={cn(
                 "relative w-full sm:ml-(--recuo) sm:w-(--largura)",
                 ativo && "z-10",
-                item.anexo && "lg:mt-7",
               )}
               style={
                 {

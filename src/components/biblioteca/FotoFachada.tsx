@@ -29,7 +29,7 @@ export function FotoFachada() {
       </p>
       <p
         aria-hidden="true"
-        className="absolute top-[clamp(180px,42.85vw,617px)] left-[34.65%] w-[min(29.38%,423px)] -translate-x-1/2 -translate-y-1/2 -rotate-[3.07deg] text-center font-manuscrito text-[clamp(1.125rem,2.78vw,2.5rem)] leading-[0.85] text-pretty text-vinho max-sm:hidden"
+        className="absolute top-[clamp(180px,42.85vw,617px)] left-[27%] w-[min(29.38%,423px)] -translate-x-1/2 -translate-y-1/2 -rotate-[3.07deg] text-center font-manuscrito text-[clamp(1.125rem,2.78vw,2.5rem)] leading-[0.85] text-pretty text-vinho max-sm:hidden"
       >
         {LEMA}
       </p>

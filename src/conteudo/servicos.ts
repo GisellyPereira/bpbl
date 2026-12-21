@@ -99,7 +99,7 @@ export const BIBLIOTECA_INFANTIL = {
     { chamada: "Para leitores de", destaque: "5 a 16", unidade: "anos", nome: "Biblioteca Infantil e Juvenil" },
     { chamada: "Para os pequenos de", destaque: "0 a 4", unidade: "anos", nome: "Biblioteca do Bebê" },
   ],
-  agendar: { rotulo: "Agendar visita", href: email(EMAIL_AGENDAMENTO, "Agendamento de visita à Biblioteca Infantil") },
+  agendar: { rotulo: "Agendar Visita", href: "/contatos#canais" },
   projetos: [
     "Lendo o Carnaval",
     "Quinzena do Livro Infantil",

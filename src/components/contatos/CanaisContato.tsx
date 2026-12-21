@@ -13,7 +13,7 @@ import { CANAIS } from "@/conteudo/contatos";
 
 export function CanaisContato() {
   return (
-    <section aria-labelledby="titulo-canais" className="pt-20 sm:pt-28 lg:pt-[128px]">
+    <section id="canais" aria-labelledby="titulo-canais" className="scroll-mt-16 pt-20 sm:pt-28 lg:pt-[128px]">
       <Container className="max-w-[1088px]">
         <div className="flex flex-col items-center text-center">
           <Revelar efeito="texto">
@@ -37,7 +37,7 @@ export function CanaisContato() {
                 <Rotulo tracos="nenhum" className="text-[0.625rem] sm:text-[0.6875rem]">
                   {canal.rotulo}
                 </Rotulo>
-                <Titulo as="h3" tamanho="card" animarPalavras={false} className="italic">
+                <Titulo as="h3" tamanho="card" animarPalavras={false} className="text-[clamp(1.125rem,1.8vw,1.375rem)] italic">
                   {canal.titulo}
                 </Titulo>
                 {canal.texto && (
@@ -49,7 +49,7 @@ export function CanaisContato() {
                 <LinkTexto
                   href={canal.contato.href}
                   sublinhado="sempre"
-                  className="mt-auto pt-2 text-sm [overflow-wrap:anywhere]"
+                  className="text-sm [overflow-wrap:anywhere]"
                 >
                   {canal.contato.rotulo}
                 </LinkTexto>

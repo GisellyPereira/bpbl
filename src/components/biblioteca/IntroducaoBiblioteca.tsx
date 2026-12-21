@@ -17,7 +17,7 @@ export function IntroducaoBiblioteca() {
             tamanho="chamada"
             className="mx-auto max-w-[854px] text-center"
           >
-            Criada em <Enfase>1829</Enfase> por intelectuais que queriam provar
+            Criada em 1831 por intelectuais que queriam provar
             que, nesta terra, se <Enfase>valorizava</Enfase> o pensamento e a{" "}
             <Enfase>arte</Enfase>
           </Titulo>

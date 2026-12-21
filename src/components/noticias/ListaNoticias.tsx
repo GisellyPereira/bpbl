@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, Paginacao, Skeleton, Titulo } from "@/components/ui";
+import { AvisoSemDados, Container, Enfase, Paginacao, Skeleton, Titulo } from "@/components/ui";
 import { buscarDestaque, listarAquisicoes, listarNoticias, NOTICIAS_POR_PAGINA } from "@/lib/noticias";
 import { DestaqueNoticia } from "./DestaqueNoticia";
 import { EstanteAquisicoes } from "./EstanteAquisicoes";
@@ -49,7 +49,9 @@ async function ConteudoLista({ pagina: paginaPromessa }: { pagina: number | Prom
             ))}
           </ul>
         ) : (
-          <p className="mt-8 font-texto text-lg text-marrom">Nenhuma notícia publicada por enquanto.</p>
+          <AvisoSemDados titulo="Notícias indisponíveis" className="mt-8">
+            Não foi possível carregar as notícias agora. Tente de novo em instantes.
+          </AvisoSemDados>
         )}
 
         <Revelar efeito="subir">

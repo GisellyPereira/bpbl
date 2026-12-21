@@ -19,12 +19,15 @@ export function TextoColunas({ blocos, className }: TextoColunasProps) {
             bloco.tipo === "intertitulo" ? (
               <h2
                 key={i}
-                className="font-titulo font-normal text-vinho break-after-avoid"
+                className="pt-1 font-titulo text-[1.125rem] leading-[1.3] font-normal text-vinho break-after-avoid"
               >
                 {bloco.texto}
               </h2>
             ) : (
-              <p key={i} className="[overflow-wrap:break-word]">
+              <p
+                key={i}
+                className={cn("[overflow-wrap:break-word]", bloco.novaColuna && "md:break-before-column")}
+              >
                 {bloco.texto}
               </p>
             ),

@@ -7,6 +7,7 @@ const VARIANTES = {
   vinho: { face: "bg-vinho text-creme", proxima: "bg-tinta text-creme" },
   amarelo: { face: "border-[0.5px] border-tinta bg-amarelo text-tinta", proxima: "border-[0.5px] border-tinta bg-tinta text-amarelo" },
   contorno: { face: "border border-tinta bg-papel text-tinta", proxima: "border border-tinta bg-tinta text-creme" },
+  vazado: { face: "border border-tinta bg-transparent text-tinta", proxima: "border border-tinta bg-tinta text-creme" },
   contornoVinho: { face: "border border-vinho bg-papel text-vinho", proxima: "border border-vinho bg-vinho text-creme" },
 } as const;
 

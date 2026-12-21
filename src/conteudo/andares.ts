@@ -18,7 +18,7 @@ export const ANDARES: Andar[] = [
     largura: 430,
     recuo: 30,
     descricao:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis, nec dapibus nulla feugiat.",
+      "Espaço de eventos da Biblioteca, com palestras, lançamentos de livros, encontros literários e atividades culturais.",
   },
   {
     piso: "2º piso",
@@ -38,7 +38,7 @@ export const ANDARES: Andar[] = [
     largura: 470,
     recuo: 18,
     descricao:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis, nec dapibus nulla feugiat.",
+      "Salão de leitura e empréstimo domiciliar de livros, com atendimento ao público e cadastro para a carteirinha.",
   },
   {
     piso: "Subsolo",
@@ -48,7 +48,7 @@ export const ANDARES: Andar[] = [
     largura: 520,
     recuo: 0,
     descricao:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis, nec dapibus nulla feugiat.",
+      "Sede do Sistema Estadual de Bibliotecas Públicas e do Telecentro, com computadores de uso público e gratuito.",
   },
   {
     piso: "Anexo · Av. Silva Maia",
@@ -59,7 +59,7 @@ export const ANDARES: Andar[] = [
     recuo: 40,
     anexo: true,
     descricao:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis, nec dapibus nulla feugiat.",
+      "Biblioteca Infantil e Juvenil Viriato Corrêa e Seção Braille, com entrada pela Av. Silva Maia.",
   },
 ];
 

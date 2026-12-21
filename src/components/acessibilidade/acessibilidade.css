@@ -1,0 +1,33 @@
+.numeros-acervo .numero-cartao {
+  transition:
+    background-color 450ms ease,
+    border-color 450ms ease;
+}
+
+.numeros-acervo :is(.numero-valor, .numero-rotulo) {
+  transition: color 450ms ease;
+}
+
+.numeros-acervo li:first-child .numero-cartao,
+.numeros-acervo li:hover .numero-cartao {
+  border-color: var(--color-livro-verde);
+  background-color: var(--color-livro-verde);
+}
+
+.numeros-acervo li:first-child :is(.numero-valor, .numero-rotulo),
+.numeros-acervo li:hover :is(.numero-valor, .numero-rotulo) {
+  color: var(--color-creme);
+}
+
+.numeros-acervo:has(li:hover) li:first-child:not(:hover) .numero-cartao {
+  border-color: color-mix(in srgb, var(--color-linha) 70%, transparent);
+  background-color: var(--color-papel-claro);
+}
+
+.numeros-acervo:has(li:hover) li:first-child:not(:hover) .numero-valor {
+  color: var(--color-vinho);
+}
+
+.numeros-acervo:has(li:hover) li:first-child:not(:hover) .numero-rotulo {
+  color: var(--color-tinta);
+}

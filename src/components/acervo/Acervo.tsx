@@ -71,7 +71,7 @@ async function Resultados({ filtros: filtrosDaUrl }: AcervoProps) {
           </Revelar>
         </>
       ) : (
-        <NenhumaObra />
+        <NenhumaObra indisponivel={!filtros.busca && !filtros.categoria} />
       )}
     </>
   );

@@ -20,19 +20,24 @@ function agoraEmSaoLuis() {
   return { dia, hora: Number(valor("hour")) + Number(valor("minute")) / 60 };
 }
 
+function horaLegivel(hora: number) {
+  const minutos = Math.round((hora % 1) * 60);
+  return minutos ? `${Math.floor(hora)}h${String(minutos).padStart(2, "0")}` : `${hora}h`;
+}
+
 function situacao() {
   const { dias, abre, fecha } = BIBLIOTECA.visitacao;
   const { dia, hora } = agoraEmSaoLuis();
   const diasVisita: readonly number[] = dias;
 
   if (diasVisita.includes(dia) && hora >= abre && hora < fecha) {
-    return { aberta: true, texto: `Aberta agora, até as ${fecha}h.` };
+    return { aberta: true, texto: `Aberta agora, até as ${horaLegivel(fecha)}.` };
   }
 
   const hojeAinda = diasVisita.includes(dia) && hora < abre;
   const proximo = hojeAinda ? dia : diasVisita.find((d) => d > dia) ?? diasVisita[0];
   const quando = hojeAinda ? "hoje" : DIAS[proximo];
-  return { aberta: false, texto: `Fechada agora. Abre ${quando} às ${abre}h.` };
+  return { aberta: false, texto: `Fechada agora. Abre ${quando} às ${horaLegivel(abre)}.` };
 }
 
 export function StatusVisitacao() {

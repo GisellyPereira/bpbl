@@ -8,7 +8,7 @@ type NadaEncontradoProps = {
 
 export function NadaEncontrado({ titulo, children, ilustracao }: NadaEncontradoProps) {
   return (
-    <div className="mx-auto flex max-w-[396px] flex-col items-center pt-6 text-center sm:pt-[84px]">
+    <div className="mx-auto flex max-w-[396px] flex-col items-center text-center">
       {ilustracao}
       <h2 className="mt-5 font-titulo text-[clamp(1.875rem,4.2vw,3.75rem)] leading-[0.87] font-medium text-tinta sm:mt-6">
         {titulo}

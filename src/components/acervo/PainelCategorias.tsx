@@ -23,7 +23,7 @@ function Radio({ marcado }: { marcado: boolean }) {
 
 export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCategoriasProps) {
   return (
-    <div className="mt-2 rounded-md border border-pauta bg-[#fffdf8] px-3 pt-3 pb-1 xl:absolute xl:top-[7.5px] xl:left-[calc(100%+8px)] xl:z-40 xl:mt-0 xl:w-[242px] xl:rounded-[10px] xl:rounded-tl-md xl:border-0 xl:px-[9px] xl:pt-[52px] xl:pb-3 xl:shadow-[0_24px_30px_-28px_#2a201bcc]">
+    <div className="mt-2 rounded-md border border-pauta bg-[#fffdf8] px-3 pt-3 pb-1 xl:absolute xl:top-[-1.5px] xl:left-[calc(100%-1px)] xl:z-40 xl:mt-0 xl:w-[242px] xl:rounded-[10px] xl:border-0 xl:px-[9px] xl:pt-[58px] xl:pb-3 xl:shadow-[0_24px_30px_-28px_#2a201bcc]">
       <p id="titulo-filtros" className="font-texto text-[1.0625rem] leading-none text-vinho xl:sr-only">
         Filtros
       </p>

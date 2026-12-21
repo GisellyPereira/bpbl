@@ -1,4 +1,5 @@
 import { Revelar } from "@/components/animacao";
+import { PreviasDePdf } from "@/components/leitor";
 import { cn, Container, LinkTexto, renderizarMarcacao, Rotulo, Skeleton, Texto, TextoRico, Titulo } from "@/components/ui";
 import { semMarcacao } from "@/lib/noticias/formatar";
 import { enfatizarFinal } from "@/lib/texto";
@@ -38,53 +39,55 @@ export function DetalheNoticia({ noticia, relacionadas }: DetalheNoticiaProps) {
       <div
         className="mt-10 grid items-start gap-12 border-b border-linha pb-16 sm:mt-14 sm:pb-20 lg:mt-[94px] lg:grid-cols-[minmax(0,612px)_minmax(0,487px)] lg:justify-between lg:gap-[72px] lg:pb-[120px]"
       >
-        <Revelar efeito="subir" className="min-w-0">
-          <div className="flex flex-col gap-[1.1em] [overflow-wrap:break-word]">
-            <Texto tamanho="leitura" tom="tinta" className="text-[clamp(1rem,0.5vw_+_0.8rem,1.125rem)] leading-[1.7] font-normal">
-              {capitular && (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="float-left mt-[0.1em] mr-[0.14em] font-titulo text-[3.5em] leading-[0.82] text-vinho"
-                  >
-                    {capitular}
-                  </span>
-                  <span className="sr-only">{capitular}</span>
-                </>
-              )}
-              <TextoRico>{restoPrimeiro}</TextoRico>
-            </Texto>
-            {demais.map((paragrafo, i) => (
-              <Texto key={i} tamanho="leitura" tom="tinta" className="text-[clamp(1rem,0.5vw_+_0.8rem,1.125rem)] leading-[1.7] font-normal">
-                <TextoRico>{paragrafo}</TextoRico>
-              </Texto>
-            ))}
-          </div>
-          {noticia.anexos && noticia.anexos.length > 0 && (
-            <section aria-labelledby="titulo-anexos" className="mt-8 border-t border-linha pt-5">
-              <Rotulo as="h2" id="titulo-anexos" tracos="nenhum" tom="cinza">
-                Anexos
-              </Rotulo>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {noticia.anexos.map((anexo) => (
-                  <li key={anexo.url}>
-                    <LinkTexto
-                      href={anexo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sublinhado="sempre"
-                      className="font-texto text-base [overflow-wrap:anywhere] sm:text-[1.0625rem]"
+        <PreviasDePdf>
+          <Revelar efeito="subir" className="min-w-0">
+            <div className="flex flex-col gap-[1.1em] [overflow-wrap:break-word]">
+              <Texto tamanho="leitura" tom="tinta" className="text-[clamp(1rem,0.5vw_+_0.8rem,1.125rem)] leading-[1.7] font-normal">
+                {capitular && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="float-left mt-[0.1em] mr-[0.14em] font-titulo text-[3.5em] leading-[0.82] text-vinho"
                     >
-                      {anexo.nome}
-                      <span className="sr-only"> (abre em nova aba)</span>
-                    </LinkTexto>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <Compartilhar titulo={tituloSimples} className="mt-6" />
-        </Revelar>
+                      {capitular}
+                    </span>
+                    <span className="sr-only">{capitular}</span>
+                  </>
+                )}
+                <TextoRico>{restoPrimeiro}</TextoRico>
+              </Texto>
+              {demais.map((paragrafo, i) => (
+                <Texto key={i} tamanho="leitura" tom="tinta" className="text-[clamp(1rem,0.5vw_+_0.8rem,1.125rem)] leading-[1.7] font-normal">
+                  <TextoRico>{paragrafo}</TextoRico>
+                </Texto>
+              ))}
+            </div>
+            {noticia.anexos && noticia.anexos.length > 0 && (
+              <section aria-labelledby="titulo-anexos" className="mt-8 border-t border-linha pt-5">
+                <Rotulo as="h2" id="titulo-anexos" tracos="nenhum" tom="cinza">
+                  Anexos
+                </Rotulo>
+                <ul className="mt-2 flex flex-col gap-1.5">
+                  {noticia.anexos.map((anexo) => (
+                    <li key={anexo.url}>
+                      <LinkTexto
+                        href={anexo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        sublinhado="sempre"
+                        className="font-texto text-base [overflow-wrap:anywhere] sm:text-[1.0625rem]"
+                      >
+                        {anexo.nome}
+                        <span className="sr-only"> (abre em nova aba)</span>
+                      </LinkTexto>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <Compartilhar titulo={tituloSimples} className="mt-6" />
+          </Revelar>
+        </PreviasDePdf>
 
         <Revelar
           as="aside"

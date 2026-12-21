@@ -18,7 +18,7 @@ export function Visita() {
           <Titulo id="titulo-visita">
             {visitacao.titulo}
             <br />
-            <Enfase vinho>{visitacao.horario}</Enfase>
+            <Enfase>{visitacao.horario}</Enfase>
           </Titulo>
         </Revelar>
         <Revelar efeito="subir" atraso={400}>

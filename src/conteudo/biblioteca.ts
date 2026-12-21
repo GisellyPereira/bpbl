@@ -7,7 +7,7 @@ export const BIBLIOTECA = {
     titulo: "Praça do Panteon, s/n — Centro, São Luís, Maranhão.",
     descricao:
       "Na parte mais alta e central da cidade, em frente à Praça Deodoro. O anexo, com a Biblioteca Infantil, tem entrada pela Av. Silva Maia.",
-    visitacao: "R. Dom Pedro II, S/N - Centro, São Luís - MA, 65010-070",
+    visitacao: "Praça do Panteon, s/n Centro, São Luís – MA, 65020-430",
     mapa: "https://www.google.com/maps/search/?api=1&query=Biblioteca+P%C3%BAblica+Benedito+Leite+S%C3%A3o+Lu%C3%ADs",
     coordenadas: { latitude: -2.5295765, longitude: -44.2953274 },
   },
@@ -17,14 +17,14 @@ export const BIBLIOTECA = {
     email: "bpbl.maranhao@gmail.com",
     instagram: "https://www.instagram.com/bibliotecabeneditoleite/",
   },
-  funcionamento: ["Segunda a sexta", "8h30 às 18h30", "(horário a confirmar)"],
+  funcionamento: ["Segunda a sexta", "8h30 às 18h30"],
   visitacao: {
-    dias: [2, 3, 4, 5],
-    abre: 9,
-    fecha: 17,
-    titulo: "De terça a sexta, das",
-    horario: "9h às 17h.",
+    dias: [1, 2, 3, 4, 5],
+    abre: 8.5,
+    fecha: 18.5,
+    titulo: "De segunda a sexta, das",
+    horario: "8:30h às 18:30h.",
     observacao:
-      "Entrada gratuita. Menores de 12 anos entram acompanhados. Escolas e grupos agendam a visita com antecedência.",
+      "Um espaço dedicado à leitura, à cultura e à preservação da memória maranhense, aberto à comunidade. Escolas e grupos agendam a visita com antecedência.",
   },
 } as const;

@@ -23,11 +23,32 @@ export class ErroApi extends Error {
   }
 }
 
+const TEMPO_LIMITE = 6000;
+const PAUSA_APOS_FALHA = 60_000;
+
+let indisponivelAte = 0;
+
 export async function buscarNaApi<T>(caminho: string): Promise<T | null> {
   if (!API_URL) throw new Error("BPBL_API_URL não configurada");
-  const resposta = await fetch(`${API_URL}${caminho}`, { headers: cabecalhos() });
+  if (Date.now() < indisponivelAte) throw new ErroApi(503, caminho, "API do BPBL indisponível no momento");
+
+  let resposta: Response;
+  try {
+    resposta = await fetch(`${API_URL}${caminho}`, {
+      headers: cabecalhos(),
+      signal: AbortSignal.timeout(TEMPO_LIMITE),
+    });
+  } catch (erro) {
+    indisponivelAte = Date.now() + PAUSA_APOS_FALHA;
+    throw erro;
+  }
+
   if (resposta.status === 404) return null;
   if (!resposta.ok) throw new ErroApi(resposta.status, caminho);
+  if (!resposta.headers.get("content-type")?.includes("json")) {
+    indisponivelAte = Date.now() + PAUSA_APOS_FALHA;
+    throw new ErroApi(resposta.status, caminho, "API do BPBL respondeu sem JSON");
+  }
   return (await resposta.json()) as T;
 }
 
