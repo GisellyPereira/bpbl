@@ -63,8 +63,7 @@ export function BuscaAcervo({ busca, categoria, categorias }: BuscaAcervoProps) 
           aria-label="Filtrar por categoria"
           onClick={() => setFiltrosAbertos((aberto) => !aberto)}
           className={cn(
-            "relative z-50 flex size-[46px] shrink-0 items-center justify-center rounded-md border transition-[color,background-color,border-color,top,left] duration-300 sm:size-[43px] sm:self-center xl:absolute xl:top-[7.5px] xl:left-[calc(100%+8px)]",
-            filtrosAbertos && "xl:top-[9px] xl:left-[calc(100%+19px)]",
+            "relative z-50 flex size-[46px] shrink-0 items-center justify-center rounded-md border transition-colors duration-300 sm:size-[43px] sm:self-center xl:absolute xl:top-[9px] xl:left-[calc(100%+19px)]",
             filtrosAbertos || escolhida
               ? "border-vinho bg-vinho text-[#fffdf8]"
               : "border-tinta bg-papel text-tinta hover:bg-areia",
