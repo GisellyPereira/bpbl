@@ -25,6 +25,9 @@ type CampoBuscaProps = {
   className?: string;
 };
 
+const estiloDoTexto =
+  "py-1 font-texto text-[0.875rem] leading-[1.8] font-extralight text-tinta sm:text-base";
+
 function IconeLupa({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 17 17" fill="none" stroke="currentColor" strokeWidth={1.375} aria-hidden="true" className={className}>
@@ -82,6 +85,31 @@ export function CampoBusca({
   const sugestoes = useSugestoes(enderecoDasSugestoes, termo);
   const { fechar: fecharSugestoes } = sugestoes;
   const exemplo = usePlaceholderQueCabe(campo, placeholder, placeholderCurto);
+  const espelho = useRef<HTMLSpanElement>(null);
+
+  const acompanharTexto = () =>
+    requestAnimationFrame(() => {
+      const elemento = campo.current;
+      const texto = espelho.current;
+      if (!elemento || !texto) return;
+      const no = texto.firstChild;
+      if (document.activeElement === elemento && elemento.value && no?.nodeType === Node.TEXT_NODE) {
+        const trecho = document.createRange();
+        const posicao = Math.min(elemento.selectionEnd ?? 0, no.textContent?.length ?? 0);
+        trecho.setStart(no, posicao);
+        trecho.setEnd(no, posicao);
+        const cursor = trecho.getBoundingClientRect().left - texto.getBoundingClientRect().left;
+        const folga = 2;
+        if (cursor - elemento.scrollLeft > elemento.clientWidth - folga)
+          elemento.scrollLeft = cursor - elemento.clientWidth + folga;
+        else if (cursor < elemento.scrollLeft) elemento.scrollLeft = cursor;
+      }
+      texto.style.transform = `translateX(${-elemento.scrollLeft}px)`;
+    });
+
+  useEffect(() => {
+    acompanharTexto();
+  }, [termo]);
 
   useEffect(() => {
     const fecharAoClicarFora = (evento: PointerEvent) => {
@@ -128,23 +156,38 @@ export function CampoBusca({
             <IconeLupa className="size-[15px] shrink-0 text-borda sm:size-[17px]" />
             <span className="sr-only">{rotulo}</span>
             {antesDoCampo && <span className="flex min-w-0 max-w-[55%] shrink sm:max-w-[45%]">{antesDoCampo}</span>}
-            <input
-              ref={campo}
-              type="search"
-              spellCheck={false}
-              autoCorrect="off"
-              autoCapitalize="off"
-              name={nome}
-              value={termo}
-              {...sugestoes.propsDoCampo}
-              onKeyDown={aoTeclar}
-              placeholder={exemplo}
-              onChange={(evento) => {
-                mudarTermo(evento.target.value);
-                sugestoes.abrir();
-              }}
-              className="h-full min-w-0 flex-1 appearance-none bg-transparent py-1 font-texto text-[0.875rem] leading-[1.8] font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
-            />
+            <span className="relative flex h-full min-w-0 flex-1 items-center">
+              <input
+                ref={campo}
+                type="search"
+                spellCheck={false}
+                autoCorrect="off"
+                autoCapitalize="off"
+                name={nome}
+                value={termo}
+                {...sugestoes.propsDoCampo}
+                onKeyDown={aoTeclar}
+                placeholder={exemplo}
+                onChange={(evento) => {
+                  mudarTermo(evento.target.value);
+                  sugestoes.abrir();
+                  acompanharTexto();
+                }}
+                onScroll={acompanharTexto}
+                onSelect={acompanharTexto}
+                onKeyUp={acompanharTexto}
+                onFocus={acompanharTexto}
+                className={cn(estiloDoTexto, "relative h-full w-full appearance-none bg-transparent text-transparent caret-vinho placeholder:text-transparent selection:bg-vinho/15 selection:text-transparent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none")}
+              />
+              <span
+                aria-hidden="true"
+                className={cn(estiloDoTexto, "pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre", !termo && "text-borda")}
+              >
+                <span ref={espelho} className="py-1">
+                  {termo || exemplo}
+                </span>
+              </span>
+            </span>
             {termo && <BotaoLimpar onLimpar={limpar} />}
           </label>
           <Botao
