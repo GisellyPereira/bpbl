@@ -7,7 +7,7 @@ export function CabecalhoGaleria({ children }: { children: ReactNode }) {
     <>
       <Revelar efeito="texto">
         <Titulo as="h1" tamanho="destaque" className="text-center">
-          A Biblioteca em
+          A Biblioteca em{" "}
           <br />
           <Enfase>fotografias</Enfase>
         </Titulo>

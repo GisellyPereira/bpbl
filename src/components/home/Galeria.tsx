@@ -78,7 +78,7 @@ export function Galeria() {
       <div className="flex min-w-0 flex-col justify-center px-4 py-10 min-[360px]:px-6 sm:py-16 lg:pr-4 lg:pl-[clamp(5rem,7vw,10rem)]">
         <Revelar efeito="texto">
           <Titulo id="titulo-galeria" tamanho="vitrine">
-            <span className="font-medium">A Biblioteca</span>
+            <span className="font-medium">A Biblioteca</span>{" "}
             <br />
             <Enfase>em movimento</Enfase>
           </Titulo>

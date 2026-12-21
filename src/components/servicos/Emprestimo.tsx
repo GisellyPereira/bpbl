@@ -90,7 +90,7 @@ function BolsoDeEmprestimo() {
       <Losango className="top-2 left-1/2 h-3 w-[84px] -translate-x-1/2" />
 
       <p className="text-center font-titulo text-[clamp(1.0625rem,5vw,1.3125rem)] leading-[1.3] text-[#65574e] italic">
-        Biblioteca Pública
+        Biblioteca Pública{" "}
         <br />
         Benedito Leite
       </p>

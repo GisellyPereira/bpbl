@@ -111,7 +111,7 @@ export function ListaNoticias({ pagina }: { pagina: number | Promise<number> }) 
             as="h1"
             className="mx-auto text-center text-[clamp(1.75rem,3.2vw_+_0.9rem,3.75rem)] leading-[1.05] font-medium"
           >
-            O que acontece
+            O que acontece{" "}
             <br />
             <Enfase>na Biblioteca</Enfase>
           </Titulo>

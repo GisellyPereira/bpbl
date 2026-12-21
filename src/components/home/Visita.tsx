@@ -16,7 +16,7 @@ export function Visita() {
       <div className="flex min-w-0 flex-col justify-center gap-5 px-4 py-10 min-[360px]:px-6 sm:gap-6 sm:py-16 lg:py-24 lg:pr-[clamp(3rem,6vw,8rem)] lg:pl-[clamp(4.5rem,7vw,9rem)]">
         <Revelar efeito="texto">
           <Titulo id="titulo-visita">
-            {visitacao.titulo}
+            {visitacao.titulo}{" "}
             <br />
             <Enfase>{visitacao.horario}</Enfase>
           </Titulo>

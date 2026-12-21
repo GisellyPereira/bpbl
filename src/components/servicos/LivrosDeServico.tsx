@@ -58,7 +58,7 @@ function LivroDeServico({
       efeito="subir"
       id={id}
       aria-labelledby={`titulo-${id}`}
-      className="relative scroll-mt-24 pt-6 pr-[18px] drop-shadow-[14px_26px_22px_#2a201b52]"
+      className="relative min-w-0 scroll-mt-24 pt-6 pr-[18px] drop-shadow-[14px_26px_22px_#2a201b52]"
     >
       {fita && (
         <span
@@ -77,12 +77,12 @@ function LivroDeServico({
       >
         <span
           aria-hidden="true"
-          className="w-[22px] shrink-0 shadow-[inset_-1px_0_0_#00000014] sm:w-[30px]"
+          className="w-[22px] shrink-0 shadow-[inset_-1px_0_0_#00000014] max-[300px]:w-4 sm:w-[30px]"
           style={{ backgroundImage: gradienteDaLombada(encadernacao.lombada) }}
         />
-        <div className="flex min-w-0 flex-1 py-3 pr-3 pl-2 sm:py-[22px] sm:pr-[22px] sm:pl-[10px]">
+        <div className="flex min-w-0 flex-1 py-3 pr-3 pl-2 max-[300px]:pr-2 max-[300px]:pl-1.5 sm:py-[22px] sm:pr-[22px] sm:pl-[10px]">
           <div
-            className="relative flex w-full flex-col border px-3 pt-12 pb-12 min-[300px]:px-5 min-[400px]:px-7 sm:px-[54px] sm:pt-[58px] sm:pb-[56px]"
+            className="relative flex w-full min-w-0 flex-col border px-3 pt-12 max-[300px]:px-2 pb-12 min-[300px]:px-5 min-[400px]:px-7 sm:px-[54px] sm:pt-[58px] sm:pb-[56px]"
             style={
               {
                 borderColor: encadernacao.moldura,
@@ -128,7 +128,7 @@ export function LivrosDeServico() {
           >
             Sala de Estudo{" "}
             <em className="text-livro-amarelo italic">
-              em
+              em{" "}
               <br /> grupo
             </em>
           </Titulo>

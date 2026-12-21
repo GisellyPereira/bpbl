@@ -18,7 +18,7 @@ export function CanaisContato() {
         <div className="flex flex-col items-center text-center">
           <Revelar efeito="texto">
             <Titulo id="titulo-canais" tamanho="secao" className="font-medium">
-              Para cada assunto,
+              Para cada assunto,{" "}
               <br />
               <Enfase>um canal</Enfase>
             </Titulo>

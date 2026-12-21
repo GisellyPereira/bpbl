@@ -21,7 +21,7 @@ function Regulamento() {
           — {REGULAMENTO.portaria} —
         </span>
         <span className="mt-[4cqw] font-titulo text-[9.6cqw] leading-[1.22] text-[#fbf6ec]">
-          Regulamento
+          Regulamento{" "}
           <br />
           <em className="text-livro-amarelo italic">Interno</em>
         </span>

@@ -15,7 +15,7 @@ export function AberturaBiblioteca() {
           tamanho="grande"
           className="text-center text-[clamp(1.5rem,3.5vw_+_1.3rem,4.375rem)] leading-[0.96] tracking-[-0.054em] [--atraso:150ms]"
         >
-          Biblioteca
+          Biblioteca{" "}
           <br />
           Benedito <Enfase>Leite</Enfase>
         </Titulo>

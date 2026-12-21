@@ -14,7 +14,7 @@ export function RedeDeBibliotecas() {
     >
       <Revelar efeito="texto">
         <Titulo id="titulo-rede" tamanho="bloco" className="font-medium">
-          Uma rede que fortalece
+          Uma rede que fortalece{" "}
           <br />
           <Enfase>as bibliotecas do Maranhão</Enfase>
         </Titulo>

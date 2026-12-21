@@ -8,7 +8,7 @@ export function AberturaAcessibilidade() {
       <Container className="flex max-w-[1080px] flex-col items-center text-center">
         <Revelar efeito="texto">
           <Titulo id="titulo-acessibilidade" as="h1" tamanho="destaque">
-            Uma biblioteca
+            Uma biblioteca{" "}
             <br />
             <Enfase>para todos</Enfase>
           </Titulo>
@@ -22,16 +22,16 @@ export function AberturaAcessibilidade() {
         <Revelar as="nav" efeito="subir" atraso={300} aria-label="Eixos da acessibilidade" className="mt-8 sm:mt-10">
           <ul className="flex flex-wrap justify-center gap-3 sm:gap-4">
             {EIXOS.map((eixo) => (
-              <li key={eixo.ancora}>
+              <li key={eixo.ancora} className="max-w-full">
                 <a
                   href={`#${eixo.ancora}`}
                   className={cn(
-                    "flex items-baseline gap-2.5 rounded-[6px] border-l-[6px] bg-papel-claro py-2.5 pr-5 pl-5 shadow-[0_14px_20px_-16px_rgb(42_33_28/0.5)] transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_24px_-16px_rgb(42_33_28/0.55)]",
+                    "flex items-baseline gap-2.5 rounded-[6px] border-l-[6px] bg-papel-claro py-2.5 pr-5 pl-5 max-[300px]:gap-1.5 max-[300px]:px-2.5 shadow-[0_14px_20px_-16px_rgb(42_33_28/0.5)] transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_24px_-16px_rgb(42_33_28/0.55)]",
                     eixo.cor,
                   )}
                 >
                   <span className="font-titulo text-sm text-cinza italic">{eixo.numero}</span>
-                  <span className="font-titulo text-lg text-tinta sm:text-xl">{eixo.nome}</span>
+                  <span className="min-w-0 font-titulo text-lg text-tinta [overflow-wrap:anywhere] max-[300px]:text-[0.9375rem] sm:text-xl">{eixo.nome}</span>
                 </a>
               </li>
             ))}

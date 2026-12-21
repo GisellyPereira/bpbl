@@ -8,7 +8,7 @@ export function AberturaContatos() {
       <Container className="flex flex-col items-center text-center">
         <Revelar efeito="texto">
           <Titulo id="titulo-contatos" as="h1" tamanho="destaque">
-            Fale com a
+            Fale com a{" "}
             <br />
             <Enfase>Biblioteca</Enfase>
           </Titulo>
