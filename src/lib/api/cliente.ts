@@ -72,11 +72,16 @@ export const PASTAS_DE_ARQUIVOS = ["uploads", "storage"] as const;
 
 const SITE_OFICIAL = /^https?:\/\/(?:www\.)?bpbl\.ma\.gov\.br(?=\/)/i;
 
+const CAMINHO_DA_API = API_URL ? new URL(API_URL).pathname.replace(/\/+$/, "") : "";
+
+function semCaminhoDaApi(caminho: string) {
+  return CAMINHO_DA_API && caminho.startsWith(`${CAMINHO_DA_API}/`) ? caminho.slice(CAMINHO_DA_API.length) : caminho;
+}
+
 export function urlCompleta(caminho: string | null | undefined): string | undefined {
   if (!caminho) return undefined;
-  const relativo = (caminho.startsWith(API_URL ?? "\0") ? caminho.slice(API_URL!.length) : caminho).replace(
-    SITE_OFICIAL,
-    "",
+  const relativo = semCaminhoDaApi(
+    (caminho.startsWith(API_URL ?? "\0") ? caminho.slice(API_URL!.length) : caminho).replace(SITE_OFICIAL, ""),
   );
   if (/^https?:\/\//.test(relativo)) return relativo;
   const limpo = relativo.replace(/^\/+/, "");

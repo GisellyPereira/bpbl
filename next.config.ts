@@ -6,7 +6,9 @@ const api = process.env.BPBL_API_URL;
 const nextConfig: NextConfig = {
   cacheComponents: true,
   images: {
-    remotePatterns: [...new Set([SITE_OFICIAL, api].filter(Boolean))].map((url) => new URL("/uploads/**", url)),
+    remotePatterns: [...new Set([SITE_OFICIAL, api].filter(Boolean) as string[])].map(
+      (url) => new URL(`${new URL(url).pathname.replace(/\/+$/, "")}/uploads/**`, url),
+    ),
   },
   partialPrefetching: true,
   turbopack: {
