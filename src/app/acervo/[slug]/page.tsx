@@ -5,11 +5,10 @@ import "@/components/home/home.css";
 import { FichaObra } from "@/components/acervo";
 import { AberturaComLivro, CORES_LIVRO, type CorLivro } from "@/components/livros";
 import { Container, LinkVoltar } from "@/components/ui";
-import { buscarObra, listarAcervo } from "@/lib/acervo";
+import { buscarObra } from "@/lib/acervo";
 
-export async function generateStaticParams() {
-  const { itens } = await listarAcervo();
-  return itens.length ? itens.map((obra) => ({ slug: obra.slug })) : [{ slug: "sem-obras" }];
+export function generateStaticParams() {
+  return [{ slug: "obra" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/acervo/[slug]">): Promise<Metadata> {

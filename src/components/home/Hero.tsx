@@ -1,12 +1,13 @@
 import { Fachada } from "@/components/fachada";
 import { CampoBusca, Enfase, Subtitulo, Titulo } from "@/components/ui";
 import { Estante } from "./Estante";
+import { PrateleiraCelular } from "./PrateleiraCelular";
 
 export function Hero() {
   return (
     <section
       aria-labelledby="titulo-hero"
-      className="entrada relative overflow-x-clip pt-12 sm:pt-16 lg:pt-[120px]"
+      className="entrada relative overflow-x-clip pt-[18px] md:pt-16 lg:pt-[120px]"
     >
       <div className="absolute top-[50px] left-[-8px] hidden origin-top-left scale-[0.55] md:block tablet:scale-[0.7] lg:scale-[0.8] xl:scale-[0.95] estante:scale-[1.15] amplo:scale-[1.3]">
         <Estante lado="esquerda" />
@@ -14,6 +15,8 @@ export function Hero() {
       <div className="absolute top-[50px] right-[-3px] hidden origin-top-right scale-[0.55] md:block tablet:scale-[0.7] lg:scale-[0.8] xl:scale-[0.95] estante:scale-[1.15] amplo:scale-[1.3]">
         <Estante lado="direita" />
       </div>
+
+      <PrateleiraCelular />
 
       <div className="relative z-10 mx-auto flex max-w-[820px] flex-col items-center px-4 text-center min-[360px]:px-6 md:max-w-[560px] lg:max-w-[820px]">
         <Titulo as="h1" id="titulo-hero" tamanho="destaque" className="max-w-[10.5em] [--atraso:250ms]">

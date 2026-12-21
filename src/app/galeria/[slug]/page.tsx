@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Album, CabecalhoAlbum, EsqueletoAlbum } from "@/components/galeria";
-import { buscarAlbum, listarAlbuns } from "@/lib/galeria";
+import { buscarAlbum } from "@/lib/galeria";
 
-export async function generateStaticParams() {
-  const { itens } = await listarAlbuns({ pagina: 1 });
-  return itens.length ? itens.map((album) => ({ slug: album.slug })) : [{ slug: "sem-albuns" }];
+export function generateStaticParams() {
+  return [{ slug: "album" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/galeria/[slug]">): Promise<Metadata> {

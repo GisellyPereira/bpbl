@@ -47,3 +47,35 @@ export const ESTANTES: Record<"esquerda" | "direita", LivroEstante[][]> = {
     [[6, 19, 76, "marrom"], [27, 27, 79, "tinta"], [56, 17, 65, "linha"], [75, 26, 66, "mostarda"], [103, 15, 79, "azulClaro"], [120, 18, 73, "verde"], [140, 18, 55, "terracota"], [160, 12, 85, "salvia"], [174, 16, 84, "azul"], [192, 22, 65, "amarelo"], [216, 14, 52, "marrom"], [232, 22, 52, "vinhoEscuro"]],
   ],
 };
+
+export type LivroPrateleira = [largura: number, altura: number, cor: CorLivro];
+
+export const PRATELEIRA_CELULAR: Record<"esquerda" | "direita", LivroPrateleira[]> & {
+  pilha: [largura: number, altura: number, cor: CorLivro, deslocamento: number][];
+} = {
+  esquerda: [
+    [11, 44, "verde"],
+    [10, 48, "verde"],
+    [12, 42, "azul"],
+    [13, 36, "terracota"],
+    [9, 50, "rosa"],
+    [12, 47, "salvia"],
+    [9, 52, "tinta"],
+    [11, 45, "amarelo"],
+  ],
+  pilha: [
+    [80, 9, "mostarda", 6],
+    [100, 19, "vinhoEscuro", 0],
+    [90, 11, "verde", -4],
+  ],
+  direita: [
+    [12, 50, "azulClaro"],
+    [11, 43, "creme"],
+    [10, 53, "verde"],
+    [13, 46, "terracota"],
+    [9, 40, "mostarda"],
+    [12, 48, "azul"],
+    [11, 44, "rosa"],
+    [13, 51, "salvia"],
+  ],
+};

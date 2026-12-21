@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { apiConfigurada, buscarNaApi, desembrulhar, urlCompleta } from "@/lib/api/cliente";
 import { semCaixaAlta } from "@/lib/texto";
 
@@ -46,11 +46,8 @@ async function paginaDaApi(pagina: number) {
 }
 
 export async function listarDiretores(): Promise<Diretor[]> {
-  "use cache";
-  cacheTag("diretores");
 
   if (!apiConfigurada) {
-    cacheLife("hours");
     return [];
   }
 
@@ -58,11 +55,10 @@ export async function listarDiretores(): Promise<Diretor[]> {
     const primeira = await paginaDaApi(1);
     const restantes = Array.from({ length: Math.max(0, (primeira?.total_paginas ?? 1) - 1) }, (_, i) => i + 2);
     const outras = await Promise.all(restantes.map(paginaDaApi));
-    cacheLife("hours");
     return [primeira, ...outras].flatMap((pagina) => (pagina?.diretores ?? []).map(deDiretorApi));
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error("[diretores] Falha ao buscar /api/v1/diretores:", erro);
-    cacheLife("minutes");
     return [];
   }
 }

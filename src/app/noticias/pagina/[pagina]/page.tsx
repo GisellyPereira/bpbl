@@ -4,10 +4,8 @@ import "@/components/home/home.css";
 import { ListaNoticias } from "@/components/noticias";
 import { listarNoticias } from "@/lib/noticias";
 
-export async function generateStaticParams() {
-  const { totalPaginas } = await listarNoticias(1);
-  if (totalPaginas < 2) return [{ pagina: "2" }];
-  return Array.from({ length: Math.min(totalPaginas, 10) - 1 }, (_, i) => ({ pagina: String(i + 2) }));
+export function generateStaticParams() {
+  return [{ pagina: "2" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/noticias/pagina/[pagina]">): Promise<Metadata> {

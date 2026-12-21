@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { apiConfigurada, buscarNaApi, desembrulhar, urlCompleta } from "@/lib/api/cliente";
 import { criarSlug, idDoSlug, semCaixaAlta } from "@/lib/texto";
 
@@ -98,9 +98,6 @@ export function filtrosDaGaleria(parametros: ParametrosDaUrl): FiltrosGaleria {
 const ALBUNS_POR_PAGINA = 12;
 
 async function paginaDaApi(pagina: number, busca?: string) {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("galeria");
 
   const parametros = new URLSearchParams({ pagina: String(pagina) });
   if (busca) parametros.set("busca", busca);
@@ -109,8 +106,8 @@ async function paginaDaApi(pagina: number, busca?: string) {
     const itens = (dados?.albuns ?? []).map(deAlbumApi);
     return { itens, total: dados?.total_albuns ?? itens.length };
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error("[galeria] Falha ao buscar /api/v1/galeria:", erro);
-    cacheLife("minutes");
     return { itens: [], total: 0 };
   }
 }
@@ -118,9 +115,6 @@ async function paginaDaApi(pagina: number, busca?: string) {
 const ano = (album?: Album) => (album?.data ? Number(album.data.slice(0, 4)) : undefined);
 
 async function todosOsAlbuns(busca?: string): Promise<Album[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("galeria");
 
   const primeira = await paginaDaApi(1, busca);
   const porPagina = Math.max(1, primeira.itens.length);
@@ -132,9 +126,9 @@ async function todosOsAlbuns(busca?: string): Promise<Album[]> {
 }
 
 export async function anosDaGaleria(): Promise<number[]> {
-  if (!apiConfigurada) return [];
-  const anos = new Set((await todosOsAlbuns()).flatMap((album) => ano(album) ?? []));
-  return [...anos].sort((a, b) => b - a);
+  const { primeiroAno, ultimoAno } = await numerosDaGaleria();
+  if (!primeiroAno || !ultimoAno) return [];
+  return Array.from({ length: ultimoAno - primeiroAno + 1 }, (_, indice) => ultimoAno - indice);
 }
 
 export async function listarAlbuns({ busca, ano: anoEscolhido, pagina }: FiltrosGaleria): Promise<PaginaGaleria> {
@@ -172,9 +166,6 @@ export async function listarAlbuns({ busca, ano: anoEscolhido, pagina }: Filtros
 }
 
 export async function numerosDaGaleria(): Promise<NumerosDaGaleria> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("galeria");
 
   if (!apiConfigurada) return { total: 0 };
   const primeira = await listarAlbuns({ pagina: 1 });
@@ -189,18 +180,15 @@ export async function numerosDaGaleria(): Promise<NumerosDaGaleria> {
 }
 
 export async function buscarAlbum(slug: string): Promise<Album | null> {
-  "use cache";
-  cacheLife("hours");
   const id = idDoSlug(slug);
-  cacheTag("galeria", `album-${id}`);
 
   if (!apiConfigurada) return null;
   try {
     const dados = desembrulhar<AlbumApi>(await buscarNaApi(`/api/v1/galeria/${encodeURIComponent(id)}`));
     return dados ? deAlbumApi(dados) : null;
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error(`[galeria] Falha ao buscar /api/v1/galeria/${id}:`, erro);
-    cacheLife("minutes");
     return null;
   }
 }

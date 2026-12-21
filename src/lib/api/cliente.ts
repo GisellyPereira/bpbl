@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 export const API_URL = process.env.BPBL_API_URL?.replace(/\/+$/, "");
 
 const USUARIO = process.env.BPBL_API_USUARIO;
@@ -30,6 +31,7 @@ let indisponivelAte = 0;
 
 export async function buscarNaApi<T>(caminho: string): Promise<T | null> {
   if (!API_URL) throw new Error("BPBL_API_URL não configurada");
+  await connection();
   if (Date.now() < indisponivelAte) throw new ErroApi(503, caminho, "API do BPBL indisponível no momento");
 
   let resposta: Response;

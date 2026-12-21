@@ -1,5 +1,5 @@
 import { Revelar } from "@/components/animacao";
-import { Container, Enfase, TextoRecolhivel, Titulo } from "@/components/ui";
+import { Container, Enfase, Titulo } from "@/components/ui";
 import { INTRODUCAO } from "@/conteudo/pagina-biblioteca";
 
 export function IntroducaoBiblioteca() {
@@ -31,20 +31,18 @@ export function IntroducaoBiblioteca() {
       </Container>
 
       <Container className="mt-12 max-w-[1161px] sm:mt-16 lg:mt-[110px]">
-        <TextoRecolhivel altura="16rem">
-          <Revelar efeito="subir" atraso={300}>
-            <p className="font-texto text-base leading-[1.375] font-light text-tinta hyphens-auto min-[480px]:text-justify [overflow-wrap:break-word]">
-              <span
-                aria-hidden="true"
-                className="float-left mt-[0.04em] mr-[0.08em] font-titulo text-[4.4em] leading-[0.8] text-vinho"
-              >
-                {capitular}
-              </span>
-              <span className="sr-only">{capitular}</span>
-              {INTRODUCAO.slice(1)}
-            </p>
-          </Revelar>
-        </TextoRecolhivel>
+        <Revelar efeito="subir" atraso={300}>
+          <p className="font-texto text-base leading-[1.375] font-light text-tinta hyphens-auto min-[480px]:text-justify [overflow-wrap:break-word]">
+            <span
+              aria-hidden="true"
+              className="float-left mt-[0.04em] mr-[0.08em] font-titulo text-[4.4em] leading-[0.8] text-vinho"
+            >
+              {capitular}
+            </span>
+            <span className="sr-only">{capitular}</span>
+            {INTRODUCAO.slice(1)}
+          </p>
+        </Revelar>
       </Container>
     </section>
   );

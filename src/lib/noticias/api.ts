@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { apiConfigurada, buscarNaApi, urlCompleta } from "@/lib/api/cliente";
 import { idDoSlug } from "@/lib/texto";
 import { deNoticiaApi, estaPublicada, listaDeNoticiasApi } from "./adaptador";
@@ -18,11 +18,8 @@ function paginar<T>(itens: T[], pagina: number, porPagina: number): Pagina<T> {
 }
 
 async function todasAsNoticias(): Promise<Noticia[]> {
-  "use cache";
-  cacheTag("noticias");
 
   if (!apiConfigurada) {
-    cacheLife("minutes");
     return [];
   }
 
@@ -31,11 +28,10 @@ async function todasAsNoticias(): Promise<Noticia[]> {
     const noticias = listaDeNoticiasApi(resposta)
       .filter(estaPublicada)
       .map((dto) => deNoticiaApi(dto, urlCompleta));
-    cacheLife("hours");
     return noticias;
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error("[noticias] Falha ao buscar /api/v1/noticias:", erro);
-    cacheLife("minutes");
     return [];
   }
 }
@@ -61,10 +57,6 @@ export async function buscarNoticia(slug: string): Promise<Noticia | null> {
 export async function listarRelacionadas(slug: string, limite = 3): Promise<Noticia[]> {
   const noticias = await todasAsNoticias();
   return noticias.filter((noticia) => noticia.slug !== slug).slice(0, limite);
-}
-
-export async function listarSlugs(): Promise<string[]> {
-  return (await todasAsNoticias()).map((noticia) => noticia.slug);
 }
 
 const MESES = [

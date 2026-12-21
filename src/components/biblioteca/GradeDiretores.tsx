@@ -21,7 +21,7 @@ function Retrato({ diretor }: { diretor: Diretor }) {
           className="object-cover object-[center_25%]"
         />
       ) : (
-        <Logo aria-hidden="true" className="h-auto w-[42%] text-tinta" />
+        <Logo aria-hidden="true" className="h-auto w-[42%] text-selo" />
       )}
     </span>
   );

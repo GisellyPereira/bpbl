@@ -3,13 +3,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DetalheNoticia, EsqueletoDetalhe } from "@/components/noticias";
 import { Container, LinkVoltar } from "@/components/ui";
-import { buscarNoticia, listarRelacionadas, listarSlugs, semMarcacao } from "@/lib/noticias";
+import { buscarNoticia, listarRelacionadas, semMarcacao } from "@/lib/noticias";
 
-const PRE_GERADAS = 30;
-
-export async function generateStaticParams() {
-  const slugs = (await listarSlugs()).slice(0, PRE_GERADAS);
-  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: "sem-noticias" }];
+export function generateStaticParams() {
+  return [{ slug: "noticia" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">): Promise<Metadata> {

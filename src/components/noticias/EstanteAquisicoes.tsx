@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Revelar } from "@/components/animacao";
 import { Estante, LivroDaEstante } from "@/components/livros";
-import { AvisoSemDados, CabecalhoSecao, cn, LinkSeta } from "@/components/ui";
+import { AvisoSemDados, CabecalhoSecao, cn, LinkSeta, Skeleton } from "@/components/ui";
 import { dataCurta } from "@/lib/noticias/formatar";
 import type { Aquisicao } from "@/lib/noticias/tipos";
 
@@ -69,9 +69,9 @@ function TextoLombada({
 const efeitoLivro =
   "transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-[12em] hover:shadow-[0_10px_14px_-10px_rgb(42_33_28/0.45)] focus-visible:-translate-y-[12em]";
 
-export function EstanteAquisicoes({ aquisicoes }: { aquisicoes: Aquisicao[] }) {
-  const emPe = aquisicoes.slice(0, LOMBADAS.length);
-  const inclinado = aquisicoes[LOMBADAS.length];
+export function EstanteAquisicoes({ aquisicoes }: { aquisicoes?: Aquisicao[] }) {
+  const emPe = aquisicoes?.slice(0, LOMBADAS.length) ?? [];
+  const inclinado = aquisicoes?.[LOMBADAS.length];
 
   return (
     <section
@@ -88,7 +88,9 @@ export function EstanteAquisicoes({ aquisicoes }: { aquisicoes: Aquisicao[] }) {
         Novas aquisições
       </CabecalhoSecao>
 
-      {aquisicoes.length ? (
+      {!aquisicoes ? (
+        <Skeleton aria-hidden="true" className="mt-10 aspect-[370/300] w-full max-w-[370px] rounded-[4px]" />
+      ) : aquisicoes.length ? (
         <>
           <div className="mt-10 w-full max-w-[370px] [container-type:inline-size]">
             <Estante

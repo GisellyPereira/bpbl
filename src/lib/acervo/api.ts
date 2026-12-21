@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { apiConfigurada, buscarNaApi, desembrulhar, urlCompleta } from "@/lib/api/cliente";
 import { idDoSlug } from "@/lib/texto";
 import { deObraApi, type ObraApi } from "./adaptador";
@@ -13,23 +13,19 @@ const PAGINAS_POR_VEZ = 10;
 type RespostaLista = { itens: ObraApi[]; pagina: number; total_de_paginas: number };
 
 export async function listarCategorias(): Promise<Categoria[]> {
-  "use cache";
-  cacheTag("acervo", "categorias");
 
   if (!apiConfigurada) {
-    cacheLife("hours");
     return [];
   }
 
   try {
     const dados = desembrulhar<CategoriaApi[]>(await buscarNaApi("/api/v1/acervo/categorias"));
-    cacheLife("hours");
     return (dados ?? [])
       .filter((categoria) => categoria.id && categoria.nome)
       .map(categoriaDaApi);
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error("[acervo] Falha ao buscar /api/v1/acervo/categorias:", erro);
-    cacheLife("minutes");
     return [];
   }
 }
@@ -53,47 +49,39 @@ async function parametros({ pagina = 1, busca, categoria }: FiltrosAcervo) {
 }
 
 export async function listarAcervo(filtros: FiltrosAcervo = {}): Promise<PaginaAcervo> {
-  "use cache";
-  cacheTag("acervo");
 
   const pagina = filtros.pagina ?? 1;
   if (!apiConfigurada) {
-    cacheLife("hours");
     return { itens: [], pagina, totalPaginas: 1 };
   }
 
   try {
     const dados = desembrulhar<RespostaLista>(await buscarNaApi(`/api/v1/acervo?${await parametros(filtros)}`));
-    cacheLife("hours");
     return {
       itens: (dados?.itens ?? []).map((dto) => deObraApi(dto, urlCompleta)),
       pagina: dados?.pagina ?? pagina,
       totalPaginas: Math.max(1, dados?.total_de_paginas ?? 1),
     };
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error("[acervo] Falha ao buscar /api/v1/acervo:", erro);
-    cacheLife("minutes");
     return { itens: [], pagina, totalPaginas: 1 };
   }
 }
 
 export async function buscarObra(slug: string): Promise<Obra | null> {
-  "use cache";
   const id = idDoSlug(slug);
-  cacheTag("acervo", `obra-${id}`);
 
   if (!apiConfigurada) {
-    cacheLife("hours");
     return null;
   }
 
   try {
     const dados = desembrulhar<ObraApi>(await buscarNaApi(`/api/v1/acervo/${encodeURIComponent(id)}`));
-    cacheLife("hours");
     return dados ? deObraApi(dados, urlCompleta) : null;
   } catch (erro) {
+    unstable_rethrow(erro);
     console.error(`[acervo] Falha ao buscar a obra ${id}:`, erro);
-    cacheLife("minutes");
     return null;
   }
 }
@@ -109,35 +97,27 @@ async function todasAsPaginas(filtros: FiltrosAcervo, primeira: PaginaAcervo) {
 }
 
 export async function totalDeObras({ busca, categoria }: FiltrosAcervo): Promise<number> {
-  "use cache";
-  cacheTag("acervo");
 
   const filtros = { busca, categoria };
   const primeira = await listarAcervo(filtros);
   if (!primeira.itens.length) {
-    cacheLife("minutes");
     return 0;
   }
   const ultima =
     primeira.totalPaginas > 1 ? await listarAcervo({ ...filtros, pagina: primeira.totalPaginas }) : primeira;
-  cacheLife("hours");
   return (primeira.totalPaginas - 1) * OBRAS_POR_PAGINA + ultima.itens.length;
 }
 
 export async function anoMaisAntigo(categoria?: string): Promise<number | undefined> {
-  "use cache";
-  cacheTag("acervo");
 
   const filtros = { categoria };
   const primeira = await listarAcervo(filtros);
   if (!primeira.itens.length) {
-    cacheLife("minutes");
     return undefined;
   }
   const obras = await todasAsPaginas(filtros, primeira);
   const anoAtual = new Date().getFullYear();
   const anos = obras.flatMap((obra) => (obra.ano && obra.ano <= anoAtual ? [obra.ano] : []));
-  cacheLife("days");
   return anos.length ? Math.min(...anos) : undefined;
 }
 
@@ -153,14 +133,11 @@ function intercalar(tamanhos: number[]): Posicao[] {
 }
 
 async function acervoIntercalado(pagina: number): Promise<PaginaAcervo | null> {
-  "use cache";
-  cacheTag("acervo");
 
   const categorias = await listarCategorias();
   const tamanhos = await Promise.all(categorias.map((categoria) => totalDeObras({ categoria: categoria.slug })));
   const total = tamanhos.reduce((soma, tamanho) => soma + tamanho, 0);
   if (!total) {
-    cacheLife("minutes");
     return null;
   }
 
@@ -181,8 +158,6 @@ async function acervoIntercalado(pagina: number): Promise<PaginaAcervo | null> {
     const obra = paginas.get(`${posicao.grupo}:${paginaDaApi(posicao)}`)?.itens[posicao.indice % OBRAS_POR_PAGINA];
     return obra ? [obra] : [];
   });
-
-  cacheLife("hours");
   return { itens, pagina: atual, totalPaginas };
 }
 

@@ -55,10 +55,36 @@ async function ConteudoLista({ pagina: paginaPromessa }: { pagina: number | Prom
         )}
 
         <Revelar efeito="subir">
-          <Paginacao pagina={pagina} totalPaginas={totalPaginas} href={hrefPagina} rotulo="Páginas de notícias" className="pt-12 sm:pt-16" />
+          <Paginacao
+            pagina={pagina}
+            totalPaginas={totalPaginas}
+            href={hrefPagina}
+            rotulo="Páginas de notícias"
+            className="pt-12 sm:pt-16"
+          />
         </Revelar>
       </section>
     </>
+  );
+}
+
+export function EsqueletoItens({ quantidade, className }: { quantidade: number; className?: string }) {
+  return (
+    <ul aria-hidden="true" className={className}>
+      {Array.from({ length: quantidade }, (_, i) => (
+        <li
+          key={i}
+          className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-x-3 border-b border-linha py-6 min-[360px]:grid-cols-[88px_minmax(0,1fr)] min-[360px]:gap-x-5 sm:grid-cols-[142px_minmax(0,1fr)] sm:gap-x-9"
+        >
+          <Skeleton className="aspect-square w-full" />
+          <span className="flex flex-col gap-2.5">
+            <Skeleton className="h-3 w-28" />
+            <Skeleton className="h-6 w-[min(100%,28rem)]" />
+            <Skeleton className="hidden h-4 w-[min(100%,36rem)] sm:block" />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -66,21 +92,7 @@ function EsqueletoLista() {
   return (
     <section aria-busy="true" aria-label="Carregando notícias" className={classeSecao}>
       <TituloSecao />
-      <ul className="mt-6 sm:mt-[45px]">
-        {Array.from({ length: NOTICIAS_POR_PAGINA }, (_, i) => (
-          <li
-            key={i}
-            className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-x-3 border-b border-linha py-6 min-[360px]:grid-cols-[88px_minmax(0,1fr)] min-[360px]:gap-x-5 sm:grid-cols-[142px_minmax(0,1fr)] sm:gap-x-9"
-          >
-            <Skeleton className="aspect-square w-full" />
-            <span className="flex flex-col gap-2.5">
-              <Skeleton className="h-3 w-28" />
-              <Skeleton className="h-6 w-[min(100%,28rem)]" />
-              <Skeleton className="hidden h-4 w-[min(100%,36rem)] sm:block" />
-            </span>
-          </li>
-        ))}
-      </ul>
+      <EsqueletoItens quantidade={NOTICIAS_POR_PAGINA} className="mt-6 sm:mt-[45px]" />
     </section>
   );
 }
@@ -95,7 +107,10 @@ export function ListaNoticias({ pagina }: { pagina: number | Promise<number> }) 
     <div className="pb-20 sm:pb-28">
       <Container>
         <Revelar efeito="texto" className="pt-12 sm:pt-16 lg:pt-[82px]">
-          <Titulo as="h1" className="mx-auto text-center text-[clamp(1.75rem,3.2vw_+_0.9rem,3.75rem)] leading-[1.05] font-medium">
+          <Titulo
+            as="h1"
+            className="mx-auto text-center text-[clamp(1.75rem,3.2vw_+_0.9rem,3.75rem)] leading-[1.05] font-medium"
+          >
             O que acontece
             <br />
             <Enfase>na Biblioteca</Enfase>
@@ -107,7 +122,9 @@ export function ListaNoticias({ pagina }: { pagina: number | Promise<number> }) 
         </Suspense>
       </Container>
 
-      <Estante />
+      <Suspense fallback={<EstanteAquisicoes />}>
+        <Estante />
+      </Suspense>
     </div>
   );
 }
