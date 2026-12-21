@@ -1,17 +1,20 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { BotaoExterno } from "./BotaoExterno";
 import { cn } from "./cn";
 
 const VARIANTES = {
   escuro: { face: "bg-tinta text-creme", proxima: "bg-vinho text-creme" },
   vinho: { face: "bg-vinho text-creme", proxima: "bg-tinta text-creme" },
   amarelo: { face: "border-[0.5px] border-tinta bg-amarelo text-tinta", proxima: "border-[0.5px] border-tinta bg-tinta text-amarelo" },
-  contorno: { face: "border border-tinta bg-papel text-tinta", proxima: "border border-tinta bg-tinta text-creme" },
+  contorno: { face: "border border-tinta bg-transparent text-tinta", proxima: "border border-tinta bg-tinta text-creme" },
   vazado: { face: "border border-tinta bg-transparent text-tinta", proxima: "border border-tinta bg-tinta text-creme" },
-  contornoVinho: { face: "border border-vinho bg-papel text-vinho", proxima: "border border-vinho bg-vinho text-creme" },
+  contornoVinho: { face: "border border-vinho bg-transparent text-vinho", proxima: "border border-vinho bg-vinho text-creme" },
 } as const;
 
 type Variante = keyof typeof VARIANTES;
+
+const ABRE_OUTRO_APP = /^(mailto:|tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/;
 
 type BotaoBase = {
   variante?: Variante;
@@ -33,20 +36,45 @@ export function Botao(props: BotaoProps) {
     versalete ? "text-[0.6875rem] uppercase tracking-[0.12em] sm:text-xs" : "text-sm sm:text-base",
   );
 
-  const conteudo = (
+  const prisma = (rotulo: ReactNode) => (
     <span className="botao-prisma w-full">
-      <span className={cn("botao-face", face, cores.face)}>{children}</span>
+      <span className={cn("botao-face", face, cores.face)}>{rotulo}</span>
       <span aria-hidden="true" className={cn("botao-face botao-face--proxima", face, cores.proxima)}>
-        {children}
+        {rotulo}
       </span>
     </span>
   );
+  const conteudo = prisma(children);
 
   const classes = cn(
     "botao inline-flex max-w-full rounded [--altura:2.375rem] [--recuo:14px] sm:[--altura:2.75rem] sm:[--recuo:22px]",
     versalete && "[--altura:2.25rem] [--recuo:12px] sm:[--altura:2.625rem] sm:[--recuo:20px]",
     className,
   );
+
+  if (resto.href !== undefined && ABRE_OUTRO_APP.test(String(resto.href))) {
+    const { href, ...link } = resto as Omit<BotaoComoLink, keyof BotaoBase>;
+    const carregando = (
+      <span className="relative inline-flex">
+        <span className="invisible">{children}</span>
+        <span className="pontos-carregando absolute inset-0" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span className="sr-only">Abrindo</span>
+      </span>
+    );
+    return (
+      <BotaoExterno
+        href={String(href)}
+        className={classes}
+        conteudo={conteudo}
+        conteudoCarregando={prisma(carregando)}
+        {...(link as ComponentPropsWithoutRef<"a">)}
+      />
+    );
+  }
 
   if (resto.href !== undefined && "download" in resto) {
     const { href, ...link } = resto as Omit<BotaoComoLink, keyof BotaoBase>;

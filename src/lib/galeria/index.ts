@@ -21,6 +21,7 @@ export type Album = {
 
 export type FiltrosGaleria = {
   busca?: string;
+  ano?: number;
   pagina: number;
 };
 
@@ -86,8 +87,10 @@ const primeiro = (valor: string | string[] | undefined) => (Array.isArray(valor)
 
 export function filtrosDaGaleria(parametros: ParametrosDaUrl): FiltrosGaleria {
   const pagina = Number(primeiro(parametros.pagina));
+  const ano = primeiro(parametros.ano);
   return {
     busca: primeiro(parametros.q)?.trim().slice(0, 255) || undefined,
+    ano: ano && /^\d{4}$/.test(ano) ? Number(ano) : undefined,
     pagina: Number.isInteger(pagina) && pagina > 0 ? pagina : 1,
   };
 }
@@ -112,8 +115,41 @@ async function paginaDaApi(pagina: number, busca?: string) {
   }
 }
 
-export async function listarAlbuns({ busca, pagina }: FiltrosGaleria): Promise<PaginaGaleria> {
+const ano = (album?: Album) => (album?.data ? Number(album.data.slice(0, 4)) : undefined);
+
+async function todosOsAlbuns(busca?: string): Promise<Album[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("galeria");
+
+  const primeira = await paginaDaApi(1, busca);
+  const porPagina = Math.max(1, primeira.itens.length);
+  const paginas = Math.ceil(primeira.total / porPagina);
+  const demais = await Promise.all(
+    Array.from({ length: Math.max(0, paginas - 1) }, (_, indice) => paginaDaApi(indice + 2, busca)),
+  );
+  return [primeira, ...demais].flatMap((lote) => lote.itens);
+}
+
+export async function anosDaGaleria(): Promise<number[]> {
+  if (!apiConfigurada) return [];
+  const anos = new Set((await todosOsAlbuns()).flatMap((album) => ano(album) ?? []));
+  return [...anos].sort((a, b) => b - a);
+}
+
+export async function listarAlbuns({ busca, ano: anoEscolhido, pagina }: FiltrosGaleria): Promise<PaginaGaleria> {
   if (!apiConfigurada) return { itens: [], pagina, totalPaginas: 1, total: 0 };
+
+  if (anoEscolhido) {
+    const doAno = (await todosOsAlbuns(busca)).filter((album) => ano(album) === anoEscolhido);
+    const inicio = (pagina - 1) * ALBUNS_POR_PAGINA;
+    return {
+      itens: doAno.slice(inicio, inicio + ALBUNS_POR_PAGINA),
+      pagina,
+      totalPaginas: Math.max(1, Math.ceil(doAno.length / ALBUNS_POR_PAGINA)),
+      total: doAno.length,
+    };
+  }
 
   const primeira = await paginaDaApi(1, busca);
   const porPaginaDaApi = Math.max(1, primeira.itens.length);
@@ -134,8 +170,6 @@ export async function listarAlbuns({ busca, pagina }: FiltrosGaleria): Promise<P
     total: primeira.total,
   };
 }
-
-const ano = (album?: Album) => (album?.data ? Number(album.data.slice(0, 4)) : undefined);
 
 export async function numerosDaGaleria(): Promise<NumerosDaGaleria> {
   "use cache";

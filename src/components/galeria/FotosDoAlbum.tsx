@@ -94,6 +94,7 @@ export function FotosDoAlbum({ fotos, titulo }: FotosDoAlbumProps) {
                   Ampliar a foto {indice + 1} de {total}
                 </span>
                 <ImagemCarregavel
+                  escurecer
                   src={item.src}
                   alt=""
                   fill

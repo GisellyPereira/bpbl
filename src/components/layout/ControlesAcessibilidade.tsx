@@ -44,7 +44,12 @@ function assinar(avisar: () => void) {
 const lerContraste = () => document.documentElement.dataset.contraste === "alto";
 const lerZoom = () => parseFloat(document.documentElement.style.getPropertyValue("--escala-texto")) || 1;
 
-export function ControlesAcessibilidade({ className }: { className?: string }) {
+type ControlesAcessibilidadeProps = {
+  className?: string;
+  vertical?: boolean;
+};
+
+export function ControlesAcessibilidade({ className, vertical = false }: ControlesAcessibilidadeProps) {
   const contraste = useSyncExternalStore(assinar, lerContraste, () => false);
   const zoom = useSyncExternalStore(assinar, lerZoom, () => 1);
 
@@ -65,7 +70,7 @@ export function ControlesAcessibilidade({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("flex items-center gap-3", className)}>
+    <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-3", className)}>
       <button
         type="button"
         onClick={alternarContraste}
@@ -76,7 +81,7 @@ export function ControlesAcessibilidade({ className }: { className?: string }) {
       >
         <IconeContraste />
       </button>
-      <div className="flex items-center gap-1">
+      <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-1")}>
         <button
           type="button"
           onClick={() => mudarZoom(-1)}

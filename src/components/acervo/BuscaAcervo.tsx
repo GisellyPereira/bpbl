@@ -74,7 +74,7 @@ export function BuscaAcervo({ busca, categoria, categorias }: BuscaAcervoProps) 
       }
     >
       {filtrosAbertos && (
-        <PainelCategorias categorias={categorias} escolhida={categoriaVisivel} onEscolher={escolherCategoria} />
+        <PainelCategorias categorias={categorias} todas="Todas as obras" escolhida={categoriaVisivel} onEscolher={escolherCategoria} />
       )}
     </CampoBusca>
   );

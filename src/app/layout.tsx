@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Crimson_Pro, Lora, Pinyon_Script } from "next/font/google";
+import { AcessibilidadeFlutuante } from "@/components/layout/AcessibilidadeFlutuante";
 import { Cabecalho } from "@/components/layout/Cabecalho";
 import { SCRIPT_ACESSIBILIDADE } from "@/components/layout/preferencias";
 import { RolagemSuave } from "@/components/layout/RolagemSuave";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Rodape />
+        <AcessibilidadeFlutuante />
       </body>
     </html>
   );

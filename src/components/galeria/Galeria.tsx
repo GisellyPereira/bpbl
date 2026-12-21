@@ -8,7 +8,7 @@ import {
   RolarParaAncora,
   TransicaoBusca,
 } from "@/components/ui";
-import { listarAlbuns, numerosDaGaleria, type FiltrosGaleria } from "@/lib/galeria";
+import { anosDaGaleria, listarAlbuns, numerosDaGaleria, type FiltrosGaleria } from "@/lib/galeria";
 import { BuscaGaleria } from "./BuscaGaleria";
 import { CabecalhoGaleria } from "./CabecalhoGaleria";
 import { enderecoDaGaleria } from "./endereco";
@@ -23,14 +23,25 @@ const APRESENTACAO = "Saraus, lançamentos, visitas de escolas e os aniversário
 const plural = (total: number, um: string, varios: string) => `${total.toLocaleString("pt-BR")} ${total === 1 ? um : varios}`;
 
 async function Descricao({ filtros }: GaleriaProps) {
-  const { busca } = await filtros;
+  const { busca, ano } = await filtros;
 
   if (busca) {
-    const { total } = await listarAlbuns({ busca, pagina: 1 });
-    if (!total) return <>Nenhum álbum encontrado para “{busca}”.</>;
+    const { total } = await listarAlbuns({ busca, ano, pagina: 1 });
+    const emAno = ano ? ` em ${ano}` : "";
+    if (!total) return <>Nenhum álbum encontrado para “{busca}”{emAno}.</>;
     return (
       <>
-        {plural(total, "álbum encontrado", "álbuns encontrados")} para “{busca}”.
+        {plural(total, "álbum encontrado", "álbuns encontrados")} para “{busca}”{emAno}.
+      </>
+    );
+  }
+
+  if (ano) {
+    const { total } = await listarAlbuns({ ano, pagina: 1 });
+    if (!total) return <>Nenhum álbum publicado em {ano}.</>;
+    return (
+      <>
+        {plural(total, "álbum publicado", "álbuns publicados")} em {ano}.
       </>
     );
   }
@@ -52,8 +63,8 @@ async function Descricao({ filtros }: GaleriaProps) {
 }
 
 async function Busca({ filtros }: GaleriaProps) {
-  const { busca = "" } = await filtros;
-  return <BuscaGaleria busca={busca} />;
+  const [{ busca = "", ano }, anos] = await Promise.all([filtros, anosDaGaleria()]);
+  return <BuscaGaleria busca={busca} ano={ano} anos={anos} />;
 }
 
 async function Resultados({ filtros: filtrosDaUrl }: GaleriaProps) {
@@ -76,6 +87,10 @@ async function Resultados({ filtros: filtrosDaUrl }: GaleriaProps) {
             />
           </Revelar>
         </>
+      ) : filtros.ano && !filtros.busca ? (
+        <NadaEncontrado titulo="Nenhum álbum nesse ano">
+          Não há álbuns publicados em {filtros.ano}. Escolha outro ano no filtro.
+        </NadaEncontrado>
       ) : filtros.busca ? (
         <NadaEncontrado titulo="Nenhum álbum encontrado">
           Nenhum álbum tem esse nome. Pesquise outro nome para continuar!
@@ -102,7 +117,7 @@ export function Galeria({ filtros }: GaleriaProps) {
             </CabecalhoGaleria>
 
             <Revelar efeito="subir" className="relative z-20 mt-6 w-full sm:mt-[37px]">
-              <Suspense fallback={<BuscaGaleria busca="" />}>
+              <Suspense fallback={<BuscaGaleria busca="" anos={[]} />}>
                 <Busca filtros={filtros} />
               </Suspense>
             </Revelar>

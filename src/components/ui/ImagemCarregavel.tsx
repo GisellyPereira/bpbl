@@ -7,11 +7,12 @@ import { Skeleton } from "./Skeleton";
 
 type ImagemCarregavelProps = Omit<ImageProps, "onLoad" | "onError"> & {
   classeMoldura?: string;
+  escurecer?: boolean;
 };
 
 type Estado = "carregando" | "pronta" | "erro";
 
-export function ImagemCarregavel({ classeMoldura, className, alt, ...props }: ImagemCarregavelProps) {
+export function ImagemCarregavel({ classeMoldura, className, alt, escurecer = false, ...props }: ImagemCarregavelProps) {
   const [estado, setEstado] = useState<Estado>("carregando");
 
   const verificar = useCallback((imagem: HTMLImageElement | null) => {
@@ -39,6 +40,15 @@ export function ImagemCarregavel({ classeMoldura, className, alt, ...props }: Im
           className,
         )}
       />
+      {escurecer && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 bg-[#2a201b80] transition-opacity duration-700 ease-out",
+            estado === "pronta" ? "opacity-100" : "opacity-0",
+          )}
+        />
+      )}
     </span>
   );
 }

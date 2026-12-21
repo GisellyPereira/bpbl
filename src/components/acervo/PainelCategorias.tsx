@@ -2,7 +2,8 @@ import { cn } from "@/components/ui";
 import type { Categoria } from "@/lib/acervo";
 
 type PainelCategoriasProps = {
-  categorias: Categoria[];
+  categorias: Pick<Categoria, "slug" | "nome">[];
+  todas?: string;
   escolhida?: string;
   onEscolher: (categoria: string | undefined) => void;
 };
@@ -21,7 +22,8 @@ function Radio({ marcado }: { marcado: boolean }) {
   );
 }
 
-export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCategoriasProps) {
+export function PainelCategorias({ categorias, todas, escolhida, onEscolher }: PainelCategoriasProps) {
+  const opcoes = todas ? [{ slug: undefined, nome: todas }, ...categorias] : categorias;
   return (
     <div className="mt-2 rounded-md border border-pauta bg-[#fffdf8] px-3 pt-3 pb-1 xl:absolute xl:top-0 xl:left-[calc(100%+10px)] xl:z-40 xl:mt-0 xl:w-[242px] xl:rounded-[10px] xl:border-0 xl:px-[9px] xl:pt-[58px] xl:pb-3 xl:shadow-[0_24px_30px_-28px_#2a201bcc]">
       <p id="titulo-filtros" className="font-texto text-[1.0625rem] leading-none text-vinho xl:sr-only">
@@ -33,7 +35,7 @@ export function PainelCategorias({ categorias, escolhida, onEscolher }: PainelCa
         data-lenis-prevent
         className="mt-1 xl:mt-0 xl:max-h-[172px] xl:overflow-y-auto xl:overscroll-contain xl:pr-3 xl:[scrollbar-color:#ebe7e0_transparent] xl:[scrollbar-width:thin]"
       >
-        {[{ slug: undefined, nome: "Todas as obras" }, ...categorias].map((categoria) => {
+        {opcoes.map((categoria) => {
           const marcada = categoria.slug === escolhida;
           return (
             <button

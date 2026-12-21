@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Revelar } from "@/components/animacao";
-import { Enfase, Rotulo, Subtitulo, Texto, Titulo, cn } from "@/components/ui";
+import { Botao, Enfase, Rotulo, Subtitulo, Texto, Titulo, cn } from "@/components/ui";
 import { ANDARES, FONTE_ANDARES } from "@/conteudo/andares";
 
 const LARGURA_PILHA = 600;
@@ -120,6 +120,11 @@ export function PilhaAndares() {
             </Revelar>
           );
         })}
+        <li className="pt-5 lg:hidden">
+          <Botao href="/servicos" variante="contorno">
+            Acessar serviços
+          </Botao>
+        </li>
       </ul>
 
       <Revelar
@@ -142,6 +147,9 @@ export function PilhaAndares() {
             {FONTE_ANDARES}
           </Texto>
         </div>
+        <Botao href="/servicos" variante="contorno" className="mt-5">
+          Acessar serviços
+        </Botao>
       </Revelar>
     </div>
   );

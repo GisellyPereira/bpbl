@@ -26,6 +26,7 @@ export function CartaoAlbum({ album, alto, esticar = false }: CartaoAlbumProps) 
             fill
             sizes="(min-width: 768px) 325px, (min-width: 480px) 45vw, 92vw"
             classeMoldura="absolute inset-0"
+            escurecer
             className="object-cover object-[center_30%] transition-[opacity,scale] duration-[1.2s] ease-out group-hover:scale-[1.04]"
           />
         )}
