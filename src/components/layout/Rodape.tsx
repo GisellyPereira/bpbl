@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Revelar } from "@/components/animacao";
 import { Fachada } from "@/components/fachada";
@@ -20,7 +21,7 @@ export function Rodape() {
   const { endereco, contato, funcionamento } = BIBLIOTECA;
 
   return (
-    <footer className="bg-papel pt-8 pb-8 sm:pt-[52px]">
+    <footer className="bg-papel pt-8 sm:pt-[52px]">
       <Revelar efeito="desfoque" className="mx-auto w-[min(487px,100%)] px-6 sm:px-0">
         <div className="opacity-50">
           <Fachada animada={false} etiquetas={false} legenda={false} />
@@ -85,6 +86,10 @@ export function Rodape() {
           <Texto className="text-sm">{BIBLIOTECA.orgao}</Texto>
         </div>
       </Container>
+
+      <div className="mt-8 flex justify-center border-t border-[#dcd2c4] bg-areia px-6 py-4">
+        <Image src="/imagens/logo-ati.svg" alt="ATI – Agência de Tecnologia da Informação" width={72} height={50} />
+      </div>
     </footer>
   );
 }
