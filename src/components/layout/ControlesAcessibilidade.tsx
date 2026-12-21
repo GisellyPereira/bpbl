@@ -14,25 +14,29 @@ function guardar(chave: string, valor: string) {
 
 function IconeContraste() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={1.2}>
-      <circle cx="8" cy="8" r="6.4" />
-      <path d="M8 1.6a6.4 6.4 0 0 1 0 12.8Z" fill="currentColor" stroke="none" />
+    <svg aria-hidden="true" viewBox="0 0 12 12" width={12} height={12} fill="none">
+      <circle cx="6" cy="6" r="5.64" stroke="currentColor" strokeWidth={0.72} />
+      <path
+        d="M6 1.42C6 1.3 6.1 1.2 6.22 1.2C8.75 1.2 10.8 3.25 10.8 5.78V6.22C10.8 8.75 8.75 10.8 6.22 10.8C6.1 10.8 6 10.7 6 10.58V1.42Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
 function IconeZoom({ mais }: { mais: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 22 16" width={22} height={16} fill="none" stroke="currentColor" strokeWidth={1.2}>
-      <circle cx="6.6" cy="6.6" r="5" />
-      <path d="M10.2 10.2 14 14M15 6.6h6" />
-      {mais && <path d="M18 3.6v6" />}
+    <svg aria-hidden="true" viewBox="0 0 15.75 15.75" width={15.75} height={15.75} fill="none" stroke="currentColor">
+      <circle cx="7.21875" cy="7.21875" r="4.59375" strokeWidth={0.7} />
+      <path d="M13.125 13.125 10.5 10.5" strokeWidth={0.7} strokeLinecap="round" />
+      <path d="M5.3 7.287h3.8" strokeWidth={0.47} strokeLinecap="round" />
+      {mais && <path d="M7.2 5.387v3.8" strokeWidth={0.47} strokeLinecap="round" />}
     </svg>
   );
 }
 
 const botao =
-  "flex h-[23px] min-w-[23px] items-center justify-center rounded-[6px] px-0.5 text-cinza transition-[background-color,color] duration-300 ease-out hover:bg-[#dedbd5] hover:text-tinta disabled:pointer-events-none disabled:opacity-35";
+  "flex h-[23px] min-w-[23px] items-center justify-center rounded-[6px] px-0.5 text-[#7d746f] transition-[background-color,color] duration-300 ease-out hover:bg-[#dedbd5] hover:text-tinta disabled:pointer-events-none disabled:opacity-35";
 
 const EVENTO = "bpbl:preferencias";
 
@@ -81,7 +85,7 @@ export function ControlesAcessibilidade({ className, vertical = false }: Control
       >
         <IconeContraste />
       </button>
-      <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-1")}>
+      <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-3")}>
         <button
           type="button"
           onClick={() => mudarZoom(-1)}

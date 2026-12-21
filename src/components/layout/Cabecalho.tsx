@@ -31,7 +31,7 @@ export function Cabecalho() {
           >
             <IconeInstagram />
           </a>
-          <ControlesAcessibilidade className="hidden lg:flex lg:gap-[18px]" />
+          <ControlesAcessibilidade className="hidden lg:flex lg:gap-[10px]" />
         </div>
       </div>
 
