@@ -15,7 +15,7 @@ export const BIBLIOTECA = {
     whatsapp: "(98) 98454-6921",
     whatsappLink: "https://wa.me/5598984546921",
     email: "bpbl.maranhao@gmail.com",
-    instagram: "https://www.instagram.com/bibliotecabeneditoleite/",
+    instagram: "https://www.instagram.com/bpbloficial/",
   },
   funcionamento: ["Segunda a sexta", "8h30 às 18h30"],
   visitacao: {
