@@ -131,6 +131,9 @@ export function CampoBusca({
             <input
               ref={campo}
               type="search"
+              spellCheck={false}
+              autoCorrect="off"
+              autoCapitalize="off"
               name={nome}
               value={termo}
               {...sugestoes.propsDoCampo}
@@ -140,7 +143,7 @@ export function CampoBusca({
                 mudarTermo(evento.target.value);
                 sugestoes.abrir();
               }}
-              className="h-full min-w-0 flex-1 bg-transparent font-texto text-[0.875rem] leading-normal font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-full min-w-0 flex-1 appearance-none bg-transparent py-1 font-texto text-[0.875rem] leading-[1.8] font-extralight text-tinta caret-vinho placeholder:text-borda focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
             />
             {termo && <BotaoLimpar onLimpar={limpar} />}
           </label>

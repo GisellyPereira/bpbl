@@ -1,84 +1,83 @@
-"use client";
-
-import { useEffect, useRef, useState, type RefObject } from "react";
 import type { PDFDocumentProxy } from "./pdf";
 
-type PaginaPdfProps = {
-  documento: PDFDocumentProxy;
-  numero: number;
-  proporcaoInicial: number;
-  area: RefObject<HTMLElement | null>;
-};
+export type PaginaPronta = { endereco: string; proporcao: number };
 
-const ANTECEDENCIA = "1200px 0px";
+const LARGURA_MAXIMA = 632;
+const NITIDEZ_MAXIMA = 2;
+const TENTATIVAS = 3;
+const QUALIDADE = 0.9;
 
-export function PaginaPdf({ documento, numero, proporcaoInicial, area }: PaginaPdfProps) {
-  const folha = useRef<HTMLDivElement>(null);
-  const tela = useRef<HTMLCanvasElement>(null);
-  const [proporcao, setProporcao] = useState(proporcaoInicial);
-  const [perto, setPerto] = useState(false);
+function paraImagem(canvas: HTMLCanvasElement) {
+  return new Promise<Blob>((resolver, rejeitar) =>
+    canvas.toBlob(
+      (imagem) => (imagem ? resolver(imagem) : rejeitar(new Error("Imagem vazia"))),
+      "image/jpeg",
+      QUALIDADE,
+    ),
+  );
+}
 
-  useEffect(() => {
-    const elemento = folha.current;
-    if (!elemento) return;
-    const observador = new IntersectionObserver(([entrada]) => setPerto(entrada.isIntersecting), {
-      root: area.current,
-      rootMargin: ANTECEDENCIA,
-    });
-    observador.observe(elemento);
-    return () => observador.disconnect();
-  }, [area]);
+async function desenharPagina(documento: PDFDocumentProxy, numero: number, canvas: HTMLCanvasElement) {
+  const pagina = await documento.getPage(numero);
+  const original = pagina.getViewport({ scale: 1 });
+  const largura = Math.min(window.innerWidth, LARGURA_MAXIMA) * Math.min(window.devicePixelRatio || 1, NITIDEZ_MAXIMA);
+  const viewport = pagina.getViewport({ scale: largura / original.width });
+  canvas.width = Math.floor(viewport.width);
+  canvas.height = Math.floor(viewport.height);
+  const contexto = canvas.getContext("2d");
+  if (contexto) {
+    contexto.fillStyle = "#ffffff";
+    contexto.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  await pagina.render({ canvas, viewport }).promise;
+  const imagem = await paraImagem(canvas);
+  pagina.cleanup();
+  return { endereco: URL.createObjectURL(imagem), proporcao: original.height / original.width };
+}
 
-  useEffect(() => {
-    const canvas = tela.current;
-    if (!canvas) return;
-
-    if (!perto) {
-      canvas.style.opacity = "0";
-      canvas.width = 0;
-      canvas.height = 0;
-      return;
+export async function desenharTodasAsPaginas(
+  documento: PDFDocumentProxy,
+  cancelado: () => boolean,
+  aoAvancar: (feitas: number) => void,
+) {
+  const canvas = document.createElement("canvas");
+  const prontas: PaginaPronta[] = [];
+  try {
+    for (let numero = 1; numero <= documento.numPages; numero++) {
+      for (let tentativa = 1; ; tentativa++) {
+        if (cancelado()) return prontas;
+        try {
+          prontas.push(await desenharPagina(documento, numero, canvas));
+          break;
+        } catch (erro) {
+          if (tentativa >= TENTATIVAS) throw erro;
+          await new Promise((pronto) => setTimeout(pronto, 500 * tentativa));
+        }
+      }
+      aoAvancar(numero);
     }
+    return prontas;
+  } catch (erro) {
+    liberarPaginas(prontas);
+    throw erro;
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
 
-    let cancelado = false;
-    let tarefa: ReturnType<Awaited<ReturnType<PDFDocumentProxy["getPage"]>>["render"]> | undefined;
+export function liberarPaginas(paginas: PaginaPronta[]) {
+  for (const pagina of paginas) URL.revokeObjectURL(pagina.endereco);
+}
 
-    (async () => {
-      const pagina = await documento.getPage(numero);
-      if (cancelado || !folha.current) return;
-      const original = pagina.getViewport({ scale: 1 });
-      setProporcao(original.height / original.width);
-
-      const escala = (folha.current.clientWidth * window.devicePixelRatio) / original.width;
-      const viewport = pagina.getViewport({ scale: escala });
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      tarefa = pagina.render({ canvas, viewport });
-      await tarefa.promise;
-      if (!cancelado) canvas.style.opacity = "1";
-    })().catch(() => {});
-
-    return () => {
-      cancelado = true;
-      tarefa?.cancel();
-    };
-  }, [perto, documento, numero]);
-
+export function PaginaPdf({ numero, pagina }: { numero: number; pagina: PaginaPronta }) {
   return (
     <div
-      ref={folha}
       data-pagina={numero}
-      style={{ aspectRatio: `1 / ${proporcao}` }}
-      className="relative w-full overflow-hidden rounded-[1.6px] border-[0.8px] border-[#cbbda9] bg-[#f8f0e1] shadow-[0_4px_13px_0_#43342626]"
+      style={{ aspectRatio: `1 / ${pagina.proporcao}` }}
+      className="relative w-full overflow-hidden rounded-[1.6px] border-[0.8px] border-[#cbbda9] bg-white shadow-[0_4px_13px_0_#43342626]"
     >
-      <span className="absolute inset-0 flex items-center justify-center font-texto text-sm font-extralight text-[#65574e]">
-        Página {numero}
-      </span>
-      <canvas
-        ref={tela}
-        aria-label={`Página ${numero}`}
-        className="absolute inset-0 size-full bg-[#f8f0e1] opacity-0 transition-opacity duration-300"
-      />
+      <img src={pagina.endereco} alt={`Página ${numero}`} decoding="async" className="absolute inset-0 size-full" />
     </div>
   );
 }

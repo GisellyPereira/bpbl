@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { LivroCarregando, useTempoMinimo, type CorLivro } from "@/components/livros";
 import { Botao, cn } from "@/components/ui";
 import { IconeBaixar, IconeFechar } from "@/components/acervo/Icones";
-import { abrirPdf, type PDFDocumentProxy } from "./pdf";
-import { PaginaPdf } from "./PaginaPdf";
+import { abrirPdf, PdfInexistente, type ModoDeAbertura, type PDFDocumentProxy } from "./pdf";
+import { desenharTodasAsPaginas, liberarPaginas, PaginaPdf, type PaginaPronta } from "./PaginaPdf";
 import "./leitor.css";
 
 type LeitorPdfProps = {
@@ -18,38 +18,81 @@ type LeitorPdfProps = {
   onFechar: () => void;
 };
 
-type Documento = { pdf: PDFDocumentProxy; proporcao: number };
-
 const RECUO_DA_PAGINA = 22;
+const PRAZO_PARA_ABRIR = 45000;
+
+function comPrazo<T>(promessa: Promise<T>, ms: number) {
+  return new Promise<T>((resolver, rejeitar) => {
+    const relogio = setTimeout(() => rejeitar(new Error("Tempo esgotado")), ms);
+    promessa.then(
+      (valor) => {
+        clearTimeout(relogio);
+        resolver(valor);
+      },
+      (erro) => {
+        clearTimeout(relogio);
+        rejeitar(erro);
+      },
+    );
+  });
+}
 
 function Leitura({ url, nomeArquivo, cor }: Pick<LeitorPdfProps, "url" | "nomeArquivo" | "cor">) {
   const area = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLDivElement>(null);
-  const [documento, setDocumento] = useState<Documento | null>(null);
+  const [paginas, setPaginas] = useState<PaginaPronta[] | null>(null);
+  const [progresso, setProgresso] = useState({ feitas: 0, total: 0 });
   const tempoMinimo = useTempoMinimo();
-  const [falhou, setFalhou] = useState(false);
+  const [falhou, setFalhou] = useState<"erro" | "inexistente" | false>(false);
+  const [tentativa, setTentativa] = useState(0);
   const [atual, setAtual] = useState(1);
 
   useEffect(() => {
     let cancelado = false;
     let destruir = () => {};
+    let guardadas: PaginaPronta[] = [];
+    let modoAtual: ModoDeAbertura = "por-partes";
 
-    abrirPdf(url)
-      .then(async (tarefa) => {
-        tarefa.promise.catch(() => {});
-        destruir = () => void tarefa.destroy().catch(() => {});
-        if (cancelado) return destruir();
-        const pdf = await tarefa.promise;
-        const primeira = (await pdf.getPage(1)).getViewport({ scale: 1 });
-        if (!cancelado) setDocumento({ pdf, proporcao: primeira.height / primeira.width });
-      })
-      .catch(() => !cancelado && setFalhou(true));
+    const abrirNoModo = async (modo: ModoDeAbertura) => {
+      modoAtual = modo;
+      destruir();
+      const tarefa = await abrirPdf(url, modo, () => {
+        if (!cancelado && modoAtual === "por-partes") tentarDeNovo();
+      });
+      tarefa.promise.catch(() => {});
+      destruir = () => void tarefa.destroy().catch(() => {});
+      if (cancelado) return destruir();
+      const pdf: PDFDocumentProxy = await comPrazo(tarefa.promise, PRAZO_PARA_ABRIR);
+      if (cancelado || modoAtual !== modo) return;
+      setProgresso({ feitas: 0, total: pdf.numPages });
+      const prontas = await desenharTodasAsPaginas(
+        pdf,
+        () => cancelado || modoAtual !== modo,
+        (feitas) => !cancelado && modoAtual === modo && setProgresso({ feitas, total: pdf.numPages }),
+      );
+      if (cancelado || modoAtual !== modo) return liberarPaginas(prontas);
+      guardadas = prontas;
+      setPaginas(prontas);
+      destruir();
+      destruir = () => {};
+    };
+
+    const tentarDeNovo = () => {
+      setPaginas(null);
+      setProgresso({ feitas: 0, total: 0 });
+      abrirNoModo("inteiro").catch(
+        (erro) => !cancelado && setFalhou(erro instanceof PdfInexistente ? "inexistente" : "erro"),
+      );
+    };
+
+    abrirNoModo("por-partes").catch(() => !cancelado && modoAtual === "por-partes" && tentarDeNovo());
 
     return () => {
       cancelado = true;
       destruir();
+      liberarPaginas(guardadas);
     };
-  }, [url]);
+  }, [url, tentativa]);
 
   useEffect(() => {
     lista.current?.querySelector(`[data-ir-para="${atual}"]`)?.scrollIntoView({ block: "nearest" });
@@ -72,16 +115,20 @@ function Leitura({ url, nomeArquivo, cor }: Pick<LeitorPdfProps, "url" | "nomeAr
     if (folha) area.current?.scrollTo({ top: folha.offsetTop - RECUO_DA_PAGINA, behavior: "smooth" });
   };
 
-  const total = tempoMinimo ? (documento?.pdf.numPages ?? 0) : 0;
+  const pronto = Boolean(paginas) && tempoMinimo;
+  const total = pronto ? (paginas?.length ?? 0) : 0;
+  const rotulo =
+    progresso.total > 1
+      ? `Carregando página ${Math.min(progresso.feitas + 1, progresso.total)} de ${progresso.total}`
+      : "Abrindo o PDF";
 
   return (
     <>
       <div className="flex min-h-0 flex-1 bg-[#e4ddd3] pb-[2px]">
-        <nav
-          aria-label="Páginas do PDF"
-          className="hidden w-[165px] shrink-0 flex-col bg-papel sm:flex"
-        >
-          <p className="px-[16px] pt-[16px] pb-[11px] font-titulo text-sm leading-none font-medium text-tinta">Páginas</p>
+        <nav aria-label="Páginas do PDF" className="hidden w-[165px] shrink-0 flex-col bg-papel sm:flex">
+          <p className="px-[16px] pt-[16px] pb-[11px] font-titulo text-sm leading-none font-medium text-tinta">
+            Páginas
+          </p>
           <div
             ref={lista}
             data-lenis-prevent
@@ -121,33 +168,52 @@ function Leitura({ url, nomeArquivo, cor }: Pick<LeitorPdfProps, "url" | "nomeAr
           ref={area}
           data-lenis-prevent
           onScroll={acompanharRolagem}
-          className="relative min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#fffcf7]"
+          className={cn(
+            "relative min-w-0 flex-1 overflow-x-hidden bg-[#fffcf7]",
+            pronto ? "overflow-y-auto" : "overflow-y-hidden",
+          )}
         >
-          {falhou ? (
+          {falhou === "inexistente" ? (
             <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
               <p className="max-w-[320px] font-texto text-base font-extralight text-[#65574e]">
-                Não foi possível abrir este PDF aqui. Baixe o arquivo para ler no seu dispositivo.
+                O arquivo deste PDF ainda não está disponível no acervo digital.
               </p>
-              <Botao href={url} download={nomeArquivo} variante="vinho">
-                Baixar PDF
-              </Botao>
             </div>
-          ) : documento && tempoMinimo ? (
-            <div className="mx-auto flex max-w-[760px] flex-col gap-5 px-4 py-[22px] sm:px-10 lg:px-16">
-              {Array.from({ length: total }, (_, indice) => (
-                <PaginaPdf
-                  key={indice}
-                  documento={documento.pdf}
-                  numero={indice + 1}
-                  proporcaoInicial={documento.proporcao}
-                  area={area}
-                />
-              ))}
+          ) : falhou ? (
+            <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
+              <p className="max-w-[320px] font-texto text-base font-extralight text-[#65574e]">
+                Não foi possível abrir este PDF agora. Verifique sua conexão e tente de novo.
+              </p>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <Botao
+                  variante="contorno"
+                  onClick={() => {
+                    setFalhou(false);
+                    setTentativa((anterior) => anterior + 1);
+                  }}
+                >
+                  Tentar de novo
+                </Botao>
+                <Botao href={url} download={nomeArquivo} variante="vinho">
+                  Baixar PDF
+                </Botao>
+              </div>
             </div>
           ) : (
-            <div className="flex h-full min-h-[320px] items-center justify-center px-4 py-10">
-              <LivroCarregando cor={cor} rotulo="Abrindo o PDF" />
-            </div>
+            <>
+              {pronto && paginas && (
+                <div className="mx-auto flex max-w-[760px] flex-col gap-5 px-4 py-[22px] sm:px-10 lg:px-16">
+                  {paginas.map((pagina, indice) => (
+                    <PaginaPdf key={indice} numero={indice + 1} pagina={pagina} />
+                  ))}
+                </div>
+              )}
+              {!pronto && (
+                <div className="absolute inset-0 flex min-h-[320px] items-center justify-center bg-[#fffcf7] px-4 py-10">
+                  <LivroCarregando cor={cor} rotulo={rotulo} />
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -196,7 +262,12 @@ export function LeitorPdf({ aberto, titulo, detalhes, url, nomeArquivo, cor, onF
       <div className="leitor-pdf-janela flex size-full text-left max-h-[860px] max-w-[1080px] flex-col overflow-hidden bg-papel shadow-[0_16px_55px_0_#261a1340] sm:rounded-[11.4px]">
         <header className="flex min-h-[72px] shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-b border-[#cdc5be] bg-[#fffcf7] px-5 py-3">
           <div className="flex min-w-[min(100%,9rem)] flex-1 flex-col gap-1">
-            <h2 title={titulo} className="line-clamp-2 font-titulo text-base leading-[1.3] font-medium text-pretty text-tinta">{titulo}</h2>
+            <h2
+              title={titulo}
+              className="line-clamp-2 font-titulo text-base leading-[1.3] font-medium text-pretty text-tinta"
+            >
+              {titulo}
+            </h2>
             <p className="font-texto text-xs leading-none font-extralight text-[#65574e]">{detalhes}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
