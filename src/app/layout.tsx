@@ -27,9 +27,15 @@ const pinyon = Pinyon_Script({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.BPBL_SITE_URL ?? "https://bpbl.ma.gov.br"),
   title: "Biblioteca Pública Benedito Leite",
   description:
     "Portal e Acervo Digital da Biblioteca Pública Benedito Leite — São Luís, MA. Livros, jornais desde 1821, obras raras e manuscritos.",
+  openGraph: {
+    siteName: "Biblioteca Pública Benedito Leite",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

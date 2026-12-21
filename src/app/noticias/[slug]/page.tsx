@@ -18,10 +18,19 @@ export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">
   if (!noticia) return { title: "Notícia não encontrada | Biblioteca Pública Benedito Leite" };
 
   const imagem = noticia.cartaz ?? noticia.imagem;
+  const titulo = semMarcacao(noticia.titulo);
+  const descricao = semMarcacao(noticia.resumo);
   return {
-    title: `${semMarcacao(noticia.titulo)} | Biblioteca Pública Benedito Leite`,
-    description: semMarcacao(noticia.resumo),
-    openGraph: imagem ? { images: [imagem.src] } : undefined,
+    title: `${titulo} | Biblioteca Pública Benedito Leite`,
+    description: descricao,
+    openGraph: {
+      title: titulo,
+      description: descricao,
+      type: "article",
+      siteName: "Biblioteca Pública Benedito Leite",
+      locale: "pt_BR",
+      images: imagem ? [imagem.src] : undefined,
+    },
   };
 }
 
