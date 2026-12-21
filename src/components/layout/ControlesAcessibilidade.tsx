@@ -51,9 +51,14 @@ const lerZoom = () => parseFloat(document.documentElement.style.getPropertyValue
 type ControlesAcessibilidadeProps = {
   className?: string;
   vertical?: boolean;
+  ampliarNoCelular?: boolean;
 };
 
-export function ControlesAcessibilidade({ className, vertical = false }: ControlesAcessibilidadeProps) {
+export function ControlesAcessibilidade({
+  className,
+  vertical = false,
+  ampliarNoCelular = false,
+}: ControlesAcessibilidadeProps) {
   const contraste = useSyncExternalStore(assinar, lerContraste, () => false);
   const zoom = useSyncExternalStore(assinar, lerZoom, () => 1);
 
@@ -65,6 +70,9 @@ export function ControlesAcessibilidade({ className, vertical = false }: Control
     window.dispatchEvent(new Event(EVENTO));
   };
 
+  const estiloBotao = cn(botao, ampliarNoCelular && "max-lg:size-10 max-lg:rounded-[8px] max-lg:[&_svg]:scale-[1.5]");
+  const espaco = vertical ? cn("flex-col gap-[9px]", ampliarNoCelular && "max-lg:gap-1") : "gap-3";
+
   const mudarZoom = (passo: number) => {
     const atual = ZOOMS.indexOf(zoom);
     const novo = ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, (atual === -1 ? 1 : atual) + passo))];
@@ -74,25 +82,25 @@ export function ControlesAcessibilidade({ className, vertical = false }: Control
   };
 
   return (
-    <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-3", className)}>
+    <div className={cn("flex items-center", espaco, className)}>
       <button
         type="button"
         onClick={alternarContraste}
         aria-pressed={contraste}
         aria-label="Alto contraste"
         title="Alto contraste"
-        className={botao}
+        className={estiloBotao}
       >
         <IconeContraste />
       </button>
-      <div className={cn("flex items-center", vertical ? "flex-col gap-[9px]" : "gap-3")}>
+      <div className={cn("flex items-center", espaco)}>
         <button
           type="button"
           onClick={() => mudarZoom(-1)}
           disabled={zoom <= ZOOMS[0]}
           aria-label="Diminuir o tamanho do texto"
           title="Diminuir"
-          className={botao}
+          className={estiloBotao}
         >
           <IconeZoom mais={false} />
         </button>
@@ -102,7 +110,7 @@ export function ControlesAcessibilidade({ className, vertical = false }: Control
           disabled={zoom >= ZOOMS[ZOOMS.length - 1]}
           aria-label="Aumentar o tamanho do texto"
           title="Aumentar"
-          className={botao}
+          className={estiloBotao}
         >
           <IconeZoom mais />
         </button>

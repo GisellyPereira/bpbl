@@ -21,11 +21,11 @@ export function AcessibilidadeFlutuante() {
       aria-label="Acessibilidade"
       inert={!visivel}
       className={cn(
-        "fixed right-3 bottom-4 z-40 rounded-[8px] bg-[#fffdf8] px-[9px] py-[11px] shadow-[0_10px_28px_-12px_#2a201b59] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:top-[139px] lg:right-[29px] lg:bottom-auto",
-        visivel ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
+        "fixed top-3 right-3 z-40 rounded-[10px] bg-[#fffdf8] p-1 lg:rounded-[8px] lg:px-[9px] lg:py-[11px] shadow-[0_10px_28px_-12px_#2a201b59] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:top-[139px] lg:right-[29px]",
+        visivel ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0 lg:translate-y-2",
       )}
     >
-      <ControlesAcessibilidade vertical />
+      <ControlesAcessibilidade vertical ampliarNoCelular />
     </aside>
   );
 }
