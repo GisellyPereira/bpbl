@@ -2,14 +2,9 @@ import { cacheLife, cacheTag } from "next/cache";
 import { apiConfigurada, buscarNaApi, urlCompleta } from "@/lib/api/cliente";
 import { idDoSlug } from "@/lib/texto";
 import { deNoticiaApi, estaPublicada, listaDeNoticiasApi } from "./adaptador";
-import { AQUISICOES_EXEMPLO, NOTICIAS_EXEMPLO } from "./exemplos";
 import type { Aquisicao, Noticia, Pagina } from "./tipos";
 
 export const NOTICIAS_POR_PAGINA = 8;
-
-function maisRecentesPrimeiro(a: { data: string }, b: { data: string }) {
-  return b.data.localeCompare(a.data);
-}
 
 function paginar<T>(itens: T[], pagina: number, porPagina: number): Pagina<T> {
   const totalPaginas = Math.max(1, Math.ceil(itens.length / porPagina));
@@ -27,8 +22,8 @@ async function todasAsNoticias(): Promise<Noticia[]> {
   cacheTag("noticias");
 
   if (!apiConfigurada) {
-    cacheLife("hours");
-    return [...NOTICIAS_EXEMPLO].sort(maisRecentesPrimeiro);
+    cacheLife("minutes");
+    return [];
   }
 
   try {
@@ -59,8 +54,6 @@ export async function buscarDestaque(): Promise<Noticia | null> {
 
 export async function buscarNoticia(slug: string): Promise<Noticia | null> {
   const noticias = await todasAsNoticias();
-  if (!apiConfigurada) return noticias.find((noticia) => noticia.slug === slug) ?? null;
-
   const id = idDoSlug(slug);
   return noticias.find((noticia) => idDoSlug(noticia.slug) === id) ?? null;
 }
@@ -95,8 +88,6 @@ function mesCitado(noticia: Noticia) {
 }
 
 export async function listarAquisicoes(limite = 5): Promise<Aquisicao[]> {
-  if (!apiConfigurada) return AQUISICOES_EXEMPLO.slice(0, limite);
-
   const noticias = await todasAsNoticias();
   return noticias
     .filter((noticia) => /novas aquisi[çc][õo]es/i.test(noticia.titulo) && noticia.anexos?.length)
