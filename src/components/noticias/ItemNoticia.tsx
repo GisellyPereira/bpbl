@@ -36,8 +36,8 @@ export function ItemNoticia({ noticia, italico = false }: ItemNoticiaProps) {
           tamanho="card"
           animarPalavras={false}
           className={cn(
-            italico &&
-              "text-[clamp(0.875rem,1.2vw_+_0.4rem,1.375rem)] leading-[1.25] italic tracking-[-0.01em] max-sm:line-clamp-3",
+            "line-clamp-2 overflow-clip leading-[1.36] text-pretty",
+            italico && "text-[clamp(0.875rem,1.2vw_+_0.4rem,1.375rem)] leading-[1.36] italic tracking-[-0.01em]",
           )}
         >
           <LinkTexto href={href} className="after:absolute after:inset-0">

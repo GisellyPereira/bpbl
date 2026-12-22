@@ -34,10 +34,11 @@ export function DestaqueNoticia({ noticia }: { noticia: Noticia }) {
           <CarimboData data={noticia.data} />
         </Revelar>
 
-        <Revelar efeito="texto" atraso={120} className="mt-4 shrink-0 sm:mt-5">
+        <Revelar efeito="subir" atraso={120} className="mt-4 shrink-0 sm:mt-5">
           <Titulo
             as="h2"
             id="titulo-destaque"
+            animarPalavras={false}
             className="text-[clamp(1.5rem,3.06vw,2.75rem)] leading-[1.15] tracking-normal"
           >
             <LinkTexto href={href} className="underline-offset-[6px]">
