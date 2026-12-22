@@ -5,6 +5,7 @@ import { Cabecalho } from "@/components/layout/Cabecalho";
 import { SCRIPT_ACESSIBILIDADE } from "@/components/layout/preferencias";
 import { RolagemSuave } from "@/components/layout/RolagemSuave";
 import { Rodape } from "@/components/layout/Rodape";
+import { VLibras } from "@/components/layout/VLibras";
 import "./globals.css";
 
 const lora = Lora({
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Rodape />
         <AcessibilidadeFlutuante />
+        <VLibras />
       </body>
     </html>
   );
